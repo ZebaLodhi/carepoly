@@ -3,6 +3,11 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import styles from './page.module.css';
 
+export const metadata = {
+  title: 'CarePoly — Childcare Referrals in Northern Virginia, Maryland & DC',
+  description: 'Find quality daycares and preschools near you. CarePoly is a free, human-guided childcare referral service serving Northern Virginia, Maryland, and Washington, DC.',
+};
+
 export default function Home() {
   return (
     <>

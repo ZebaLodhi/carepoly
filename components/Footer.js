@@ -31,8 +31,8 @@ export default function Footer() {
         <div className={styles.bottom}>
           <span>&copy; 2026 CarePoly LLC</span>
           <span className={styles.legal}>
-            <Link href="#">Privacy Policy</Link>
-            <Link href="#">Terms of Service</Link>
+            <Link href="/privacy">Privacy Policy</Link>
+            <Link href="/terms">Terms of Service</Link>
           </span>
           <span className={styles.disclosure}>
             CarePoly receives compensation from participating daycare providers upon successful enrollment.
