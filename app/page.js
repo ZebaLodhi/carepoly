@@ -165,6 +165,56 @@ export default function Home() {
         </div>
       </section>
 
+      {/* About CarePoly */}
+      <section className={styles.aboutSection}>
+        <div className="w">
+          <div className={styles.aboutGrid}>
+            <div className={styles.aboutContent}>
+              <span className={styles.labelGreen}>About CarePoly</span>
+              <h2>A childcare referral service built on <em style={{ color: '#2F6F57' }}>honesty and care.</em></h2>
+              <p>CarePoly is a childcare referral and enrollment service serving families and daycare providers in Northern Virginia, Maryland, and Washington, DC. We connect parents looking for quality childcare with licensed programs that have space — guided by real people, not algorithms.</p>
+              <p>We are not a directory. We personally review every inquiry, verify provider licensing, and guide families from their first question through enrollment day. Our recommendations are based on each family&apos;s needs and each provider&apos;s strengths — never on who pays the highest fee.</p>
+            </div>
+            <div className={styles.aboutDetails}>
+              <div className={styles.aboutCard}>
+                <h3>How we earn revenue</h3>
+                <p>CarePoly is <strong>free for families</strong>. We receive a one-time referral fee from daycare providers when a CarePoly-referred family successfully enrolls. Fee structures are agreed in advance with each provider. Parents never pay CarePoly.</p>
+              </div>
+              <div className={styles.aboutCard}>
+                <h3>Contact us</h3>
+                <div className={styles.contactList}>
+                  <div>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green-dark)" strokeWidth="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 4-10 8L2 4"/></svg>
+                    <a href="mailto:hello@carepoly.com">hello@carepoly.com</a>
+                  </div>
+                  <div>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green-dark)" strokeWidth="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <a href="tel:+17035550100">(703) 555-0100</a>
+                  </div>
+                  <div>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green-dark)" strokeWidth="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                    <span>Northern Virginia, Maryland &amp; Washington, DC</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Transparency Disclosure */}
+      <section className={styles.disclosureSection}>
+        <div className="w">
+          <div className={styles.disclosureBanner}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div>
+              <strong>Transparency Disclosure</strong>
+              <p>CarePoly receives compensation from participating daycare providers upon successful enrollment of a referred family. Our recommendations are always based on family needs and provider suitability, not fee amounts. Parents never pay CarePoly for our services. Fee structures vary by provider and are agreed upon before any referrals are made.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="w" style={{ padding: '80px 0' }}>
         <div className={styles.ctaBanner}>

@@ -1,13 +1,24 @@
 'use client';
+import { useState } from 'react';
 import AdminLayout from '@/components/AdminLayout';
 import { mockProviders } from '@/lib/mock-data';
 
 export default function ProviderCRM() {
+  const [search, setSearch] = useState('');
+
+  const filtered = mockProviders.filter(p => {
+    if (!search) return true;
+    const q = search.toLowerCase();
+    return (p.business_name || '').toLowerCase().includes(q)
+      || (p.city || '').toLowerCase().includes(q)
+      || (p.zip_code || '').includes(q)
+      || (p.email || '').toLowerCase().includes(q);
+  });
+
   return (
     <AdminLayout title="Daycare CRM">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
-        <input className="form-input" placeholder="Search providers..." style={{ width: 300 }} />
-        <button className="btn btn-green btn-sm">+ Register Provider</button>
+        <input className="form-input" placeholder="Search by name, city, ZIP, or email..." style={{ width: 300 }} value={search} onChange={e => setSearch(e.target.value)} />
       </div>
 
       <div className="table-wrap">
@@ -16,7 +27,7 @@ export default function ProviderCRM() {
             <tr><th>Program</th><th>Type</th><th>Location</th><th>Capacity</th><th>Openings</th><th>License</th><th>Verified</th><th>Fee Type</th></tr>
           </thead>
           <tbody>
-            {mockProviders.map(p => {
+            {filtered.map(p => {
               const totalOpenings = Object.values(p.openings || {}).reduce((sum, group) => sum + (group.full_time || 0) + (group.part_time || 0), 0);
               return (
                 <tr key={p.id}>
@@ -31,12 +42,15 @@ export default function ProviderCRM() {
                 </tr>
               );
             })}
+            {filtered.length === 0 && (
+              <tr><td colSpan={8} style={{ textAlign: 'center', padding: 32, color: 'var(--text-muted)' }}>No providers match your search.</td></tr>
+            )}
           </tbody>
         </table>
       </div>
 
       <div className="grid-4" style={{ marginTop: 24 }}>
-        {mockProviders.map(p => (
+        {filtered.map(p => (
           <div key={p.id} className="card" style={{ padding: 20 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
               <div style={{ width: 44, height: 44, borderRadius: 14, background: 'rgba(129,178,154,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 }}>🏫</div>

@@ -1,18 +1,36 @@
 'use client';
+import { useState } from 'react';
 import AdminLayout from '@/components/AdminLayout';
 import { mockInquiries, statusColors } from '@/lib/mock-data';
 
 const STAGES = ['submitted', 'reviewing', 'matching', 'recommendations_sent', 'tours_scheduled', 'tours_completed', 'deciding', 'enrolled', 'paused', 'closed'];
 
 export default function ParentCRM() {
+  const [search, setSearch] = useState('');
+  const [statusFilter, setStatusFilter] = useState('');
+
+  const filtered = mockInquiries.filter(inq => {
+    if (statusFilter && inq.status !== statusFilter) return false;
+    if (search) {
+      const q = search.toLowerCase();
+      const match = (inq.guest_name || '').toLowerCase().includes(q)
+        || (inq.guest_email || '').toLowerCase().includes(q)
+        || (inq.zip_code || '').includes(q);
+      if (!match) return false;
+    }
+    return true;
+  });
+
   return (
     <AdminLayout title="Parent CRM">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
         <div style={{ display: 'flex', gap: 8 }}>
-          <input className="form-input" placeholder="Search parents..." style={{ width: 280 }} />
-          <select className="form-select" style={{ width: 180 }}><option value="">All statuses</option>{STAGES.map(s => <option key={s} value={s}>{statusColors[s]?.label}</option>)}</select>
+          <input className="form-input" placeholder="Search by name, email, or ZIP..." style={{ width: 280 }} value={search} onChange={e => setSearch(e.target.value)} />
+          <select className="form-select" style={{ width: 180 }} value={statusFilter} onChange={e => setStatusFilter(e.target.value)}>
+            <option value="">All statuses</option>
+            {STAGES.map(s => <option key={s} value={s}>{statusColors[s]?.label}</option>)}
+          </select>
         </div>
-        <button className="btn btn-coral btn-sm">+ New Inquiry</button>
       </div>
 
       <div className="table-wrap">
@@ -21,7 +39,7 @@ export default function ParentCRM() {
             <tr><th>Parent</th><th>Contact</th><th>Children</th><th>Location</th><th>Status</th><th>Source</th><th>Assigned</th><th>Date</th></tr>
           </thead>
           <tbody>
-            {mockInquiries.map(inq => {
+            {filtered.map(inq => {
               const sc = statusColors[inq.status] || statusColors.submitted;
               return (
                 <tr key={inq.id} style={{ cursor: 'pointer' }}>
@@ -36,16 +54,18 @@ export default function ParentCRM() {
                 </tr>
               );
             })}
+            {filtered.length === 0 && (
+              <tr><td colSpan={8} style={{ textAlign: 'center', padding: 32, color: 'var(--text-muted)' }}>No inquiries match your search.</td></tr>
+            )}
           </tbody>
         </table>
       </div>
 
-      {/* Pipeline view */}
       <h3 style={{ fontSize: 16, marginTop: 32, marginBottom: 16 }}>Pipeline View</h3>
       <div style={{ display: 'flex', gap: 12, overflowX: 'auto', paddingBottom: 16 }}>
         {['submitted', 'matching', 'tours_scheduled', 'enrolled'].map(stage => {
           const sc = statusColors[stage];
-          const items = mockInquiries.filter(i => i.status === stage);
+          const items = filtered.filter(i => i.status === stage);
           return (
             <div key={stage} style={{ minWidth: 240, flex: '0 0 240px', background: '#fff', borderRadius: 16, border: '1px solid var(--border)', padding: 16 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>

@@ -99,6 +99,31 @@
 .ctaText p { font-size: 18px; line-height: 1.6; color: #FCE3DA; }
 .ctaBtns { display: flex; gap: 12px; flex-wrap: wrap; }
 
+/* About */
+.aboutSection { padding: 104px 0; background: #fff; }
+.aboutGrid { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+.aboutContent { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.aboutContent h2 { font-size: clamp(30px, 3.2vw, 42px); line-height: 1.12; }
+.aboutContent p { font-size: 16px; line-height: 1.7; color: var(--text-body); }
+.aboutDetails { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.aboutCard { background: var(--bg); border-radius: 24px; padding: 28px; }
+.aboutCard h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+.aboutCard p { font-size: 15px; line-height: 1.65; color: var(--text-body); }
+.contactList { display: flex; flex-direction: column; gap: 14px; }
+.contactList > div { display: flex; align-items: center; gap: 12px; font-size: 15px; }
+.contactList a { color: var(--green-dark); font-weight: 500; text-decoration: none; }
+.contactList a:hover { text-decoration: underline; }
+
+/* Disclosure */
+.disclosureSection { padding: 0 0 40px; }
+.disclosureBanner {
+  display: flex; gap: 16px; align-items: flex-start;
+  background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 16px; padding: 24px 28px;
+}
+.disclosureBanner svg { flex: 0 0 auto; margin-top: 2px; }
+.disclosureBanner strong { font-size: 15px; display: block; margin-bottom: 6px; color: #92400E; }
+.disclosureBanner p { font-size: 14px; line-height: 1.65; color: #78350F; margin: 0; }
+
 @media (max-width: 768px) {
   .hero { padding-top: 32px; padding-bottom: 64px; gap: 40px; }
   .heroGrid { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 140px; }
@@ -109,5 +134,8 @@
   .parentsCard, .programsCard { padding: 32px; border-radius: 28px; }
   .featuresGrid { grid-template-columns: 1fr; }
   .promisesSection { padding: 64px 0; }
+  .aboutSection { padding: 64px 0; }
+  .aboutCard { padding: 20px; }
   .ctaBanner { padding: 48px 32px; border-radius: 28px; }
+  .disclosureBanner { padding: 20px; }
 }

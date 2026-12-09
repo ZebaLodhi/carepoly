@@ -23,10 +23,35 @@ export default function PartnerRegistration() {
     agree_referral: false, agree_terms: false,
   });
 
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+
   const u = (f, v) => setForm(p => ({ ...p, [f]: v }));
   const toggle = (f, v) => setForm(p => ({
     ...p, [f]: p[f].includes(v) ? p[f].filter(x => x !== v) : [...p[f], v]
   }));
+
+  const handleSubmit = async () => {
+    setSubmitting(true);
+    setSubmitError('');
+    try {
+      const res = await fetch('/api/providers/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setSubmitError(data.errors?.join(' ') || data.error || 'Something went wrong. Please try again.');
+        setSubmitting(false);
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setSubmitError('Could not connect to our server. Please try again or contact us at hello@carepoly.com.');
+    }
+    setSubmitting(false);
+  };
 
   if (submitted) {
     return (
@@ -189,7 +214,12 @@ export default function PartnerRegistration() {
             {step < 3 ? (
               <button className="btn btn-coral" onClick={() => setStep(step + 1)}>Continue</button>
             ) : (
-              <button className="btn btn-coral btn-lg" onClick={() => setSubmitted(true)} disabled={!form.agree_referral || !form.agree_terms}>Submit Application</button>
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8 }}>
+                {submitError && <p style={{ color: '#DC2626', fontSize: 14, textAlign: 'right' }}>{submitError}</p>}
+                <button className="btn btn-coral btn-lg" onClick={handleSubmit} disabled={!form.agree_referral || !form.agree_terms || submitting}>
+                  {submitting ? 'Submitting...' : 'Submit Application'}
+                </button>
+              </div>
             )}
           </div>
         </div>

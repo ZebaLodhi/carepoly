@@ -102,9 +102,31 @@ export default function FindChildcare() {
     }
   };
 
-  const handleSubmit = () => {
-    console.log('Inquiry submitted:', form);
-    setSubmitted(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [referenceId, setReferenceId] = useState('');
+
+  const handleSubmit = async () => {
+    setSubmitting(true);
+    setSubmitError('');
+    try {
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setSubmitError(data.errors?.join(' ') || data.error || 'Something went wrong. Please try again.');
+        setSubmitting(false);
+        return;
+      }
+      setReferenceId(data.reference_id || '');
+      setSubmitted(true);
+    } catch {
+      setSubmitError('Could not connect to our server. Please try again or contact us at hello@carepoly.com.');
+    }
+    setSubmitting(false);
   };
 
   if (submitted) {
@@ -116,7 +138,7 @@ export default function FindChildcare() {
             <div className={styles.successIcon}>&#x2705;</div>
             <h1>Your Childcare Request Is In!</h1>
             <p>A CarePoly guide will reach out within <strong>2 business hours</strong> to learn more about your family and start finding the right programs for you.</p>
-            <p style={{ color: 'var(--text-muted)', fontSize: 14 }}>Reference: INQ-{Date.now().toString(36).toUpperCase()}</p>
+            {referenceId && <p style={{ color: 'var(--text-muted)', fontSize: 14 }}>Reference: {referenceId}</p>}
             <div className={styles.successNext}>
               <h3>What happens next?</h3>
               <div className={styles.successSteps}>
@@ -377,7 +399,12 @@ export default function FindChildcare() {
             {step < STEPS.length - 1 ? (
               <button className="btn btn-coral" onClick={() => setStep(step + 1)} disabled={!canNext()}>Continue</button>
             ) : (
-              <button className="btn btn-coral btn-lg" onClick={handleSubmit}>Submit My Request</button>
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8 }}>
+                {submitError && <p style={{ color: '#DC2626', fontSize: 14, textAlign: 'right' }}>{submitError}</p>}
+                <button className="btn btn-coral btn-lg" onClick={handleSubmit} disabled={submitting}>
+                  {submitting ? 'Submitting...' : 'Submit My Request'}
+                </button>
+              </div>
             )}
           </div>
 
