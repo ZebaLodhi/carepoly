@@ -1,0 +1,40 @@
+.header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(247,243,236,0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; height: 72px;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+}
+.logo:hover { color: inherit; }
+.logoText { font: 600 22px/1 'Plus Jakarta Sans', sans-serif; }
+.logoAccent { color: var(--coral-text); }
+
+.nav {
+  display: flex; gap: 24px; font-size: 14px; font-weight: 500;
+}
+.nav a { color: var(--text); transition: color 0.15s; white-space: nowrap; }
+.nav a:hover { color: var(--coral-text); }
+
+.ctas { display: flex; gap: 8px; flex-shrink: 0; }
+
+.menuBtn {
+  display: none; background: none; border: none;
+  color: var(--text); cursor: pointer; padding: 8px;
+}
+
+@media (max-width: 1024px) {
+  .nav, .ctas { display: none; }
+  .menuBtn { display: block; }
+  .navOpen {
+    display: flex; flex-direction: column;
+    position: absolute; top: 72px; left: 0; right: 0;
+    background: var(--bg); padding: 20px 44px;
+    border-bottom: 1px solid var(--border);
+    gap: 12px; z-index: 99;
+  }
+}

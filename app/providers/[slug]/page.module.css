@@ -1,0 +1,134 @@
+.main { min-height: 100vh; padding-top: 68px; }
+
+.demoBanner {
+  background: #FEF3C7;
+  color: #92400E;
+  text-align: center;
+  padding: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.heroSection {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  gap: 32px;
+}
+.heroImage {
+  background: linear-gradient(135deg, var(--green-light), var(--green-dark));
+  border-radius: 16px;
+  min-height: 280px;
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+  position: relative;
+}
+.typeLabel {
+  background: rgba(255,255,255,0.9);
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+.heroInfo h1 { font-family: var(--font-heading); font-size: 2rem; margin-bottom: 8px; }
+.location { color: var(--text-muted); font-size: 15px; margin-bottom: 16px; }
+.quickStats { display: flex; gap: 20px; font-size: 14px; color: var(--text-secondary); margin-bottom: 12px; }
+.verifiedBadge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: #D1FAE5;
+  color: #065F46;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+.heroCta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 32px;
+}
+
+.mainCol {}
+.section {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.section:last-child { border-bottom: none; }
+.section h2 { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+.section p { font-size: 15px; line-height: 1.7; color: var(--text-secondary); }
+
+.disclaimer { font-size: 12px; color: var(--text-muted); font-style: italic; margin-bottom: 12px; }
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.detailGrid div { display: flex; flex-direction: column; gap: 2px; }
+.detailGrid strong { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.detailGrid span { font-size: 14px; text-transform: capitalize; }
+
+.tuitionGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.tuitionCard {
+  background: var(--cream);
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+}
+.tuitionLabel { display: block; font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: capitalize; margin-bottom: 4px; }
+.tuitionPrice { font-size: 18px; font-weight: 700; color: var(--green-dark); }
+
+.openingRow {
+  display: flex;
+  gap: 24px;
+  padding: 8px 0;
+  font-size: 14px;
+  border-bottom: 1px solid var(--bg-subtle);
+}
+.openingGroup { text-transform: capitalize; font-weight: 600; min-width: 100px; }
+
+.hoursGrid { max-width: 300px; }
+.hourRow { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; border-bottom: 1px solid var(--bg-subtle); }
+
+.sidebar { display: flex; flex-direction: column; gap: 20px; }
+.sideCard {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+.sideCard h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+
+.licenseInfo div { display: flex; justify-content: space-between; padding: 6px 0; font-size: 13px; border-bottom: 1px solid var(--bg-subtle); }
+.licenseInfo div:last-child { border-bottom: none; }
+.licenseActive { color: var(--green-dark); font-weight: 700; }
+.unverified { font-size: 12px; color: #92400E; background: #FEF3C7; padding: 8px; border-radius: 6px; margin-top: 12px; }
+
+.contactInfo { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.contactInfo a { color: var(--coral); text-decoration: underline; }
+
+.disclosure {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  padding: 16px;
+  background: var(--bg-subtle);
+  border-radius: 8px;
+}
+
+@media (max-width: 1024px) {
+  .heroSection { grid-template-columns: 1fr; }
+  .heroImage { min-height: 200px; }
+  .content { grid-template-columns: 1fr; }
+}

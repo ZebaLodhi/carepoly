@@ -1,0 +1,26 @@
+.footer {
+  background: #2F5D50; color: #D9E6DF;
+  padding: 72px 0 32px; border-radius: 40px 40px 0 0;
+  margin-top: 80px;
+}
+.footer a { color: #D9E6DF; transition: color 0.15s; }
+.footer a:hover { color: #F7F3EC; }
+.top {
+  display: flex; flex-wrap: wrap; gap: 44px;
+  justify-content: space-between; margin-bottom: 44px;
+}
+.brand { flex: 1 1 280px; max-width: 340px; display: flex; flex-direction: column; gap: 14px; }
+.brandLogo { display: flex; align-items: center; gap: 10px; }
+.brandLogo span { font: 600 22px/1 'Plus Jakarta Sans', sans-serif; color: #F7F3EC; }
+.brand p { font-size: 15px; line-height: 1.6; }
+.col { display: flex; flex-direction: column; gap: 12px; font-size: 15px; min-width: 130px; }
+.col strong { color: #F7F3EC; font-weight: 600; }
+.bottom {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+  border-top: 1px solid rgba(247,243,236,0.2); padding-top: 24px; font-size: 13px;
+}
+.legal { display: flex; gap: 24px; }
+.disclosure { flex: 1 1 100%; margin-top: 8px; font-size: 12px; opacity: 0.7; line-height: 1.5; }
+@media (max-width: 768px) {
+  .footer { border-radius: 28px 28px 0 0; }
+}
