@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarePoly Living Ecosystem</title>
+<meta name="claude:search" content="CarePoly living animated ecosystem visualization showing the full referral lifecycle. Parents sign up, get matched with daycares, book tours, provide feedback, and enroll. Daycares join as partners, receive qualified leads, confirm tours, and complete enrollment. Interactive flowchart with animated particles, timelines, and celebration effects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,400;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0F1A1E;
+  --bg2: #142228;
+  --bg3: #1A2E35;
+  --card: #1C3039;
+  --card-hover: #223A44;
+  --coral: #E07A5F;
+  --coral-dark: #C4583C;
+  --green: #81B29A;
+  --green-dark: #2F6F57;
+  --gold: #F2C14E;
+  --teal: #0F4C5C;
+  --text: #F7F3EC;
+  --text-dim: #9AAFB8;
+  --text-muted: #6B8A96;
+  --border: rgba(247,243,236,0.08);
+  --glow-coral: rgba(224,122,95,0.3);
+  --glow-green: rgba(129,178,154,0.3);
+  --glow-gold: rgba(242,193,78,0.3);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: Inter, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 3px; }
+
+.w { max-width: 1300px; margin: 0 auto; padding: 0 32px; }
+
+/* ===== HEADER ===== */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(15,26,30,0.85); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.site-header .w {
+  display: flex; align-items: center; justify-content: space-between; height: 72px;
+}
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo span { font: 700 22px/1 'Plus Jakarta Sans', sans-serif; }
+.logo .acc { color: var(--coral); }
+.header-nav { display: flex; gap: 24px; font-size: 14px; font-weight: 500; }
+.header-nav a { color: var(--text-dim); text-decoration: none; transition: color .2s; }
+.header-nav a:hover { color: var(--text); }
+
+/* ===== HERO ===== */
+.hero {
+  text-align: center; padding: 100px 0 60px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+  width: 900px; height: 900px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(224,122,95,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(224,122,95,0.12); border: 1px solid rgba(224,122,95,0.2);
+  border-radius: 999px; padding: 8px 20px; font-size: 13px; font-weight: 600;
+  color: var(--coral); margin-bottom: 28px; letter-spacing: 0.03em;
+}
+.hero-badge .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--coral); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:.4; transform:scale(1.6); } }
+
+.hero h1 {
+  font: 800 clamp(40px,5.5vw,72px)/1.05 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.03em; max-width: 900px; margin: 0 auto 24px;
+}
+.hero h1 em { font-family: Fraunces, serif; font-weight: 400; font-style: italic; color: var(--coral); }
+.hero .sub {
+  font-size: 19px; line-height: 1.65; color: var(--text-dim); max-width: 640px; margin: 0 auto 40px;
+}
+
+/* ===== ECOSYSTEM STATS ===== */
+.live-stats {
+  display: flex; justify-content: center; gap: 48px; flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.stat { text-align: center; }
+.stat-val {
+  font: 800 36px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--coral), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.stat-label { font-size: 13px; color: var(--text-muted); margin-top: 6px; font-weight: 500; }
+
+/* ===== SECTION HEADERS ===== */
+.section-label {
+  font: 700 13px/1 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.section-title {
+  font: 800 clamp(28px,3.6vw,48px)/1.1 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.025em; margin-bottom: 16px;
+}
+.section-title em { font-family: Fraunces, serif; font-weight: 400; font-style: italic; }
+
+/* ===== ECOSYSTEM CANVAS ===== */
+.ecosystem { padding: 80px 0; }
+
+.eco-canvas {
+  position: relative;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 32px;
+  padding: 48px;
+  overflow: hidden;
+  min-height: 500px;
+}
+
+.eco-canvas::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 50%, rgba(129,178,154,0.06) 0%, transparent 50%),
+    radial-gradient(circle at 85% 50%, rgba(224,122,95,0.06) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(242,193,78,0.04) 0%, transparent 40%);
+}
+
+/* Three Pillars */
+.eco-pillars {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 32px;
+  position: relative;
+  z-index: 2;
+}
+
+.pillar {
+  display: flex; flex-direction: column; align-items: center; gap: 20px;
+  text-align: center;
+}
+
+.pillar-icon {
+  width: 80px; height: 80px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px; position: relative;
+}
+
+.pillar-icon::after {
+  content: ''; position: absolute; inset: -6px; border-radius: 50%;
+  border: 2px dashed; opacity: 0.3; animation: spin 20s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.pillar-parents .pillar-icon { background: rgba(129,178,154,0.15); }
+.pillar-parents .pillar-icon::after { border-color: var(--green); }
+.pillar-carepoly .pillar-icon { background: rgba(242,193,78,0.15); }
+.pillar-carepoly .pillar-icon::after { border-color: var(--gold); }
+.pillar-daycare .pillar-icon { background: rgba(224,122,95,0.15); }
+.pillar-daycare .pillar-icon::after { border-color: var(--coral); }
+
+.pillar-name { font: 700 18px/1 'Plus Jakarta Sans', sans-serif; }
+.pillar-desc { font-size: 14px; color: var(--text-dim); line-height: 1.5; max-width: 220px; }
+
+/* Animated Flow Arrows */
+.flow-lines {
+  display: flex; justify-content: center; gap: 60px;
+  margin: 32px 0; position: relative; z-index: 2;
+}
+
+.flow-arrow {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; color: var(--text-muted);
+}
+
+.flow-dots {
+  display: flex; gap: 4px;
+}
+
+.flow-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  animation: flowMove 1.5s ease-in-out infinite;
+}
+
+.flow-arrow-right .flow-dot { background: var(--green); }
+.flow-arrow-left .flow-dot { background: var(--coral); }
+
+.flow-dot:nth-child(2) { animation-delay: 0.2s; }
+.flow-dot:nth-child(3) { animation-delay: 0.4s; }
+.flow-dot:nth-child(4) { animation-delay: 0.6s; }
+.flow-dot:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes flowMove {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* Activity Feed */
+.eco-feed {
+  margin-top: 32px;
+  background: rgba(15,26,30,0.6);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  position: relative; z-index: 2;
+}
+
+.feed-title {
+  font: 700 14px/1 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.feed-title .live-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #4ADE80; animation: pulse 2s infinite;
+}
+
+.feed-items { display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow: hidden; }
+
+.feed-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px; border-radius: 12px;
+  background: rgba(255,255,255,0.03);
+  font-size: 14px; animation: feedSlide 0.5s ease;
+}
+
+@keyframes feedSlide { from { opacity: 0; transform: translateY(-10px); } }
+
+.feed-icon {
+  width: 32px; height: 32px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex: 0 0 auto;
+}
+
+.feed-icon-green { background: rgba(129,178,154,0.15); }
+.feed-icon-coral { background: rgba(224,122,95,0.15); }
+.feed-icon-gold { background: rgba(242,193,78,0.15); }
+
+.feed-time { margin-left: auto; font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+
+/* ===== JOURNEY SECTIONS ===== */
+.journey { padding: 80px 0; }
+
+.journey-header { text-align: center; margin-bottom: 56px; }
+
+/* Timeline */
+.timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--border) 5%, var(--border) 95%, transparent);
+  transform: translateX(-50%);
+}
+
+.tl-stage {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 48px;
+  position: relative;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.tl-stage.visible { opacity: 1; transform: translateY(0); }
+
+.tl-stage:nth-child(even) { flex-direction: row-reverse; }
+
+.tl-side {
+  flex: 1;
+  min-width: 0;
+}
+
+.tl-node {
+  position: absolute;
+  left: 50%; top: 24px;
+  width: 44px; height: 44px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font: 700 16px/1 'Plus Jakarta Sans', sans-serif;
+  z-index: 3;
+  border: 3px solid var(--bg);
+}
+
+.tl-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 28px;
+  transition: background 0.2s, border-color 0.2s;
+  cursor: default;
+}
+
+.tl-card:hover {
+  background: var(--card-hover);
+  border-color: rgba(247,243,236,0.14);
+}
+
+.tl-card h3 {
+  font: 700 18px/1.2 'Plus Jakarta Sans', sans-serif;
+  margin-bottom: 10px;
+}
+
+.tl-card p {
+  font-size: 14px; line-height: 1.6; color: var(--text-dim); margin-bottom: 14px;
+}
+
+/* Stage detail boxes */
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.detail-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.detail-item .di-icon { font-size: 15px; }
+
+/* Match cards */
+.match-cards { display: flex; flex-direction: column; gap: 8px; }
+
+.match-card {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 14px;
+  transition: background 0.2s;
+}
+
+.match-card:hover { background: rgba(255,255,255,0.07); }
+
+.match-avatar {
+  width: 40px; height: 40px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex: 0 0 auto;
+}
+
+.match-info { flex: 1; min-width: 0; }
+.match-name { font-weight: 600; font-size: 14px; }
+.match-meta { font-size: 12px; color: var(--text-muted); }
+
+.match-pct {
+  font: 700 15px/1 'Plus Jakarta Sans', sans-serif;
+  padding: 6px 12px; border-radius: 999px;
+}
+
+.match-pct-high { background: rgba(129,178,154,0.2); color: var(--green); }
+.match-pct-mid { background: rgba(242,193,78,0.2); color: var(--gold); }
+
+/* Communication timeline */
+.comm-timeline { display: flex; flex-direction: column; gap: 6px; }
+
+.comm-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.comm-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  margin-top: 5px; flex: 0 0 auto;
+}
+
+.comm-dot-green { background: var(--green); }
+.comm-dot-coral { background: var(--coral); }
+.comm-dot-gold { background: var(--gold); }
+
+/* Tour calendar */
+.tour-cal {
+  background: rgba(255,255,255,0.03);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.tour-cal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 12px; font-weight: 600; font-size: 14px;
+}
+
+.tour-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+
+.tour-day {
+  padding: 8px 4px; border-radius: 10px; font-size: 13px; font-weight: 500;
+  color: var(--text-muted); transition: all 0.2s;
+}
+
+.tour-day-head { font-size: 11px; font-weight: 600; color: var(--text-muted); }
+.tour-day-available { background: rgba(129,178,154,0.12); color: var(--green); cursor: pointer; }
+.tour-day-available:hover { background: rgba(129,178,154,0.25); }
+.tour-day-selected { background: var(--green) !important; color: var(--bg) !important; }
+.tour-day-empty { visibility: hidden; }
+
+/* Satisfaction paths */
+.paths {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.path-card {
+  border-radius: 20px;
+  padding: 24px;
+  border: 1px solid var(--border);
+}
+
+.path-satisfied {
+  background: linear-gradient(135deg, rgba(129,178,154,0.1), rgba(129,178,154,0.03));
+  border-color: rgba(129,178,154,0.2);
+}
+
+.path-retry {
+  background: linear-gradient(135deg, rgba(224,122,95,0.1), rgba(224,122,95,0.03));
+  border-color: rgba(224,122,95,0.2);
+}
+
+.path-card h4 {
+  font: 700 15px/1 'Plus Jakarta Sans', sans-serif;
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.path-steps { display: flex; flex-direction: column; gap: 6px; }
+
+.path-step {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--text-dim);
+}
+
+.path-step-arrow { font-size: 10px; color: var(--text-muted); }
+
+/* Celebration */
+.celebration {
+  text-align: center;
+  padding: 32px;
+  background: linear-gradient(135deg, rgba(129,178,154,0.08), rgba(242,193,78,0.08));
+  border: 1px solid rgba(129,178,154,0.2);
+  border-radius: 24px;
+}
+
+.celebration-emoji { font-size: 48px; margin-bottom: 12px; animation: bounce 1s ease infinite; }
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+.celebration h3 {
+  font: 700 22px/1.2 'Plus Jakarta Sans', sans-serif;
+  margin-bottom: 8px;
+}
+
+.celebration p { font-size: 14px; color: var(--text-dim); }
+
+/* ===== DAYCARE JOURNEY ===== */
+.dc-journey { padding: 80px 0; }
+
+.dc-stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.dc-stage {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, border-color 0.3s;
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s;
+}
+
+.dc-stage.visible { opacity: 1; transform: translateY(0); }
+.dc-stage:hover { border-color: rgba(224,122,95,0.3); }
+
+.dc-stage-num {
+  font-family: Fraunces, serif; font-style: italic;
+  font-size: 48px; line-height: 1; color: var(--coral);
+  opacity: 0.3; position: absolute; top: 16px; right: 20px;
+}
+
+.dc-stage-icon {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: rgba(224,122,95,0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 16px;
+}
+
+.dc-stage h3 { font: 700 17px/1.2 'Plus Jakarta Sans', sans-serif; margin-bottom: 8px; }
+.dc-stage p { font-size: 14px; color: var(--text-dim); line-height: 1.55; margin-bottom: 12px; }
+
+.dc-detail-list { display: flex; flex-direction: column; gap: 4px; }
+.dc-detail {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--text-dim);
+}
+
+/* ===== REFERRAL FEE SECTION ===== */
+.referral-section { padding: 80px 0; }
+
+.ref-flow {
+  background: linear-gradient(135deg, var(--bg2), var(--bg3));
+  border: 1px solid var(--border);
+  border-radius: 32px;
+  padding: 48px;
+  display: flex; flex-wrap: wrap; gap: 32px; align-items: center;
+}
+
+.ref-flow-visual {
+  flex: 1 1 400px; min-width: 0;
+  display: flex; flex-direction: column; gap: 16px;
+}
+
+.ref-step {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px 20px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 16px;
+  transition: background 0.2s;
+}
+
+.ref-step:hover { background: rgba(255,255,255,0.07); }
+
+.ref-step-icon {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex: 0 0 auto;
+}
+
+.ref-step-icon-green { background: rgba(129,178,154,0.15); }
+.ref-step-icon-coral { background: rgba(224,122,95,0.15); }
+.ref-step-icon-gold { background: rgba(242,193,78,0.15); }
+
+.ref-step-text strong { font-size: 15px; display: block; margin-bottom: 2px; }
+.ref-step-text span { font-size: 13px; color: var(--text-dim); }
+
+.ref-connector {
+  width: 2px; height: 20px;
+  background: var(--border);
+  margin-left: 37px;
+}
+
+.ref-flow-summary {
+  flex: 1 1 300px; min-width: 0;
+  text-align: center;
+}
+
+.ref-amount {
+  font: 800 56px/1 'Plus Jakarta Sans', sans-serif;
+  background: linear-gradient(135deg, var(--gold), var(--coral));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+
+.ref-amount-label { font-size: 15px; color: var(--text-dim); margin-bottom: 24px; }
+
+.ref-features { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.ref-feature {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; color: var(--text-dim);
+}
+
+/* ===== FOOTER CTA ===== */
+.final-cta {
+  padding: 80px 0 100px;
+  text-align: center;
+}
+
+.final-cta-box {
+  background: linear-gradient(135deg, var(--coral), #d4654a);
+  border-radius: 40px;
+  padding: 72px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.final-cta-box::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.final-cta-box h2 {
+  font: 800 clamp(28px,3.5vw,44px)/1.1 'Plus Jakarta Sans', sans-serif;
+  color: #fff; margin-bottom: 16px; position: relative;
+}
+
+.final-cta-box h2 em { font-family: Fraunces, serif; font-weight: 400; color: #fff; }
+
+.final-cta-box p {
+  font-size: 18px; color: rgba(255,255,255,0.8);
+  max-width: 540px; margin: 0 auto 32px; position: relative;
+}
+
+.final-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 16px 32px; border-radius: 999px;
+  font: 600 16px/1 'Plus Jakarta Sans', sans-serif;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.btn:hover { transform: translateY(-2px); opacity: 0.9; }
+.btn-white { background: #fff; color: var(--coral-dark); }
+.btn-dark { background: var(--bg); color: #fff; }
+.btn-ghost { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+
+/* ===== DEMO BADGE ===== */
+.demo-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: 999px;
+  background: rgba(242,193,78,0.12); border: 1px solid rgba(242,193,78,0.2);
+  font-size: 11px; font-weight: 600; color: var(--gold);
+  margin-bottom: 10px;
+}
+
+/* ===== COLOR HELPERS ===== */
+.c-coral { color: var(--coral); }
+.c-green { color: var(--green); }
+.c-gold { color: var(--gold); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .eco-pillars { grid-template-columns: 1fr; gap: 24px; }
+  .flow-lines { flex-direction: column; align-items: center; }
+  .timeline::before { left: 24px; }
+  .tl-stage, .tl-stage:nth-child(even) { flex-direction: column; padding-left: 60px; }
+  .tl-node { left: 24px; }
+  .tl-side:empty { display: none; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .paths { grid-template-columns: 1fr; }
+  .ref-flow { flex-direction: column; }
+}
+
+@media (max-width: 600px) {
+  .w { padding: 0 16px; }
+  .eco-canvas { padding: 24px; border-radius: 20px; }
+  .live-stats { gap: 24px; }
+  .header-nav { display: none; }
+  .tl-card { padding: 20px; }
+  .dc-stages { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="w">
+    <div class="logo">
+      <svg width="30" height="30" viewBox="0 0 48 48"><path d="M24 43C10 39 5 24 8 8c14 3 19 18 16 35z" fill="#81B29A"/><path d="M24 43c14-4 19-19 16-35-14 3-19 18-16 35z" fill="#E07A5F" fill-opacity=".92"/></svg>
+      <span>Care<span class="acc">Poly</span></span>
+    </div>
+    <nav class="header-nav">
+      <a href="#ecosystem">Ecosystem</a>
+      <a href="#parent-journey">Parent Journey</a>
+      <a href="#daycare-journey">Daycare Journey</a>
+      <a href="#referral">Referral Flow</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="w">
+    <div class="hero-badge"><span class="pulse"></span> Live Ecosystem View</div>
+    <h1>See CarePoly <em>in action.</em></h1>
+    <p class="sub">Watch how parents find childcare, daycares fill enrollment, and CarePoly orchestrates every step of the journey — from first contact to confirmed placement.</p>
+    <div class="live-stats">
+      <div class="stat"><div class="stat-val" data-count="1247">0</div><div class="stat-label">Families Matched</div></div>
+      <div class="stat"><div class="stat-val" data-count="89">0</div><div class="stat-label">Partner Programs</div></div>
+      <div class="stat"><div class="stat-val" data-count="96">0</div><div class="stat-label">% Satisfaction</div></div>
+      <div class="stat"><div class="stat-val" data-count="312">0</div><div class="stat-label">Tours Booked</div></div>
+    </div>
+    <div class="demo-badge">Demonstration data for illustration purposes</div>
+  </div>
+</section>
+
+<!-- Ecosystem Canvas -->
+<section id="ecosystem" class="ecosystem">
+  <div class="w">
+    <div class="eco-canvas">
+
+      <!-- Three Pillars -->
+      <div class="eco-pillars">
+        <div class="pillar pillar-parents">
+          <div class="pillar-icon">&#x1F468;&#x200D;&#x1F467;</div>
+          <div class="pillar-name c-green">Parents</div>
+          <div class="pillar-desc">Families searching for quality childcare in Northern Virginia, Maryland &amp; DC</div>
+        </div>
+        <div class="pillar pillar-carepoly">
+          <div class="pillar-icon">&#x2728;</div>
+          <div class="pillar-name c-gold">CarePoly</div>
+          <div class="pillar-desc">Your dedicated childcare guide — matching, assisting, and following up tirelessly</div>
+        </div>
+        <div class="pillar pillar-daycare">
+          <div class="pillar-icon">&#x1F3EB;</div>
+          <div class="pillar-name c-coral">Daycares &amp; Preschools</div>
+          <div class="pillar-desc">Licensed programs looking to fill enrollment with qualified, matched families</div>
+        </div>
+      </div>
+
+      <!-- Flow Arrows -->
+      <div class="flow-lines">
+        <div class="flow-arrow flow-arrow-right">
+          <span>Requirements &amp; Needs</span>
+          <div class="flow-dots"><span class="flow-dot"></span><span class="flow-dot"></span><span class="flow-dot"></span><span class="flow-dot"></span><span class="flow-dot"></span></div>
+        </div>
+        <div class="flow-arrow flow-arrow-left">
+          <span>Qualified Leads &amp; Tours</span>
+          <div class="flow-dots"><span class="flow-dot"></span><span class="flow-dot"></span><span class="flow-dot"></span><span class="flow-dot"></span><span class="flow-dot"></span></div>
+        </div>
+      </div>
+
+      <!-- Live Activity Feed -->
+      <div class="eco-feed">
+        <div class="feed-title"><span class="live-dot"></span> Live Activity Feed</div>
+        <div class="feed-items" id="feed-items">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PARENT JOURNEY -->
+<section id="parent-journey" class="journey">
+  <div class="w">
+    <div class="journey-header">
+      <div class="section-label c-green">Parent Journey</div>
+      <h2 class="section-title">Every step, <em>guided.</em></h2>
+      <p style="color:var(--text-dim);max-width:600px;margin:0 auto;">From the moment a parent reaches out to the day their child starts at a program they love — CarePoly is there.</p>
+    </div>
+
+    <div class="timeline">
+
+      <!-- Stage 1: Discovery -->
+      <div class="tl-stage">
+        <div class="tl-side">
+          <div class="tl-card">
+            <div class="demo-badge">Sample Data</div>
+            <h3>&#x1F50D; Stage 1: Parent Discovers CarePoly</h3>
+            <p>A parent visits CarePoly, clicks "Find Childcare," creates an account, and submits their childcare request.</p>
+            <div class="detail-grid">
+              <div class="detail-item"><span class="di-icon">&#x1F476;</span> Child's age: 2 years</div>
+              <div class="detail-item"><span class="di-icon">&#x1F4CD;</span> Ashburn, VA 20147</div>
+              <div class="detail-item"><span class="di-icon">&#x1F4C5;</span> Start: March 2027</div>
+              <div class="detail-item"><span class="di-icon">&#x23F0;</span> Full-time care</div>
+              <div class="detail-item"><span class="di-icon">&#x1F4B0;</span> Budget: $1,800/mo</div>
+              <div class="detail-item"><span class="di-icon">&#x2B50;</span> Montessori preferred</div>
+            </div>
+          </div>
+        </div>
+        <div class="tl-node" style="background:var(--green);color:var(--bg)">1</div>
+        <div class="tl-side"></div>
+      </div>
+
+      <!-- Stage 2: Matching -->
+      <div class="tl-stage">
+        <div class="tl-side"></div>
+        <div class="tl-node" style="background:var(--gold);color:var(--bg)">2</div>
+        <div class="tl-side">
+          <div class="tl-card">
+            <div class="demo-badge">Sample Data</div>
+            <h3>&#x1F9E0; Stage 2: CarePoly Matches</h3>
+            <p>CarePoly's matching engine processes requirements and identifies the best-fit programs with availability.</p>
+            <div class="match-cards">
+              <div class="match-card">
+                <div class="match-avatar" style="background:rgba(129,178,154,0.15)">&#x1F31F;</div>
+                <div class="match-info"><div class="match-name">Little Stars Preschool</div><div class="match-meta">Montessori · 1.2 mi · Openings available</div></div>
+                <div class="match-pct match-pct-high">96%</div>
+              </div>
+              <div class="match-card">
+                <div class="match-avatar" style="background:rgba(242,193,78,0.15)">&#x1F31E;</div>
+                <div class="match-info"><div class="match-name">Bright Beginnings</div><div class="match-meta">Play-based · 2.8 mi · Limited spots</div></div>
+                <div class="match-pct match-pct-high">92%</div>
+              </div>
+              <div class="match-card">
+                <div class="match-avatar" style="background:rgba(224,122,95,0.15)">&#x1F496;</div>
+                <div class="match-info"><div class="match-name">Happy Hearts Academy</div><div class="match-meta">Reggio-inspired · 3.4 mi · Openings</div></div>
+                <div class="match-pct match-pct-mid">88%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage 3: Personal Assistance -->
+      <div class="tl-stage">
+        <div class="tl-side">
+          <div class="tl-card">
+            <h3>&#x1F4AC; Stage 3: Personal Assistance</h3>
+            <p>A CarePoly guide personally works with the parent — answering questions, comparing options, and coordinating with programs.</p>
+            <div class="comm-timeline">
+              <div class="comm-item"><span class="comm-dot comm-dot-green"></span><span>Parent submits inquiry</span></div>
+              <div class="comm-item"><span class="comm-dot comm-dot-gold"></span><span>CarePoly contacts parent within 2 hours</span></div>
+              <div class="comm-item"><span class="comm-dot comm-dot-gold"></span><span>Guide confirms daycare availability</span></div>
+              <div class="comm-item"><span class="comm-dot comm-dot-coral"></span><span>Daycare shares open tour slots</span></div>
+              <div class="comm-item"><span class="comm-dot comm-dot-gold"></span><span>Tour scheduled for parent</span></div>
+              <div class="comm-item"><span class="comm-dot comm-dot-green"></span><span>Parent receives tour confirmation</span></div>
+              <div class="comm-item"><span class="comm-dot comm-dot-green"></span><span>Reminder sent 24 hours before tour</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="tl-node" style="background:var(--coral);color:#fff">3</div>
+        <div class="tl-side"></div>
+      </div>
+
+      <!-- Stage 4: Tour Booking -->
+      <div class="tl-stage">
+        <div class="tl-side"></div>
+        <div class="tl-node" style="background:var(--green);color:var(--bg)">4</div>
+        <div class="tl-side">
+          <div class="tl-card">
+            <h3>&#x1F4C5; Stage 4: Tour Booking</h3>
+            <p>Parent selects a daycare, picks a tour time, and both parties receive instant confirmation.</p>
+            <div class="tour-cal">
+              <div class="tour-cal-header"><span>March 2027</span><span style="font-size:12px;color:var(--text-muted)">Little Stars Preschool</span></div>
+              <div class="tour-days">
+                <div class="tour-day tour-day-head">M</div><div class="tour-day tour-day-head">T</div><div class="tour-day tour-day-head">W</div><div class="tour-day tour-day-head">T</div><div class="tour-day tour-day-head">F</div><div class="tour-day tour-day-head">S</div><div class="tour-day tour-day-head">S</div>
+                <div class="tour-day tour-day-empty"></div><div class="tour-day tour-day-empty"></div><div class="tour-day tour-day-empty"></div><div class="tour-day tour-day-empty"></div><div class="tour-day tour-day-empty"></div><div class="tour-day">1</div><div class="tour-day">2</div>
+                <div class="tour-day tour-day-available">3</div><div class="tour-day">4</div><div class="tour-day tour-day-available">5</div><div class="tour-day">6</div><div class="tour-day tour-day-available">7</div><div class="tour-day">8</div><div class="tour-day">9</div>
+                <div class="tour-day">10</div><div class="tour-day tour-day-available">11</div><div class="tour-day tour-day-selected">12</div><div class="tour-day">13</div><div class="tour-day tour-day-available">14</div><div class="tour-day">15</div><div class="tour-day">16</div>
+                <div class="tour-day tour-day-available">17</div><div class="tour-day">18</div><div class="tour-day tour-day-available">19</div><div class="tour-day">20</div><div class="tour-day">21</div><div class="tour-day">22</div><div class="tour-day">23</div>
+              </div>
+            </div>
+            <div style="margin-top:12px;padding:12px 16px;background:rgba(129,178,154,0.1);border-radius:12px;font-size:13px;display:flex;align-items:center;gap:8px;">
+              <span style="font-size:16px">&#x2705;</span> Tour confirmed: Wed, March 12 at 10:00 AM
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage 5: Follow-up -->
+      <div class="tl-stage">
+        <div class="tl-side">
+          <div class="tl-card">
+            <h3>&#x1F91D; Stage 5: Follow-up &amp; Satisfaction</h3>
+            <p>CarePoly never abandons a parent. After every tour, the guide checks in and helps the parent decide — or finds a better match.</p>
+            <div class="paths">
+              <div class="path-card path-satisfied">
+                <h4><span style="font-size:18px">&#x1F60A;</span> Satisfied</h4>
+                <div class="path-steps">
+                  <div class="path-step"><span class="path-step-arrow">&#x25B6;</span> Parent loves the program</div>
+                  <div class="path-step"><span class="path-step-arrow">&#x25B6;</span> CarePoly helps with enrollment</div>
+                  <div class="path-step"><span class="path-step-arrow">&#x25B6;</span> Proceed to enrollment</div>
+                </div>
+              </div>
+              <div class="path-card path-retry">
+                <h4><span style="font-size:18px">&#x1F504;</span> Not the right fit</h4>
+                <div class="path-steps">
+                  <div class="path-step"><span class="path-step-arrow">&#x25B6;</span> Parent shares feedback</div>
+                  <div class="path-step"><span class="path-step-arrow">&#x25B6;</span> CarePoly finds new matches</div>
+                  <div class="path-step"><span class="path-step-arrow">&#x25B6;</span> New tour is scheduled</div>
+                  <div class="path-step"><span class="path-step-arrow">&#x25B6;</span> Loop continues until satisfied</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tl-node" style="background:var(--gold);color:var(--bg)">5</div>
+        <div class="tl-side"></div>
+      </div>
+
+      <!-- Stage 6: Enrollment -->
+      <div class="tl-stage">
+        <div class="tl-side"></div>
+        <div class="tl-node" style="background:var(--coral);color:#fff">6</div>
+        <div class="tl-side">
+          <div class="tl-card" style="border-color:rgba(129,178,154,0.3)">
+            <h3>&#x1F389; Stage 6: Successful Enrollment</h3>
+            <p>The parent chooses a daycare, enrollment is confirmed by both sides, and CarePoly records the successful placement.</p>
+            <div class="celebration">
+              <div class="celebration-emoji">&#x1F389;</div>
+              <h3>Enrollment Confirmed!</h3>
+              <p>Emma starts at Little Stars Preschool on March 24, 2027. Another family, another perfect match.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DAYCARE JOURNEY -->
+<section id="daycare-journey" class="dc-journey">
+  <div class="w">
+    <div class="journey-header">
+      <div class="section-label c-coral">Daycare &amp; Preschool Journey</div>
+      <h2 class="section-title">Enrollment growth, <em>on results.</em></h2>
+      <p style="color:var(--text-dim);max-width:600px;margin:0 auto;">How daycare partners work with CarePoly — from sign-up to receiving enrolled families and completing the referral transaction.</p>
+    </div>
+
+    <div class="dc-stages">
+      <div class="dc-stage">
+        <span class="dc-stage-num">1</span>
+        <div class="dc-stage-icon">&#x1F4DD;</div>
+        <h3>Daycare Joins CarePoly</h3>
+        <p>A daycare owner discovers CarePoly, registers as a partner, and builds their program profile.</p>
+        <div class="dc-detail-list">
+          <div class="dc-detail"><span>&#x2713;</span> Program details &amp; philosophy</div>
+          <div class="dc-detail"><span>&#x2713;</span> Licensing &amp; registration</div>
+          <div class="dc-detail"><span>&#x2713;</span> Ages served &amp; schedule</div>
+          <div class="dc-detail"><span>&#x2713;</span> Tuition &amp; availability</div>
+        </div>
+      </div>
+
+      <div class="dc-stage">
+        <span class="dc-stage-num">2</span>
+        <div class="dc-stage-icon">&#x1F4E5;</div>
+        <h3>Receive Qualified Leads</h3>
+        <p>CarePoly sends pre-screened families that match the program's age range, schedule, and openings.</p>
+        <div class="dc-detail-list">
+          <div class="dc-detail"><span>&#x2713;</span> Families already vetted by CarePoly</div>
+          <div class="dc-detail"><span>&#x2713;</span> Age, schedule &amp; budget confirmed</div>
+          <div class="dc-detail"><span>&#x2713;</span> Families ready to tour</div>
+        </div>
+      </div>
+
+      <div class="dc-stage">
+        <span class="dc-stage-num">3</span>
+        <div class="dc-stage-icon">&#x1F3E0;</div>
+        <h3>Welcome Tours</h3>
+        <p>CarePoly schedules tours at times that work for both the daycare and the family. The daycare hosts.</p>
+        <div class="dc-detail-list">
+          <div class="dc-detail"><span>&#x2713;</span> Tours pre-booked by CarePoly</div>
+          <div class="dc-detail"><span>&#x2713;</span> Families arrive informed</div>
+          <div class="dc-detail"><span>&#x2713;</span> Daycare can confirm or reschedule</div>
+        </div>
+      </div>
+
+      <div class="dc-stage">
+        <span class="dc-stage-num">4</span>
+        <div class="dc-stage-icon">&#x2705;</div>
+        <h3>Confirm Enrollment</h3>
+        <p>When a referred family enrolls, the daycare confirms enrollment in the CarePoly system.</p>
+        <div class="dc-detail-list">
+          <div class="dc-detail"><span>&#x2713;</span> Family signs enrollment agreement</div>
+          <div class="dc-detail"><span>&#x2713;</span> Daycare marks child as enrolled</div>
+          <div class="dc-detail"><span>&#x2713;</span> CarePoly records placement</div>
+        </div>
+      </div>
+
+      <div class="dc-stage">
+        <span class="dc-stage-num">5</span>
+        <div class="dc-stage-icon">&#x1F4B8;</div>
+        <h3>Referral Fee Transaction</h3>
+        <p>CarePoly invoices the referral fee only upon confirmed enrollment. No listing fees, no upfront cost.</p>
+        <div class="dc-detail-list">
+          <div class="dc-detail"><span>&#x2713;</span> Pay only on successful enrollment</div>
+          <div class="dc-detail"><span>&#x2713;</span> Clear refund policy</div>
+          <div class="dc-detail"><span>&#x2713;</span> Transparent invoicing</div>
+        </div>
+      </div>
+
+      <div class="dc-stage">
+        <span class="dc-stage-num">6</span>
+        <div class="dc-stage-icon">&#x1F4C8;</div>
+        <h3>Ongoing Partnership</h3>
+        <p>The daycare continues receiving new matched families. CarePoly tracks all referrals and placements transparently.</p>
+        <div class="dc-detail-list">
+          <div class="dc-detail"><span>&#x2713;</span> Dashboard with lead &amp; enrollment data</div>
+          <div class="dc-detail"><span>&#x2713;</span> Referral history &amp; payment records</div>
+          <div class="dc-detail"><span>&#x2713;</span> Steady enrollment pipeline</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERRAL FEE FLOW -->
+<section id="referral" class="referral-section">
+  <div class="w">
+    <div class="journey-header">
+      <div class="section-label c-gold">Transparent Referral Flow</div>
+      <h2 class="section-title">Every placement, <em>tracked.</em></h2>
+      <p style="color:var(--text-dim);max-width:600px;margin:0 auto;">From successful enrollment to referral fee — the entire transaction is recorded transparently.</p>
+    </div>
+
+    <div class="ref-flow">
+      <div class="ref-flow-visual">
+        <div class="ref-step">
+          <div class="ref-step-icon ref-step-icon-green">&#x1F468;&#x200D;&#x1F467;</div>
+          <div class="ref-step-text"><strong>Family enrolls at daycare</strong><span>Parent signs enrollment agreement with the matched program</span></div>
+        </div>
+        <div class="ref-connector"></div>
+        <div class="ref-step">
+          <div class="ref-step-icon ref-step-icon-coral">&#x1F3EB;</div>
+          <div class="ref-step-text"><strong>Daycare confirms enrollment</strong><span>Program marks child as enrolled in CarePoly system</span></div>
+        </div>
+        <div class="ref-connector"></div>
+        <div class="ref-step">
+          <div class="ref-step-icon ref-step-icon-gold">&#x2728;</div>
+          <div class="ref-step-text"><strong>CarePoly records placement</strong><span>Successful referral logged with enrollment date and details</span></div>
+        </div>
+        <div class="ref-connector"></div>
+        <div class="ref-step">
+          <div class="ref-step-icon ref-step-icon-gold">&#x1F4E4;</div>
+          <div class="ref-step-text"><strong>Referral fee invoiced</strong><span>CarePoly invoices the daycare partner for the successful referral</span></div>
+        </div>
+        <div class="ref-connector"></div>
+        <div class="ref-step">
+          <div class="ref-step-icon ref-step-icon-green">&#x2705;</div>
+          <div class="ref-step-text"><strong>Transaction complete</strong><span>Payment received. Full record available in partner dashboard.</span></div>
+        </div>
+      </div>
+
+      <div class="ref-flow-summary">
+        <div class="demo-badge" style="margin-bottom:20px">Illustration Only</div>
+        <div class="ref-amount">$0</div>
+        <div class="ref-amount-label">upfront cost for daycares to join</div>
+        <div class="ref-features">
+          <div class="ref-feature"><span class="c-green">&#x2713;</span> Pay only on confirmed enrollment</div>
+          <div class="ref-feature"><span class="c-green">&#x2713;</span> Clear refund terms in writing</div>
+          <div class="ref-feature"><span class="c-green">&#x2713;</span> No listing fees, ever</div>
+          <div class="ref-feature"><span class="c-green">&#x2713;</span> Full transparency on every referral</div>
+          <div class="ref-feature"><span class="c-green">&#x2713;</span> Free for families, always</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="w">
+    <div class="final-cta-box">
+      <h2>The ecosystem that makes childcare <em>work.</em></h2>
+      <p>Parents find care. Programs fill seats. CarePoly makes it happen — every step of the way.</p>
+      <div class="final-btns">
+        <a href="#" class="btn btn-white">Find Childcare</a>
+        <a href="#" class="btn btn-dark">Partner With CarePoly</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  // --- Counter Animation ---
+  const counters = document.querySelectorAll('[data-count]');
+  const countObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.count);
+      const suffix = el.closest('.stat')?.querySelector('.stat-label')?.textContent.includes('%') ? '%' : '';
+      let current = 0;
+      const step = Math.ceil(target / 60);
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(timer); }
+        el.textContent = current.toLocaleString() + (suffix && current === target ? suffix : '');
+      }, 25);
+      countObs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => countObs.observe(c));
+
+  // --- Scroll Reveal ---
+  const revealEls = document.querySelectorAll('.tl-stage, .dc-stage');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  // --- Live Feed ---
+  const feedData = [
+    { icon: '&#x1F468;&#x200D;&#x1F467;', cls: 'feed-icon-green', text: '<strong>Sarah M.</strong> submitted a childcare request for infant care in Ashburn, VA', time: 'Just now' },
+    { icon: '&#x1F9E0;', cls: 'feed-icon-gold', text: '<strong>CarePoly</strong> matched Sarah with 3 programs — highest match: 96%', time: '2 min ago' },
+    { icon: '&#x1F3EB;', cls: 'feed-icon-coral', text: '<strong>Little Stars Preschool</strong> confirmed tour availability for March 12', time: '5 min ago' },
+    { icon: '&#x1F4AC;', cls: 'feed-icon-gold', text: '<strong>CarePoly guide</strong> called David R. to discuss his shortlist', time: '8 min ago' },
+    { icon: '&#x2705;', cls: 'feed-icon-green', text: '<strong>Bright Beginnings</strong> confirmed enrollment for the Thompson family', time: '12 min ago' },
+    { icon: '&#x1F4B8;', cls: 'feed-icon-gold', text: 'Referral fee recorded for <strong>Happy Hearts Academy</strong> — placement confirmed', time: '15 min ago' },
+    { icon: '&#x1F4CD;', cls: 'feed-icon-green', text: '<strong>Maria L.</strong> is searching for preschool near Rockville, MD', time: '18 min ago' },
+    { icon: '&#x1F4C5;', cls: 'feed-icon-coral', text: 'Tour booked: <strong>Sunshine Kids</strong> — Wed at 10 AM for the Kim family', time: '22 min ago' },
+    { icon: '&#x1F60A;', cls: 'feed-icon-green', text: '<strong>Jessica P.</strong> loved her tour at Bright Beginnings — proceeding to enrollment', time: '25 min ago' },
+    { icon: '&#x1F504;', cls: 'feed-icon-gold', text: '<strong>CarePoly</strong> is finding new matches for the Garcia family after tour feedback', time: '30 min ago' },
+    { icon: '&#x1F4DD;', cls: 'feed-icon-coral', text: '<strong>Montessori Garden</strong> joined CarePoly as a new partner program', time: '35 min ago' },
+    { icon: '&#x1F389;', cls: 'feed-icon-green', text: '<strong>Enrollment confirmed!</strong> Noah starts at Tiny Explorers on April 1', time: '40 min ago' },
+  ];
+
+  const feedContainer = document.getElementById('feed-items');
+  let feedIndex = 0;
+
+  function addFeedItem() {
+    const data = feedData[feedIndex % feedData.length];
+    const item = document.createElement('div');
+    item.className = 'feed-item';
+    item.innerHTML = `<div class="feed-icon ${data.cls}">${data.icon}</div><div>${data.text}</div><div class="feed-time">${data.time}</div>`;
+    feedContainer.prepend(item);
+    if (feedContainer.children.length > 8) feedContainer.removeChild(feedContainer.lastChild);
+    feedIndex++;
+  }
+
+  // Initial feed
+  for (let i = feedData.length - 1; i >= Math.max(0, feedData.length - 6); i--) {
+    const data = feedData[i];
+    const item = document.createElement('div');
+    item.className = 'feed-item';
+    item.innerHTML = `<div class="feed-icon ${data.cls}">${data.icon}</div><div>${data.text}</div><div class="feed-time">${data.time}</div>`;
+    feedContainer.appendChild(item);
+  }
+
+  // Add new items periodically
+  setInterval(addFeedItem, 4000);
+
+});
+</script>
+</body>
+</html>
