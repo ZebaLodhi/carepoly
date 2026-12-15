@@ -1,11 +1,20 @@
 'use client';
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Logo from './Logo';
 import styles from './Header.module.css';
 
 export default function Header({ variant = 'marketing' }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+
+  const navLinks = [
+    { href: '/', label: 'Home' },
+    { href: '/find-childcare', label: 'For Parents' },
+    { href: '/partner', label: 'For Providers' },
+    { href: '/ecosystem', label: 'How It Works' },
+  ];
 
   return (
     <header className={styles.header}>
@@ -27,15 +36,22 @@ export default function Header({ variant = 'marketing' }) {
         </button>
 
         <nav className={`${styles.nav} ${menuOpen ? styles.navOpen : ''}`}>
-          <Link href="/" onClick={() => setMenuOpen(false)}>Home</Link>
-          <Link href="/find-childcare" onClick={() => setMenuOpen(false)}>For Parents</Link>
-          <Link href="/partner" onClick={() => setMenuOpen(false)}>For Daycares</Link>
-          <Link href="/search" onClick={() => setMenuOpen(false)}>Search</Link>
-          <Link href="/ecosystem" onClick={() => setMenuOpen(false)}>How It Works</Link>
+          {navLinks.map(link => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={pathname === link.href ? styles.navActive : ''}
+              onClick={() => setMenuOpen(false)}
+            >
+              {link.label}
+            </Link>
+          ))}
+          <div className={styles.mobileCtas}>
+            <Link href="/find-childcare" className="btn btn-coral btn-sm" onClick={() => setMenuOpen(false)}>Find Childcare</Link>
+          </div>
         </nav>
 
         <div className={styles.ctas}>
-          <Link href="/login" className="btn btn-outline btn-sm">Log In</Link>
           <Link href="/find-childcare" className="btn btn-coral btn-sm">Find Childcare</Link>
         </div>
       </div>

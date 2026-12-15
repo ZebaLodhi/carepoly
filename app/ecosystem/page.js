@@ -71,6 +71,10 @@ export default function EcosystemPage() {
           </div>
         </section>
 
+        <div style={{ textAlign: 'center', padding: '32px 0' }}>
+          <Link href="/find-childcare" className="btn btn-coral">Ready to start? Find Childcare &rarr;</Link>
+        </div>
+
         <section className={styles.section}>
           <h2>The Daycare Partner Journey</h2>
           <p className={styles.sectionDesc}>Join our network at zero cost. Pay only when families enroll.</p>
@@ -84,6 +88,10 @@ export default function EcosystemPage() {
             ))}
           </div>
         </section>
+
+        <div style={{ textAlign: 'center', padding: '32px 0' }}>
+          <Link href="/partner" className="btn btn-dark">Join our provider network &rarr;</Link>
+        </div>
 
         <section className={styles.section} style={{ background: 'var(--green-dark)', color: 'white' }}>
           <h2 style={{ color: 'white' }}>How Revenue Works</h2>

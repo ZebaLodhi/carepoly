@@ -28,10 +28,32 @@ export const metadata = {
   },
 };
 
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: 'CarePoly',
+  description: 'Childcare referral and enrollment service connecting families with quality daycares and preschools in Northern Virginia, Maryland, and Washington, DC.',
+  url: 'https://carepoly.vercel.app',
+  email: 'hello@carepoly.com',
+  areaServed: [
+    { '@type': 'State', name: 'Virginia' },
+    { '@type': 'State', name: 'Maryland' },
+    { '@type': 'AdministrativeArea', name: 'Washington, DC' },
+  ],
+  serviceType: 'Childcare Referral Service',
+  priceRange: 'Free for families',
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

@@ -47,7 +47,27 @@ export default function TermsOfService() {
 
           <section>
             <h2 style={{ fontSize: 22, color: 'var(--text)', marginBottom: 12 }}>Limitation of Liability</h2>
-            <p>CarePoly facilitates introductions between families and childcare providers. We are not responsible for the quality of care provided, enrollment decisions, or disputes between parents and providers.</p>
+            <p>CarePoly facilitates introductions between families and childcare providers. We are not responsible for the quality of care provided, enrollment decisions, or disputes between parents and providers. To the maximum extent permitted by law, CarePoly shall not be liable for any indirect, incidental, or consequential damages arising from your use of the service.</p>
+          </section>
+
+          <section>
+            <h2 style={{ fontSize: 22, color: 'var(--text)', marginBottom: 12 }}>Age Requirements</h2>
+            <p>You must be at least 18 years of age to use CarePoly&apos;s services, submit an inquiry, or register as a provider. By using CarePoly, you represent that you are at least 18 years old.</p>
+          </section>
+
+          <section>
+            <h2 style={{ fontSize: 22, color: 'var(--text)', marginBottom: 12 }}>Governing Law</h2>
+            <p>These terms are governed by the laws of the Commonwealth of Virginia, without regard to conflict of law principles. Any legal action arising from these terms or your use of CarePoly shall be brought in the courts located in Virginia.</p>
+          </section>
+
+          <section>
+            <h2 style={{ fontSize: 22, color: 'var(--text)', marginBottom: 12 }}>Dispute Resolution</h2>
+            <p>If you have a dispute with CarePoly, we encourage you to contact us first at <a href="mailto:hello@carepoly.com" style={{ color: 'var(--coral-text)' }}>hello@carepoly.com</a> so we can attempt to resolve it informally. If we cannot resolve the dispute within 30 days, either party may pursue formal legal remedies as described above.</p>
+          </section>
+
+          <section>
+            <h2 style={{ fontSize: 22, color: 'var(--text)', marginBottom: 12 }}>Changes to These Terms</h2>
+            <p>We may update these terms from time to time. When we do, we will update the &quot;Last updated&quot; date at the top of this page. Continued use of CarePoly after changes constitutes acceptance of the updated terms.</p>
           </section>
 
           <section>

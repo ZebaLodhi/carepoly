@@ -1,5 +1,6 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect, Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -33,10 +34,29 @@ const DAYCARE_TYPES = [
   { value: 'no_preference', label: 'No preference' },
 ];
 
-export default function FindChildcare() {
+const FORM_STORAGE_KEY = 'carepoly_inquiry_draft';
+
+function getStoredForm() {
+  if (typeof window === 'undefined') return null;
+  try {
+    const stored = localStorage.getItem(FORM_STORAGE_KEY);
+    if (!stored) return null;
+    const parsed = JSON.parse(stored);
+    if (Date.now() - (parsed._savedAt || 0) > 7 * 24 * 60 * 60 * 1000) {
+      localStorage.removeItem(FORM_STORAGE_KEY);
+      return null;
+    }
+    return parsed;
+  } catch { return null; }
+}
+
+function FindChildcareInner() {
+  const searchParams = useSearchParams();
   const [step, setStep] = useState(0);
   const [submitted, setSubmitted] = useState(false);
-  const [form, setForm] = useState({
+  const [restored, setRestored] = useState(false);
+
+  const defaultForm = {
     zip_code: '',
     search_radius_miles: '15',
     children: [{ name: '', dob: '', age_description: '' }],
@@ -56,7 +76,51 @@ export default function FindChildcare() {
     email: '',
     phone: '',
     consent_share_contact: false,
-  });
+    lead_source: '',
+    utm_source: '',
+    utm_medium: '',
+    utm_campaign: '',
+    provider_interest: '',
+  };
+
+  const [form, setForm] = useState(defaultForm);
+
+  useEffect(() => {
+    const utmSource = searchParams.get('utm_source') || '';
+    const utmMedium = searchParams.get('utm_medium') || '';
+    const utmCampaign = searchParams.get('utm_campaign') || '';
+    const providerInterest = searchParams.get('provider') || '';
+    let leadSource = '';
+    if (utmSource) leadSource = utmSource;
+    else if (document.referrer) {
+      try {
+        const ref = new URL(document.referrer).hostname;
+        if (ref.includes('google')) leadSource = 'google_organic';
+        else if (ref.includes('facebook') || ref.includes('fb.com')) leadSource = 'facebook_organic';
+        else if (ref.includes('instagram')) leadSource = 'instagram';
+        else if (ref !== window.location.hostname) leadSource = 'referral';
+      } catch {}
+    }
+    if (!leadSource) leadSource = 'direct';
+
+    const stored = getStoredForm();
+    if (stored) {
+      const { _savedAt, _savedStep, ...formData } = stored;
+      setForm(prev => ({ ...prev, ...formData, lead_source: leadSource, utm_source: utmSource, utm_medium: utmMedium, utm_campaign: utmCampaign, provider_interest: providerInterest || formData.provider_interest || '' }));
+      setStep(_savedStep || 0);
+      setRestored(true);
+    } else {
+      setForm(prev => ({ ...prev, lead_source: leadSource, utm_source: utmSource, utm_medium: utmMedium, utm_campaign: utmCampaign, provider_interest: providerInterest }));
+    }
+  }, [searchParams]);
+
+  useEffect(() => {
+    if (!submitted && form.zip_code) {
+      try {
+        localStorage.setItem(FORM_STORAGE_KEY, JSON.stringify({ ...form, _savedAt: Date.now(), _savedStep: step }));
+      } catch {}
+    }
+  }, [form, step, submitted]);
 
   const update = (field, value) => setForm(prev => ({ ...prev, [field]: value }));
   const toggleArray = (field, value) => {
@@ -123,6 +187,7 @@ export default function FindChildcare() {
       }
       setReferenceId(data.reference_id || '');
       setSubmitted(true);
+      try { localStorage.removeItem(FORM_STORAGE_KEY); } catch {}
     } catch {
       setSubmitError('Could not connect to our server. Please try again or contact us at hello@carepoly.com.');
     }
@@ -147,7 +212,11 @@ export default function FindChildcare() {
                 <div className={styles.successStep}><span className={styles.successStepNum}>3</span><div><strong>Tour scheduling</strong><p>We&apos;ll arrange visits at times that work for you.</p></div></div>
               </div>
             </div>
-            <Link href="/" className="btn btn-coral">Back to Home</Link>
+            <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+              <Link href="/" className="btn btn-coral">Back to Home</Link>
+              <Link href="/search" className="btn btn-outline">Browse Providers</Link>
+            </div>
+            <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 16 }}>Know another parent searching for childcare? <a href="https://carepoly.vercel.app/find-childcare" style={{ color: 'var(--coral-text)', fontWeight: 600 }}>Share CarePoly</a></p>
           </div>
         </div>
         <Footer />
@@ -162,6 +231,16 @@ export default function FindChildcare() {
         <div className={styles.pageHeader}>
           <h1>Find the right childcare for your family</h1>
           <p>Tell us what you need and a CarePoly guide will find programs that fit. Free for families, always.</p>
+          {form.provider_interest && (
+            <div style={{ background: 'rgba(129,178,154,0.12)', borderRadius: 12, padding: '12px 16px', fontSize: 14, color: 'var(--green-dark)', marginTop: 8 }}>
+              You&apos;re inquiring about <strong>{form.provider_interest.replace(/-/g, ' ')}</strong> — we&apos;ll include them in your matches.
+            </div>
+          )}
+          {restored && (
+            <div style={{ background: 'rgba(242,193,78,0.12)', borderRadius: 12, padding: '12px 16px', fontSize: 14, color: '#92400E', marginTop: 8 }}>
+              Welcome back! We saved your progress from last time.
+            </div>
+          )}
         </div>
 
         {/* Progress */}
@@ -185,7 +264,7 @@ export default function FindChildcare() {
           {step === 0 && (
             <div className={styles.stepContent}>
               <h2>Where are you looking?</h2>
-              <p className={styles.stepDesc}>We&apos;ll find programs near you.</p>
+              <p className={styles.stepDesc}>We&apos;ll find programs near you. This takes about 2 minutes.</p>
               <div className="form-group">
                 <label className="form-label">ZIP Code *</label>
                 <input className="form-input" type="text" maxLength={5} placeholder="e.g. 20147" value={form.zip_code} onChange={e => update('zip_code', e.target.value.replace(/\D/g, ''))} autoFocus />
@@ -327,7 +406,7 @@ export default function FindChildcare() {
           {/* Step 4: Contact */}
           {step === 4 && (
             <div className={styles.stepContent}>
-              <h2>How should we reach you?</h2>
+              <h2>Almost there! How should we reach you?</h2>
               <p className={styles.stepDesc}>A CarePoly guide will contact you within 2 business hours.</p>
               <div className="form-group">
                 <label className="form-label">Your full name *</label>
@@ -409,8 +488,20 @@ export default function FindChildcare() {
           </div>
 
         </div>
+
+        <div style={{ textAlign: 'center', marginTop: 24, fontSize: 14, color: 'var(--text-muted)' }}>
+          Prefer to talk? Email us at <a href="mailto:hello@carepoly.com" style={{ color: 'var(--coral-text)', fontWeight: 500 }}>hello@carepoly.com</a>
+        </div>
       </div>
       <Footer />
     </>
+  );
+}
+
+export default function FindChildcare() {
+  return (
+    <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
+      <FindChildcareInner />
+    </Suspense>
   );
 }

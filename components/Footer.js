@@ -16,6 +16,7 @@ export default function Footer() {
             <Link href="/">Home</Link>
             <Link href="/search">Search Daycares</Link>
             <Link href="/ecosystem">How It Works</Link>
+            <Link href="/about">About</Link>
           </div>
           <div className={styles.col}>
             <strong>For Parents</strong>
@@ -23,9 +24,14 @@ export default function Footer() {
             <Link href="/login">My Dashboard</Link>
           </div>
           <div className={styles.col}>
-            <strong>For Programs</strong>
+            <strong>For Providers</strong>
             <Link href="/partner">Partner With Us</Link>
-            <Link href="/login">Provider Login</Link>
+            <Link href="/search">Browse Providers</Link>
+          </div>
+          <div className={styles.col}>
+            <strong>Contact</strong>
+            <a href="mailto:hello@carepoly.com">hello@carepoly.com</a>
+            <span>Northern VA, MD &amp; DC</span>
           </div>
         </div>
         <div className={styles.bottom}>

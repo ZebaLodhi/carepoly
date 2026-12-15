@@ -86,10 +86,58 @@ export default function PartnerRegistration() {
   return (
     <>
       <Header />
+
+      {/* Marketing section above the form */}
+      <section style={{ background: '#fff', padding: '64px 0 56px' }}>
+        <div className="w" style={{ maxWidth: 960, margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: 48 }}>
+            <span style={{ color: 'var(--coral-text)', fontSize: 15, fontWeight: 600 }}>For childcare providers</span>
+            <h1 style={{ fontSize: 'clamp(32px, 4vw, 52px)', marginBottom: 16 }}>Fill your open spots with families who <em style={{ color: 'var(--coral-text)' }}>actually fit.</em></h1>
+            <p style={{ fontSize: 18, color: 'var(--text-body)', maxWidth: 640, margin: '0 auto', lineHeight: 1.65 }}>CarePoly sends you pre-screened local families matched to your program. No listing fees, no upfront costs — you pay only when a referred family enrolls.</p>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 20, marginBottom: 48 }}>
+            {[
+              ['Pre-screened families', 'Every family we send has been personally spoken with and matched to your age range, schedule, and style.'],
+              ['Zero upfront cost', 'No listing fees, no monthly subscriptions. You pay a referral fee only when a family enrolls.'],
+              ['Real people, not a directory', "We're not dumping a list. A CarePoly guide coordinates tours and follows up — your team stays focused on care."],
+              ['You stay in control', 'Pause referrals anytime. Update your availability in your dashboard. Accept only the families that fit.'],
+            ].map(([title, desc]) => (
+              <div key={title} style={{ background: 'var(--bg)', borderRadius: 24, padding: 28 }}>
+                <strong style={{ fontSize: 16, display: 'block', marginBottom: 8 }}>{title}</strong>
+                <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--text-body)', margin: 0 }}>{desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ background: 'var(--bg)', borderRadius: 24, padding: 32, marginBottom: 48 }}>
+            <h2 style={{ fontSize: 22, marginBottom: 8 }}>The math is simple</h2>
+            <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--text-body)', maxWidth: 700 }}>If a toddler spot at $1,800/month stays empty for two months, that&apos;s $3,600 in lost revenue. A CarePoly referral fills it faster — for a fraction of that cost. The referral fee pays for itself in weeks, not months.</p>
+          </div>
+
+          <div style={{ marginBottom: 48 }}>
+            <h2 style={{ fontSize: 22, marginBottom: 20, textAlign: 'center' }}>Common questions</h2>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}>
+              {[
+                ['How much does it cost to join?', 'Nothing. Registration is free and there are no listing fees or monthly charges.'],
+                ['What is the referral fee?', 'Fee amounts are agreed individually with each provider — typically the equivalent of 2 to 4 weeks of tuition, due only after a family enrolls.'],
+                ['How are families matched to me?', 'Based on your location, age range, openings, schedule, and program style. We match on fit, never on who pays the highest fee.'],
+                ['Can I pause or stop referrals?', 'Yes, anytime. Update your availability in your dashboard and you stop receiving referrals immediately.'],
+              ].map(([q, a]) => (
+                <div key={q} style={{ background: '#fff', borderRadius: 16, padding: 24, border: '1px solid var(--border)' }}>
+                  <strong style={{ fontSize: 15, display: 'block', marginBottom: 6 }}>{q}</strong>
+                  <p style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--text-body)', margin: 0 }}>{a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <div className="w-narrow" style={{ padding: '40px 0 80px' }}>
         <div style={{ textAlign: 'center', marginBottom: 40 }}>
-          <h1 style={{ fontSize: 'clamp(28px, 3.5vw, 40px)', marginBottom: 12 }}>Partner with CarePoly</h1>
-          <p style={{ fontSize: 17, color: 'var(--text-body)' }}>Join our network and receive qualified family referrals. No listing fees — pay only when a family enrolls.</p>
+          <h2 style={{ fontSize: 'clamp(24px, 3vw, 32px)', marginBottom: 12 }}>Apply to join our provider network</h2>
+          <p style={{ fontSize: 17, color: 'var(--text-body)' }}>Registration takes about 5 minutes. We&apos;ll review your application within 1-2 business days.</p>
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginBottom: 32 }}>

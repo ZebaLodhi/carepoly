@@ -15,7 +15,7 @@ function totalOpenings(provider) {
 
 export default function ProviderProfilePage() {
   return (
-    <Suspense fallback={<><Header /><div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Loading...</div><Footer /></>}>
+    <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
       <ProviderProfile />
     </Suspense>
   );
@@ -63,7 +63,7 @@ function ProviderProfile() {
               <div className={styles.verifiedBadge}>CarePoly Verified</div>
             )}
             <div className={styles.heroCta}>
-              <Link href="/find-childcare" className="btn btn-coral">Inquire About This Provider</Link>
+              <Link href={`/find-childcare?provider=${provider.slug}`} className="btn btn-coral">Inquire About This Provider</Link>
               <a href={`tel:${provider.phone}`} className="btn btn-outline">Call {provider.phone}</a>
             </div>
           </div>

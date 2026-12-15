@@ -19,6 +19,8 @@
 }
 .nav a { color: var(--text); transition: color 0.15s; white-space: nowrap; }
 .nav a:hover { color: var(--coral-text); }
+.navActive { color: var(--coral-text) !important; font-weight: 600 !important; }
+.mobileCtas { display: none; }
 
 .ctas { display: flex; gap: 8px; flex-shrink: 0; }
 
@@ -36,5 +38,9 @@
     background: var(--bg); padding: 20px 44px;
     border-bottom: 1px solid var(--border);
     gap: 12px; z-index: 99;
+  }
+  .navOpen .mobileCtas {
+    display: flex; flex-direction: column; gap: 8px;
+    padding-top: 12px; border-top: 1px solid var(--border); margin-top: 4px;
   }
 }

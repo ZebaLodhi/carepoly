@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import QuickCapture from '@/components/QuickCapture';
 import styles from './page.module.css';
 
 export const metadata = {
@@ -27,7 +28,7 @@ export default function Home() {
           <p className={styles.heroDesc}>CarePoly is your guide to daycares and preschools near you. Tell us about your family and we&apos;ll do the legwork. For programs, we&apos;re the partner who brings the right families through your door.</p>
           <div className={styles.heroBtns}>
             <Link href="/find-childcare" className="btn btn-coral btn-lg">Find Childcare</Link>
-            <Link href="/partner" className="btn btn-white btn-lg">Partner With CarePoly</Link>
+            <Link href="/partner" className="btn btn-white btn-lg">For Providers</Link>
           </div>
           <div className={styles.heroTrust}>
             <span className={styles.trustDots}>
@@ -52,6 +53,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Quick Capture */}
+      <QuickCapture />
 
       {/* How It Works */}
       <section className={styles.howSection}>
@@ -121,7 +125,7 @@ export default function Home() {
       <section className="w" style={{ paddingBottom: 80 }}>
         <div className={styles.programsCard}>
           <div className={styles.programsContent}>
-            <span style={{ color: '#A6452F', fontSize: 15, fontWeight: 600 }}>For daycares &amp; preschools</span>
+            <span style={{ color: '#A6452F', fontSize: 15, fontWeight: 600 }}>For providers</span>
             <h2>A partner who cares about your program <em style={{ color: '#A6452F' }}>as much as you do.</em></h2>
             <div className={styles.checkList}>
               {[
@@ -138,6 +142,30 @@ export default function Home() {
               ))}
             </div>
             <Link href="/partner" className="btn btn-dark">Partner With CarePoly</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* By the Numbers */}
+      <section className={styles.numbersSection}>
+        <div className="w">
+          <div className={styles.numbersHeader}>
+            <span className={styles.labelCoral}>CarePoly at a glance</span>
+            <h2>Built for families in our community.</h2>
+          </div>
+          <div className={styles.numbersGrid}>
+            {[
+              ['3', 'Metro areas', 'Northern Virginia, Maryland, and Washington, DC'],
+              ['20+', 'ZIP codes served', 'Fairfax, Loudoun, Arlington, Montgomery, PG County and more'],
+              ['Free', 'For every family', 'Parents never pay CarePoly — ever'],
+              ['1', 'Dedicated guide', 'A real person walks you through every step'],
+            ].map(([num, label, desc]) => (
+              <div key={label} className={styles.numberCard}>
+                <span className={styles.numberValue}>{num}</span>
+                <strong>{label}</strong>
+                <p>{desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -191,10 +219,6 @@ export default function Home() {
                   <div>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green-dark)" strokeWidth="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 4-10 8L2 4"/></svg>
                     <a href="mailto:hello@carepoly.com">hello@carepoly.com</a>
-                  </div>
-                  <div>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green-dark)" strokeWidth="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    <a href="tel:+17035550100">(703) 555-0100</a>
                   </div>
                   <div>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green-dark)" strokeWidth="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>

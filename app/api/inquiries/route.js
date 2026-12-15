@@ -57,6 +57,7 @@ export async function POST(request) {
     utm_source: sanitizeString(body.utm_source, 100) || null,
     utm_medium: sanitizeString(body.utm_medium, 100) || null,
     utm_campaign: sanitizeString(body.utm_campaign, 100) || null,
+    provider_interest: sanitizeString(body.provider_interest, 200) || null,
   };
 
   if (!isServerSupabaseConfigured()) {
