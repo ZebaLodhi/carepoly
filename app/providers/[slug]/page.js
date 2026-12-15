@@ -56,7 +56,7 @@ function ProviderProfile() {
             <p className={styles.location}>{provider.street_address}, {provider.city}, {provider.state} {provider.zip_code}</p>
             <div className={styles.quickStats}>
               <span>Ages {Math.floor(provider.ages_min_months / 12)}–{Math.floor(provider.ages_max_months / 12)} yr</span>
-              <span>{totalOpenings(provider)} opening{totalOpenings(provider) !== 1 ? 's' : ''}</span>
+              <span>Contact for availability</span>
               <span>Capacity: {provider.enrollment_capacity}</span>
             </div>
             {provider.verified_by_carepoly && (
@@ -99,15 +99,8 @@ function ProviderProfile() {
             </section>
 
             <section className={styles.section}>
-              <h2>Openings</h2>
-              <p className={styles.disclaimer}>Availability reported by provider and may change. Contact the provider for the latest.</p>
-              {provider.openings && Object.entries(provider.openings).map(([group, slots]) => (
-                <div key={group} className={styles.openingRow}>
-                  <span className={styles.openingGroup}>{group.replace('_', ' ')}</span>
-                  <span>Full-time: {slots.full_time || 0}</span>
-                  <span>Part-time: {slots.part_time || 0}</span>
-                </div>
-              ))}
+              <h2>Availability</h2>
+              <p className={styles.disclaimer}>Contact the provider directly or <Link href={`/find-childcare?provider=${provider.slug}`} style={{ color: 'var(--coral-text)' }}>submit an inquiry</Link> for current availability. Openings change frequently and are confirmed at the time of referral.</p>
             </section>
 
             <section className={styles.section}>
@@ -119,6 +112,15 @@ function ProviderProfile() {
                     <span>{hours.open} – {hours.close}</span>
                   </div>
                 ))}
+              </div>
+            </section>
+
+            <section className={styles.section}>
+              <h2>Parent Reviews</h2>
+              <div style={{ background: 'var(--bg)', borderRadius: 16, padding: '28px 24px', textAlign: 'center' }}>
+                <p style={{ color: 'var(--text-muted)', fontSize: 15, margin: 0 }}>
+                  No parent reviews yet. If your family has attended {provider.business_name}, we&apos;d love to hear about your experience.
+                </p>
               </div>
             </section>
           </div>

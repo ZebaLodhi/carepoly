@@ -56,7 +56,10 @@ export default function SearchPage() {
           <div className={styles.heroInner}>
             <h1>Find Childcare Near You</h1>
             <p>Browse our partner daycare providers. When you find one you like, we will help you schedule a tour and guide you through enrollment.</p>
-            <div className={styles.demoBadge}>{DEMO_BADGE}</div>
+            <div className={styles.demoBadge}>
+              Sample listings — real providers coming soon.{' '}
+              <Link href="/find-childcare" style={{ color: 'var(--coral-text)', fontWeight: 600 }}>Tell us what you need &rarr;</Link>
+            </div>
           </div>
         </section>
 
@@ -107,7 +110,7 @@ export default function SearchPage() {
                     <p className={styles.cardDesc}>{p.description}</p>
                     <div className={styles.cardMeta}>
                       <span>Ages {Math.floor(p.ages_min_months / 12)}–{Math.floor(p.ages_max_months / 12)} yr</span>
-                      <span>{totalOpenings(p)} opening{totalOpenings(p) !== 1 ? 's' : ''}</span>
+                      <span>Contact for availability</span>
                     </div>
                     <div className={styles.cardTags}>
                       {(p.curriculum || []).map(c => <span key={c} className={styles.tag}>{c.replace('_', ' ')}</span>)}

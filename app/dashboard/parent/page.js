@@ -126,6 +126,13 @@ export default function ParentDashboard() {
                 <div>
                   <strong>Questions?</strong>
                   <p>Your CarePoly guide is here to help. Reach out anytime.</p>
+                  <a
+                    href={`mailto:hello@carepoly.com?subject=Question about inquiry ${inquiry.id}`}
+                    className="btn btn-coral"
+                    style={{ marginTop: 12, display: 'inline-block', fontSize: 14 }}
+                  >
+                    Contact My Guide
+                  </a>
                 </div>
               </div>
             </div>
