@@ -52,7 +52,7 @@ export default function Header({ variant = 'marketing' }) {
         </nav>
 
         <div className={styles.ctas}>
-          <Link href="/find-childcare" className="btn btn-coral btn-sm">Find Childcare</Link>
+          <Link href="/find-childcare" className="btn btn-coral">Find Childcare</Link>
         </div>
       </div>
     </header>

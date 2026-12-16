@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import QuickCapture from '@/components/QuickCapture';
+import HeroSearch from '@/components/HeroSearch';
 import styles from './page.module.css';
 
 export const metadata = {
@@ -14,48 +14,39 @@ export default function Home() {
     <>
       <Header />
 
-      {/* Hero */}
-      <section className={`w ${styles.hero}`}>
-        <div className={styles.heroText}>
-          <div className={styles.locationPill}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B5503A" strokeWidth="2">
-              <path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/>
-              <circle cx="12" cy="10" r="2.5"/>
-            </svg>
-            Northern Virginia &middot; Maryland &middot; Washington, DC
-          </div>
-          <h1>Finding childcare shouldn&apos;t feel like a <em>second job.</em></h1>
-          <p className={styles.heroDesc}>CarePoly is your guide to daycares and preschools near you. Tell us about your family and we&apos;ll do the legwork. For programs, we&apos;re the partner who brings the right families through your door.</p>
-          <div className={styles.heroBtns}>
-            <Link href="/find-childcare" className="btn btn-coral btn-lg">Find Childcare</Link>
-            <Link href="/partner" className="btn btn-white btn-lg">For Providers</Link>
-          </div>
-          <div className={styles.heroTrust}>
-            <span className={styles.trustDots}>
-              <span className={styles.dotGreen}></span>
-              <span className={styles.dotGold}></span>
-              <span className={styles.dotCoral}></span>
-            </span>
-            Free for families &middot; A real person, not a list
-          </div>
+      {/* Hero — full-bleed photo background */}
+      <section className={styles.hero}>
+        <div className={styles.heroBg}>
+          <img src="https://images.unsplash.com/photo-1587654780014-64c95e18fa4d?w=1600&h=900&fit=crop&crop=faces&q=80" alt="" aria-hidden="true" />
         </div>
-        <div className={styles.heroVisual}>
-          <div className={styles.heroGrid}>
-            <div className={`${styles.heroImg} ${styles.heroImgMain}`}>
-              <img src="https://images.unsplash.com/photo-1587654780014-64c95e18fa4d?w=600&h=800&fit=crop&crop=faces" alt="A parent and child walking into preschool" />
+        <div className={styles.heroOverlay} />
+        <div className={`w ${styles.heroInner}`}>
+          <div className={styles.heroText}>
+            <div className={styles.locationPill}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2">
+                <path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/>
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
+              Northern Virginia &middot; Maryland &middot; Washington, DC
             </div>
-            <div className={`${styles.heroImg} ${styles.heroImgSide}`}>
-              <img src="https://images.unsplash.com/photo-1544776193-352d25ca82cd?w=500&h=500&fit=crop&crop=faces" alt="Educator reading with a small group" />
-            </div>
-            <div className={`${styles.heroImg} ${styles.heroImgPill}`}>
-              <img src="https://images.unsplash.com/photo-1566140967404-b8b3932483f5?w=400&h=200&fit=crop" alt="Outdoor play area" />
+            <h1 className={styles.heroH1}>Finding childcare shouldn&apos;t feel like a <em>second job.</em></h1>
+            <p className={styles.heroDesc}>CarePoly is your guide to daycares and preschools near you. Tell us about your family and we&apos;ll do the legwork.</p>
+          </div>
+
+          <div className={styles.heroCard}>
+            <HeroSearch />
+            <div className={styles.heroStats}>
+              <div className={styles.heroStat}><strong>3</strong><span>Metro areas</span></div>
+              <div className={styles.heroStatDivider} />
+              <div className={styles.heroStat}><strong>20+</strong><span>ZIP codes</span></div>
+              <div className={styles.heroStatDivider} />
+              <div className={styles.heroStat}><strong>Free</strong><span>For families</span></div>
+              <div className={styles.heroStatDivider} />
+              <div className={styles.heroStat}><strong>1</strong><span>Dedicated guide</span></div>
             </div>
           </div>
         </div>
       </section>
-
-      {/* Quick Capture */}
-      <QuickCapture />
 
       {/* How It Works */}
       <section className={styles.howSection}>
@@ -101,7 +92,7 @@ export default function Home() {
       </section>
 
       {/* For Parents */}
-      <section className="w" style={{ paddingBottom: 40 }}>
+      <section className="w" style={{ paddingTop: 120, paddingBottom: 40 }}>
         <div className={styles.parentsCard}>
           <div className={styles.parentsContent}>
             <span className={styles.labelGreen}>For parents</span>
@@ -142,30 +133,6 @@ export default function Home() {
               ))}
             </div>
             <Link href="/partner" className="btn btn-dark">Partner With CarePoly</Link>
-          </div>
-        </div>
-      </section>
-
-      {/* By the Numbers */}
-      <section className={styles.numbersSection}>
-        <div className="w">
-          <div className={styles.numbersHeader}>
-            <span className={styles.labelCoral}>CarePoly at a glance</span>
-            <h2>Built for families in our community.</h2>
-          </div>
-          <div className={styles.numbersGrid}>
-            {[
-              ['3', 'Metro areas', 'Northern Virginia, Maryland, and Washington, DC'],
-              ['20+', 'ZIP codes served', 'Fairfax, Loudoun, Arlington, Montgomery, PG County and more'],
-              ['Free', 'For every family', 'Parents never pay CarePoly — ever'],
-              ['1', 'Dedicated guide', 'A real person walks you through every step'],
-            ].map(([num, label, desc]) => (
-              <div key={label} className={styles.numberCard}>
-                <span className={styles.numberValue}>{num}</span>
-                <strong>{label}</strong>
-                <p>{desc}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>

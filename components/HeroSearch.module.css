@@ -1,0 +1,73 @@
+.form {
+  display: flex;
+  gap: 10px;
+}
+
+.inputWrap {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 999px;
+  padding: 0 20px;
+  transition: border-color 0.2s;
+}
+
+.inputWrap:focus-within {
+  border-color: rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.12);
+}
+
+.icon {
+  flex: 0 0 auto;
+  color: rgba(255,255,255,0.6);
+}
+
+.input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: #fff;
+  font: 500 16px/1 Inter, sans-serif;
+  padding: 16px 0;
+}
+
+.input::placeholder {
+  color: rgba(255,255,255,0.5);
+}
+
+.btn {
+  flex: 0 0 auto;
+  min-height: 52px;
+  padding: 0 32px;
+  border-radius: 999px;
+  background: var(--coral);
+  color: #fff;
+  font: 600 16px/1 Inter, sans-serif;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  opacity: 0.92;
+  box-shadow: 0 4px 16px rgba(196,88,60,0.4);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .form {
+    flex-direction: column;
+  }
+  .btn {
+    width: 100%;
+  }
+}

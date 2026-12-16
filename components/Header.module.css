@@ -1,21 +1,21 @@
 .header {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(247,243,236,0.92); backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+  background: rgba(255,255,255,0.95); backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.06);
 }
 .inner {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 20px; height: 72px;
+  gap: 24px; height: 80px;
 }
 .logo {
   display: flex; align-items: center; gap: 10px; flex-shrink: 0;
 }
 .logo:hover { color: inherit; }
-.logoText { font: 600 22px/1 'Plus Jakarta Sans', sans-serif; }
+.logoText { font: 600 24px/1 'Plus Jakarta Sans', sans-serif; }
 .logoAccent { color: var(--coral-text); }
 
 .nav {
-  display: flex; gap: 24px; font-size: 14px; font-weight: 500;
+  display: flex; gap: 32px; font-size: 15px; font-weight: 500;
 }
 .nav a { color: var(--text); transition: color 0.15s; white-space: nowrap; }
 .nav a:hover { color: var(--coral-text); }
@@ -34,9 +34,9 @@
   .menuBtn { display: block; }
   .navOpen {
     display: flex; flex-direction: column;
-    position: absolute; top: 72px; left: 0; right: 0;
-    background: var(--bg); padding: 20px 44px;
-    border-bottom: 1px solid var(--border);
+    position: absolute; top: 80px; left: 0; right: 0;
+    background: #fff; padding: 20px 44px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
     gap: 12px; z-index: 99;
   }
   .navOpen .mobileCtas {
