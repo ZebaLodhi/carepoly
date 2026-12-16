@@ -120,7 +120,7 @@ export default function PartnerRegistration() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}>
               {[
                 ['How much does it cost to join?', 'Nothing. Registration is free and there are no listing fees or monthly charges.'],
-                ['What is the referral fee?', 'Fee amounts are agreed individually with each provider — typically the equivalent of 2 to 4 weeks of tuition, due only after a family enrolls.'],
+                ['What is the referral fee?', 'Fee amounts are agreed individually with each provider — typically the equivalent of 4 weeks of tuition, due only after a family enrolls.'],
                 ['How are families matched to me?', 'Based on your location, age range, openings, schedule, and program style. We match on fit, never on who pays the highest fee.'],
                 ['Can I pause or stop referrals?', 'Yes, anytime. Update your availability in your dashboard and you stop receiving referrals immediately.'],
               ].map(([q, a]) => (
