@@ -14,6 +14,8 @@ export default function Header({ variant = 'marketing' }) {
     { href: '/ecosystem', label: 'How it works' },
     { href: '/partner', label: 'For daycares' },
     { href: '/about', label: 'About us' },
+    { href: '/search', label: 'Resources' },
+    { href: '/about#contact', label: 'Contact' },
   ];
 
   return (

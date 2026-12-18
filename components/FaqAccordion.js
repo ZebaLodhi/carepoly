@@ -3,13 +3,12 @@ import { useState } from 'react';
 import styles from './FaqAccordion.module.css';
 
 const faqItems = [
-  { q: 'Is CarePoly really free for parents?', a: 'Yes. CarePoly is completely free for families. We receive a one-time referral fee from the daycare provider only after a successful enrollment.' },
-  { q: 'What areas do you serve?', a: 'We currently serve families and daycare providers in Northern Virginia, Maryland, and Washington, DC.' },
-  { q: 'How do you choose which providers to recommend?', a: 'Our recommendations are based on your family\u2019s specific needs \u2014 location, schedule, age group, budget, and program preferences. We never recommend a provider because they pay a higher fee.' },
-  { q: 'How much does it cost providers to partner?', a: 'There is no upfront cost or listing fee. Providers pay a referral fee of 4 weeks of tuition only when a CarePoly-referred family successfully enrolls.' },
-  { q: 'Are all providers licensed?', a: 'Yes. Every provider in our network holds a current state license or registration. We verify licensing status before making any referral.' },
-  { q: 'How long does the process take?', a: 'Most families receive their first matches within a few days. From there, we schedule tours and support you through enrollment at your own pace.' },
-  { q: 'Can I speak to a real person?', a: 'Absolutely. Every family is paired with a CarePoly guide \u2014 a real person who answers your questions, schedules tours, and walks with you through the process.' },
+  { q: 'How does CarePoly work?', a: 'You tell us about your family \u2014 your child\u2019s age, your schedule, location and preferences. A CarePoly guide looks for licensed programs nearby that match, sends you a short list, and schedules tours so you can visit before you decide.' },
+  { q: 'Is CarePoly free for parents?', a: 'Yes. CarePoly is completely free for families. We receive a one-time referral fee from the daycare provider only after a successful enrollment.' },
+  { q: 'How do I find daycare near me?', a: 'Start by entering your ZIP code and your child\u2019s age in the form above. A CarePoly guide will review your request and come back with programs in your area that have space and fit your needs.' },
+  { q: 'Can I request infant care?', a: 'Absolutely. We work with programs that accept children from as young as six weeks. Let us know your child\u2019s age and we\u2019ll find providers with infant openings near you.' },
+  { q: 'Does CarePoly work with preschools?', a: 'Yes. Our network includes Montessori programs, play-based preschools, Reggio-inspired centers, and other early childhood programs in Northern Virginia, Maryland and Washington, DC.' },
+  { q: 'How can my daycare partner with CarePoly?', a: 'Visit our partner page or reach out at hello@carepoly.com. There is no upfront cost or listing fee. You pay a referral fee of 4 weeks of tuition only when a CarePoly-referred family successfully enrolls.' },
 ];
 
 export default function FaqAccordion() {
