@@ -10,17 +10,17 @@ export default function Header({ variant = 'marketing' }) {
   const pathname = usePathname();
 
   const navLinks = [
-    { href: '/', label: 'Home' },
-    { href: '/find-childcare', label: 'For Parents' },
-    { href: '/partner', label: 'For Providers' },
-    { href: '/ecosystem', label: 'How It Works' },
+    { href: '/find-childcare', label: 'Find childcare' },
+    { href: '/ecosystem', label: 'How it works' },
+    { href: '/partner', label: 'For daycares' },
+    { href: '/about', label: 'About us' },
   ];
 
   return (
     <header className={styles.header}>
       <div className={`w ${styles.inner}`}>
         <Link href="/" className={styles.logo}>
-          <Logo />
+          <Logo light />
           <span className={styles.logoText}>Care<span className={styles.logoAccent}>Poly</span></span>
         </Link>
 
@@ -30,7 +30,7 @@ export default function Header({ variant = 'marketing' }) {
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
         >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round">
             <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
           </svg>
         </button>
@@ -47,12 +47,14 @@ export default function Header({ variant = 'marketing' }) {
             </Link>
           ))}
           <div className={styles.mobileCtas}>
-            <Link href="/find-childcare" className="btn btn-coral btn-sm" onClick={() => setMenuOpen(false)}>Find Childcare</Link>
+            <Link href="/partner" className={styles.mobilePartnerLink} onClick={() => setMenuOpen(false)}>Partner with CarePoly</Link>
+            <Link href="/find-childcare" className="btn btn-forest btn-sm" onClick={() => setMenuOpen(false)}>Find childcare</Link>
           </div>
         </nav>
 
         <div className={styles.ctas}>
-          <Link href="/find-childcare" className="btn btn-coral">Find Childcare</Link>
+          <Link href="/partner" className={styles.partnerLink}>Partner with CarePoly</Link>
+          <Link href="/find-childcare" className={`btn ${styles.ctaBtn}`}>Find childcare</Link>
         </div>
       </div>
     </header>

@@ -1,144 +1,141 @@
-/* Homepage styles — care.com-inspired redesign */
+/* Homepage — "Modern Family Minimalism" */
 
+/* Hero */
 .hero {
   position: relative; overflow: hidden;
-  min-height: 85vh; display: flex; align-items: center;
+  min-height: 80vh; display: flex; align-items: center;
 }
-.heroBg {
-  position: absolute; inset: 0; z-index: 0;
-}
-.heroBg img {
-  width: 100%; height: 100%; object-fit: cover;
-}
+.heroBg { position: absolute; inset: 0; z-index: 0; }
+.heroBg img { width: 100%; height: 100%; object-fit: cover; }
 .heroOverlay {
   position: absolute; inset: 0; z-index: 1;
-  background: linear-gradient(to right, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.45) 50%, rgba(0,0,0,0.25) 100%);
+  background: linear-gradient(to right, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.2) 100%);
 }
 .heroInner {
   position: relative; z-index: 2;
-  display: flex; flex-direction: column; gap: 40px;
-  padding-top: 80px; padding-bottom: 80px;
-  max-width: 680px;
-}
-.heroText { display: flex; flex-direction: column; gap: 20px; }
-.locationPill {
-  align-self: flex-start; display: flex; align-items: center; gap: 8px;
-  background: rgba(255,255,255,0.12); backdrop-filter: blur(8px);
-  border: 1px solid rgba(255,255,255,0.2);
-  border-radius: 999px; padding: 8px 18px; font-size: 14px; font-weight: 500; color: #fff;
+  display: flex; flex-direction: column; gap: 28px;
+  padding-top: 100px; padding-bottom: 100px;
+  max-width: 640px;
 }
 .heroH1 {
-  font-size: clamp(44px, 5.5vw, 72px); line-height: 1.04; color: #fff !important;
-  letter-spacing: -0.04em;
+  font-size: clamp(40px, 5vw, 64px); line-height: 1.06; color: #fff !important;
+  letter-spacing: -0.03em;
 }
-.heroH1 em { color: var(--gold) !important; }
-.heroDesc { font-size: 19px; line-height: 1.65; color: rgba(255,255,255,0.85); max-width: 540px; }
+.heroDesc { font-size: 18px; line-height: 1.65; color: rgba(255,255,255,0.85); max-width: 520px; }
+.heroBtns { display: flex; gap: 12px; flex-wrap: wrap; }
 
-.heroCard {
-  background: rgba(255,255,255,0.1); backdrop-filter: blur(16px);
-  border: 1px solid rgba(255,255,255,0.18); border-radius: 24px;
-  padding: 28px;
-}
-.heroStats {
-  display: flex; align-items: center; gap: 0;
-  margin-top: 20px; padding-top: 20px;
-  border-top: 1px solid rgba(255,255,255,0.15);
-}
-.heroStat {
-  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
-  text-align: center;
-}
-.heroStat strong {
-  font-family: Fraunces, Georgia, serif; font-size: 28px; font-weight: 700;
-  color: #fff; line-height: 1.1;
-}
-.heroStat span { font-size: 13px; color: rgba(255,255,255,0.65); }
-.heroStatDivider {
-  width: 1px; height: 32px; background: rgba(255,255,255,0.15); flex: 0 0 auto;
+/* Finder Form section */
+.finderSection { padding: 56px 0 40px; }
+.finderLabel {
+  font-size: 16px; color: var(--text-body); margin-bottom: 16px; text-align: center;
 }
 
 /* How It Works */
-.howSection { padding: 120px 0; }
-.howHeader { text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center; margin-bottom: 56px; }
-.howHeader h2 { font-size: clamp(32px, 3.6vw, 52px); line-height: 1.08; }
-.howHeader h2 em { color: var(--green-dark) !important; }
-.labelCoral { color: var(--coral-text); font-size: 15px; font-weight: 600; }
-.labelGreen { color: var(--green-dark); font-size: 15px; font-weight: 600; }
-.howColumns { display: flex; flex-wrap: wrap; gap: 24px; }
-.howCard { flex: 1 1 440px; min-width: 0; border-radius: 32px; padding: 40px; display: flex; flex-direction: column; gap: 24px; }
-.howCardLight { background: #fff; }
-.howCardDark { background: #2F5D50; color: #F7F3EC; }
-.howCardDark p { color: #D9E6DF; }
-.howCardDark strong { color: #F7F3EC; }
-.howCard h3 { font-size: 24px; margin-bottom: 8px; }
-.howStep { display: flex; gap: 16px; }
-.howStep p { font-size: 15px; line-height: 1.55; color: var(--text-body); margin: 4px 0 0; }
-.howStep strong { font-size: 17px; font-weight: 600; }
+.howSection { padding: 100px 0; }
+.sectionH2 {
+  font-size: clamp(30px, 3.4vw, 48px); line-height: 1.1;
+  margin-bottom: 48px; text-align: center;
+}
+.howGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.howCard {
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 32px; background: var(--white); border-radius: 20px;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+.howCard h3 { font-size: 18px; font-weight: 700; line-height: 1.25; }
+.howCard p { font-size: 15px; line-height: 1.6; color: var(--text-body); }
 .stepCircle {
-  width: 32px; height: 32px; border-radius: 16px;
+  width: 40px; height: 40px; border-radius: 20px;
   display: flex; align-items: center; justify-content: center;
-  font-weight: 600; font-size: 14px; flex: 0 0 auto;
+  background: var(--forest); color: #fff;
+  font-weight: 700; font-size: 16px; flex: 0 0 auto;
 }
-.stepCircleCoral { background: var(--coral); color: #fff; }
-.stepCircleGold { background: var(--gold); color: var(--text); }
 
-/* Parents */
-.parentsCard {
-  background: #E7EFE9; border-radius: 40px; padding: 56px;
-  display: flex; flex-wrap: wrap; gap: 48px; align-items: center;
+/* For Parents — emotional split */
+.parentSection { padding: 100px 0; background: var(--white); }
+.parentGrid { display: flex; flex-wrap: wrap; gap: 60px; align-items: center; }
+.parentImage {
+  flex: 1 1 360px; min-width: 0; border-radius: 24px; overflow: hidden;
+  max-height: 540px;
 }
-.parentsContent { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
-.parentsContent h2 { font-size: clamp(30px, 3.2vw, 46px); line-height: 1.08; }
-.featuresGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-.featureCard { background: #fff; border-radius: 20px; padding: 20px; }
-.featureCard strong { font-size: 16px; display: block; margin-bottom: 4px; }
-.featureCard p { font-size: 15px; line-height: 1.55; color: var(--text-body); }
+.parentImage img { width: 100%; height: 100%; object-fit: cover; }
+.parentContent { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+.parentContent h2 { font-size: clamp(28px, 3vw, 42px); line-height: 1.1; }
+.parentFeatures { display: flex; flex-direction: column; gap: 20px; }
+.parentFeature strong { font-size: 16px; display: block; margin-bottom: 4px; color: var(--text); }
+.parentFeature p { font-size: 15px; line-height: 1.6; color: var(--text-body); }
 
-/* Programs */
-.programsCard {
-  background: #FBE7DF; border-radius: 40px; padding: 56px;
-  display: flex; flex-wrap: wrap; gap: 48px; align-items: center;
+/* Provider Preview */
+.previewSection { padding: 80px 0; }
+.previewHeader { margin-bottom: 36px; }
+.previewHeader h2 { font-size: clamp(28px, 3vw, 42px); line-height: 1.1; margin-bottom: 12px; }
+.sampleNote {
+  font-size: 14px; color: var(--text-muted); font-style: italic;
+  background: rgba(242,193,78,0.1); border: 1px solid rgba(242,193,78,0.2);
+  border-radius: 8px; padding: 10px 14px; display: inline-block;
 }
-.programsContent { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
-.programsContent h2 { font-size: clamp(30px, 3.2vw, 46px); line-height: 1.08; }
-.checkList { display: flex; flex-direction: column; gap: 12px; font-size: 16px; }
-.checkItem { display: flex; gap: 12px; align-items: center; }
-.checkItem svg { flex: 0 0 auto; }
+.previewGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 
-/* Promises */
-.promisesSection { background: #fff; padding: 120px 0; }
-.promisesHeader { margin-bottom: 56px; }
-.promisesHeader h2 { font-size: clamp(32px, 3.6vw, 52px); line-height: 1.08; margin-top: 12px; }
-.promisesGrid { display: flex; flex-wrap: wrap; gap: 20px; }
-.promiseCard { flex: 1 1 300px; min-width: 0; background: #fff; border: 1px solid rgba(0,0,0,0.06); border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
-.promiseNum { font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 44px; line-height: 1; color: var(--coral); }
-.promiseCard p { font-size: 15px; line-height: 1.6; color: var(--text-body); }
+/* For Providers */
+.providerSection { padding: 100px 0; background: var(--white); }
+.providerGrid { display: flex; flex-wrap: wrap; gap: 60px; align-items: flex-start; }
+.providerContent { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.providerContent h2 { font-size: clamp(28px, 3vw, 42px); line-height: 1.1; }
+.providerContent > p { font-size: 17px; line-height: 1.65; color: var(--text-body); }
+.providerBenefits { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.benefitItem strong { font-size: 16px; display: block; margin-bottom: 4px; color: var(--text); }
+.benefitItem p { font-size: 15px; line-height: 1.6; color: var(--text-body); }
 
-/* CTA */
+/* Emotional About */
+.emotionalSection { padding: 100px 0; background: var(--peach); }
+.emotionalInner {
+  max-width: 640px; margin: 0 auto; text-align: center;
+  display: flex; flex-direction: column; gap: 20px; align-items: center;
+}
+.emotionalInner h2 { font-size: clamp(28px, 3vw, 42px); line-height: 1.1; }
+.emotionalInner p { font-size: 17px; line-height: 1.7; color: var(--text-body); }
+.textLink {
+  font-size: 16px; font-weight: 600; color: var(--forest);
+  transition: opacity 0.15s;
+}
+.textLink:hover { opacity: 0.75; }
+
+/* Testimonials */
+.testimonialSection { padding: 80px 0; }
+.testimonialNote {
+  font-size: 13px; color: var(--text-muted); font-style: italic;
+  text-align: center; margin-bottom: 24px;
+}
+.testimonialGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.testimonialCard {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 16px; padding: 32px; opacity: 0.5;
+}
+.testimonialQuote {
+  font-size: 17px; line-height: 1.6; color: var(--text-body); font-style: italic;
+  margin-bottom: 16px;
+}
+.testimonialAttr { font-size: 14px; color: var(--text-muted); }
+
+/* FAQ */
+.faqSection { padding: 100px 0; background: var(--white); }
+.faqHeader { margin-bottom: 40px; }
+.faqHeader h2 { font-size: clamp(28px, 3vw, 42px); line-height: 1.1; margin-bottom: 10px; }
+.faqHeader p { font-size: 16px; color: var(--text-body); }
+.faqHeader a { color: var(--forest); font-weight: 500; }
+.faqHeader a:hover { text-decoration: underline; }
+.faqBody { max-width: 760px; }
+
+/* CTA Banner */
 .ctaBanner {
-  background: var(--coral); color: #fff; border-radius: 32px; padding: 80px 64px;
-  display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between;
+  background: var(--charcoal); color: #fff; border-radius: 32px; padding: 72px 56px;
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px;
 }
-.ctaText { flex: 1 1 460px; display: flex; flex-direction: column; gap: 14px; }
-.ctaText h2 { font-size: clamp(32px, 3.6vw, 52px); line-height: 1.06; color: #fff; }
-.ctaText h2 em { color: #fff; }
-.ctaText p { font-size: 18px; line-height: 1.6; color: #FCE3DA; }
-.ctaBtns { display: flex; gap: 12px; flex-wrap: wrap; }
-
-/* About */
-.aboutSection { padding: 120px 0; background: #fff; }
-.aboutGrid { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
-.aboutContent { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
-.aboutContent h2 { font-size: clamp(30px, 3.2vw, 46px); line-height: 1.08; }
-.aboutContent p { font-size: 16px; line-height: 1.7; color: var(--text-body); }
-.aboutDetails { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
-.aboutCard { background: var(--bg); border-radius: 24px; padding: 28px; }
-.aboutCard h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
-.aboutCard p { font-size: 15px; line-height: 1.65; color: var(--text-body); }
-.contactList { display: flex; flex-direction: column; gap: 14px; }
-.contactList > div { display: flex; align-items: center; gap: 12px; font-size: 15px; }
-.contactList a { color: var(--green-dark); font-weight: 500; text-decoration: none; }
-.contactList a:hover { text-decoration: underline; }
+.ctaBanner h2 { font-size: clamp(28px, 3.2vw, 46px); line-height: 1.08; color: #fff; }
+.ctaBanner > p { font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.7); max-width: 520px; }
+.ctaBtns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+.ctaEmail { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 8px; }
+.ctaEmail:hover { color: rgba(255,255,255,0.8); }
 
 /* Disclosure */
 .disclosureSection { padding: 0 0 40px; }
@@ -150,19 +147,25 @@
 .disclosureBanner strong { font-size: 15px; display: block; margin-bottom: 6px; color: #92400E; }
 .disclosureBanner p { font-size: 14px; line-height: 1.65; color: #78350F; margin: 0; }
 
+/* Mobile */
+@media (max-width: 1024px) {
+  .howGrid { grid-template-columns: repeat(2, 1fr); }
+  .previewGrid { grid-template-columns: repeat(2, 1fr); }
+}
 @media (max-width: 768px) {
-  .hero { min-height: 70vh; }
-  .heroInner { padding-top: 48px; padding-bottom: 48px; }
-  .heroH1 { font-size: clamp(36px, 8vw, 48px); }
-  .heroStats { flex-wrap: wrap; gap: 12px; }
-  .heroStatDivider { display: none; }
-  .heroStat { flex: 0 0 45%; }
+  .hero { min-height: 65vh; }
+  .heroInner { padding-top: 64px; padding-bottom: 64px; }
+  .heroH1 { font-size: clamp(32px, 8vw, 44px); }
   .howSection { padding: 64px 0; }
-  .parentsCard, .programsCard { padding: 32px; border-radius: 24px; }
-  .featuresGrid { grid-template-columns: 1fr; }
-  .promisesSection { padding: 64px 0; }
-  .aboutSection { padding: 64px 0; }
-  .aboutCard { padding: 20px; }
-  .ctaBanner { padding: 48px 32px; border-radius: 24px; }
+  .howGrid { grid-template-columns: 1fr; }
+  .parentSection { padding: 64px 0; }
+  .parentImage { max-height: 320px; }
+  .previewSection { padding: 48px 0; }
+  .previewGrid { grid-template-columns: 1fr; }
+  .providerSection { padding: 64px 0; }
+  .emotionalSection { padding: 64px 0; }
+  .testimonialGrid { grid-template-columns: 1fr; }
+  .faqSection { padding: 64px 0; }
+  .ctaBanner { padding: 48px 28px; border-radius: 24px; }
   .disclosureBanner { padding: 20px; }
 }

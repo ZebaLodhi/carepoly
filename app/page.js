@@ -1,7 +1,10 @@
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import HeroSearch from '@/components/HeroSearch';
+import FinderForm from '@/components/FinderForm';
+import FaqAccordion from '@/components/FaqAccordion';
+import ProviderPreviewCard from '@/components/ProviderPreviewCard';
+import { mockProviders } from '@/lib/mock-data';
 import styles from './page.module.css';
 
 export const metadata = {
@@ -9,192 +12,183 @@ export const metadata = {
   description: 'Find quality daycares and preschools near you. CarePoly is a free, human-guided childcare referral service serving Northern Virginia, Maryland, and Washington, DC.',
 };
 
+const previewProviders = mockProviders.slice(0, 3);
+const previewImages = [
+  'https://images.unsplash.com/photo-1587654780014-64c95e18fa4d?w=600&h=400&fit=crop&crop=faces&q=80',
+  'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=600&h=400&fit=crop&crop=faces&q=80',
+  'https://images.unsplash.com/photo-1544776193-352d25ca82cd?w=600&h=400&fit=crop&crop=faces&q=80',
+];
+
 export default function Home() {
   return (
     <>
       <Header />
 
-      {/* Hero — full-bleed photo background */}
+      {/* Hero */}
       <section className={styles.hero}>
         <div className={styles.heroBg}>
           <img src="https://images.unsplash.com/photo-1587654780014-64c95e18fa4d?w=1600&h=900&fit=crop&crop=faces&q=80" alt="" aria-hidden="true" />
         </div>
         <div className={styles.heroOverlay} />
         <div className={`w ${styles.heroInner}`}>
-          <div className={styles.heroText}>
-            <div className={styles.locationPill}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2">
-                <path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/>
-                <circle cx="12" cy="10" r="2.5"/>
-              </svg>
-              Northern Virginia &middot; Maryland &middot; Washington, DC
-            </div>
-            <h1 className={styles.heroH1}>Finding childcare shouldn&apos;t feel like a <em>second job.</em></h1>
-            <p className={styles.heroDesc}>CarePoly is your guide to daycares and preschools near you. Tell us about your family and we&apos;ll do the legwork.</p>
+          <h1 className={styles.heroH1}>Finding the right childcare should feel easier.</h1>
+          <p className={styles.heroDesc}>Tell us about your family and we do the searching, the scheduling and the follow-up. Northern Virginia, Maryland and Washington, DC.</p>
+          <div className={styles.heroBtns}>
+            <Link href="/find-childcare" className="btn btn-forest btn-lg">Find childcare</Link>
+            <Link href="/partner" className="btn btn-outline-white btn-lg">Partner with CarePoly</Link>
           </div>
+        </div>
+      </section>
 
-          <div className={styles.heroCard}>
-            <HeroSearch />
-            <div className={styles.heroStats}>
-              <div className={styles.heroStat}><strong>3</strong><span>Metro areas</span></div>
-              <div className={styles.heroStatDivider} />
-              <div className={styles.heroStat}><strong>20+</strong><span>ZIP codes</span></div>
-              <div className={styles.heroStatDivider} />
-              <div className={styles.heroStat}><strong>Free</strong><span>For families</span></div>
-              <div className={styles.heroStatDivider} />
-              <div className={styles.heroStat}><strong>1</strong><span>Dedicated guide</span></div>
-            </div>
-          </div>
+      {/* Finder Form */}
+      <section className={styles.finderSection}>
+        <div className="w">
+          <p className={styles.finderLabel}>Start with the basics. It takes about two minutes.</p>
+          <FinderForm />
         </div>
       </section>
 
       {/* How It Works */}
       <section className={styles.howSection}>
         <div className="w">
-          <div className={styles.howHeader}>
-            <span className={styles.labelCoral}>How CarePoly works</span>
-            <h2>Two doors. <em>One friendly guide.</em></h2>
-          </div>
-          <div className={styles.howColumns}>
-            <div className={`${styles.howCard} ${styles.howCardLight}`}>
-              <h3>I&apos;m a parent</h3>
-              {[
-                ['1', 'Tell us about your family', "Your child's age, your schedule, where you live and what matters to you."],
-                ['2', 'Meet your matches', 'We connect you with licensed programs that suit you and have space.'],
-                ['3', 'Visit and explore', 'We set up tours so you can see each place and ask your questions.'],
-                ['4', 'Choose with confidence', "Enroll with the program you love. We're a phone call away."],
-              ].map(([n, title, desc]) => (
-                <div key={n} className={styles.howStep}>
-                  <span className={`${styles.stepCircle} ${styles.stepCircleCoral}`}>{n}</span>
-                  <div><strong>{title}</strong><p>{desc}</p></div>
-                </div>
-              ))}
-            </div>
-            <div className={`${styles.howCard} ${styles.howCardDark}`}>
-              <h3>I run a daycare or preschool</h3>
-              {[
-                ['1', 'Tell us about your program', 'Ages, openings, hours and what makes your program special.'],
-                ['2', 'We introduce families', "Local parents we've already spoken with, who fit your program."],
-                ['3', 'Welcome them on a tour', 'We schedule visits at times that work for your team.'],
-                ['4', 'Pay only when they enroll', 'No upfront cost, and clear refund terms you can count on.'],
-              ].map(([n, title, desc]) => (
-                <div key={n} className={styles.howStep}>
-                  <span className={`${styles.stepCircle} ${styles.stepCircleGold}`}>{n}</span>
-                  <div><strong>{title}</strong><p>{desc}</p></div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div style={{ textAlign: 'center', marginTop: 32 }}>
-            <Link href="/ecosystem" className="btn btn-coral">See the Full Ecosystem &rarr;</Link>
-          </div>
-        </div>
-      </section>
-
-      {/* For Parents */}
-      <section className="w" style={{ paddingTop: 120, paddingBottom: 40 }}>
-        <div className={styles.parentsCard}>
-          <div className={styles.parentsContent}>
-            <span className={styles.labelGreen}>For parents</span>
-            <h2>We&apos;ll help you find a place where your child <em style={{ color: '#2F6F57' }}>feels at home.</em></h2>
-            <div className={styles.featuresGrid}>
-              {[
-                ['A simpler search', 'One conversation instead of endless calls.'],
-                ['Options that fit', 'Matched to your child, hours and budget.'],
-                ['Time for your family', 'We confirm openings and set up visits.'],
-                ['Hidden local gems', 'Small centers and home programs nearby.'],
-              ].map(([t, d]) => (
-                <div key={t} className={styles.featureCard}><strong>{t}</strong><p>{d}</p></div>
-              ))}
-            </div>
-            <Link href="/find-childcare" className="btn btn-coral">Find Childcare</Link>
-          </div>
-        </div>
-      </section>
-
-      {/* For Programs */}
-      <section className="w" style={{ paddingBottom: 80 }}>
-        <div className={styles.programsCard}>
-          <div className={styles.programsContent}>
-            <span style={{ color: '#A6452F', fontSize: 15, fontWeight: 600 }}>For providers</span>
-            <h2>A partner who cares about your program <em style={{ color: '#A6452F' }}>as much as you do.</em></h2>
-            <div className={styles.checkList}>
-              {[
-                'Connect with local families who are looking for care now',
-                'Receive qualified enrollment inquiries, not cold leads',
-                'Be seen by parents who might never have found you',
-                'Start relationships with families who already trust the fit',
-                'Grow enrollment with no upfront cost',
-              ].map(item => (
-                <div key={item} className={styles.checkItem}>
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A6452F" strokeWidth="2"><path d="M5 12l5 5L20 7"/></svg>
-                  {item}
-                </div>
-              ))}
-            </div>
-            <Link href="/partner" className="btn btn-dark">Partner With CarePoly</Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Promises */}
-      <section className={styles.promisesSection}>
-        <div className="w">
-          <div className={styles.promisesHeader}>
-            <div>
-              <span className={styles.labelCoral}>Why families and programs choose CarePoly</span>
-              <h2>Our promises to you.</h2>
-            </div>
-          </div>
-          <div className={styles.promisesGrid}>
+          <h2 className={styles.sectionH2}>How CarePoly works</h2>
+          <div className={styles.howGrid}>
             {[
-              ['1', "You'll talk to a person", 'A guide who listens, knows the area and gives you an honest view.'],
-              ['2', 'We check for space first', 'No dead ends. We confirm openings before we refer you.'],
-              ['3', 'Licensed programs only', 'Every partner holds a current state license or registration.'],
-              ['4', 'Free for families, always', 'Partner programs pay us when a child enrolls, and we\'re open about it.'],
-              ['5', 'Rooted in our community', 'Focused on Northern Virginia, Maryland and Washington, DC.'],
-              ['6', 'Fair to programs', 'No listing fees. You pay only for families who enroll.'],
-            ].map(([n, t, d]) => (
-              <div key={n} className={styles.promiseCard}>
-                <span className={styles.promiseNum}>{n}</span>
-                <h3>{t}</h3>
-                <p>{d}</p>
+              ['1', 'Tell us what you need', 'Your child\u2019s age, your schedule, where you live and what matters to you.'],
+              ['2', 'Share your location', 'We look for licensed programs nearby with space that matches your needs.'],
+              ['3', 'See options that fit', 'We send you a short list of programs, with the details that matter.'],
+              ['4', 'Meet the providers', 'We schedule tours and walk with you until you find the right place.'],
+            ].map(([n, title, desc]) => (
+              <div key={n} className={styles.howCard}>
+                <span className={styles.stepCircle}>{n}</span>
+                <h3>{title}</h3>
+                <p>{desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* About CarePoly */}
-      <section className={styles.aboutSection}>
+      {/* For Parents — Emotional */}
+      <section className={styles.parentSection}>
         <div className="w">
-          <div className={styles.aboutGrid}>
-            <div className={styles.aboutContent}>
-              <span className={styles.labelGreen}>About CarePoly</span>
-              <h2>A childcare referral service built on <em style={{ color: '#2F6F57' }}>honesty and care.</em></h2>
-              <p>CarePoly is a childcare referral and enrollment service serving families and daycare providers in Northern Virginia, Maryland, and Washington, DC. We connect parents looking for quality childcare with licensed programs that have space — guided by real people, not algorithms.</p>
-              <p>We are not a directory. We personally review every inquiry, verify provider licensing, and guide families from their first question through enrollment day. Our recommendations are based on each family&apos;s needs and each provider&apos;s strengths — never on who pays the highest fee.</p>
+          <div className={styles.parentGrid}>
+            <div className={styles.parentImage}>
+              <img src="https://images.unsplash.com/photo-1476703993599-0035a21b17a9?w=800&h=1000&fit=crop&crop=faces&q=80" alt="" />
             </div>
-            <div className={styles.aboutDetails}>
-              <div className={styles.aboutCard}>
-                <h3>How we earn revenue</h3>
-                <p>CarePoly is <strong>free for families</strong>. We receive a one-time referral fee from daycare providers when a CarePoly-referred family successfully enrolls. Fee structures are agreed in advance with each provider. Parents never pay CarePoly.</p>
-              </div>
-              <div className={styles.aboutCard}>
-                <h3>Contact us</h3>
-                <div className={styles.contactList}>
-                  <div>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green-dark)" strokeWidth="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 4-10 8L2 4"/></svg>
-                    <a href="mailto:hello@carepoly.com">hello@carepoly.com</a>
+            <div className={styles.parentContent}>
+              <h2>Less searching, more time with your family</h2>
+              <div className={styles.parentFeatures}>
+                {[
+                  ['One request, several options', 'You fill out one form. We come back with programs that match what you told us.'],
+                  ['Matched to your family', 'Location, schedule, age group, budget and program style \u2014 we filter, you choose.'],
+                  ['Easier to compare', 'Each option includes the details you need side by side, not scattered across websites.'],
+                  ['A person to ask', 'Your CarePoly guide answers questions, schedules tours and follows up after visits.'],
+                ].map(([title, desc]) => (
+                  <div key={title} className={styles.parentFeature}>
+                    <strong>{title}</strong>
+                    <p>{desc}</p>
                   </div>
-                  <div>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green-dark)" strokeWidth="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-                    <span>Northern Virginia, Maryland &amp; Washington, DC</span>
-                  </div>
-                </div>
+                ))}
               </div>
+              <Link href="/find-childcare" className="btn btn-forest">Find childcare</Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Provider Preview Cards */}
+      <section className={styles.previewSection}>
+        <div className="w">
+          <div className={styles.previewHeader}>
+            <h2>What you&apos;ll see for each provider</h2>
+            <p className={styles.sampleNote}>These three listings are made up to show the format. Real partner programs will replace them.</p>
+          </div>
+          <div className={styles.previewGrid}>
+            {previewProviders.map((p, i) => (
+              <ProviderPreviewCard key={p.id} provider={p} imageUrl={previewImages[i]} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* For Providers */}
+      <section className={styles.providerSection}>
+        <div className="w">
+          <div className={styles.providerGrid}>
+            <div className={styles.providerContent}>
+              <h2>More families. More connections. More opportunities.</h2>
+              <p>CarePoly sends you parents who already know what they are looking for. No cold leads, no listing fees. You pay only when a referred family enrolls.</p>
+              <Link href="/partner" className="btn btn-outline" style={{ alignSelf: 'flex-start' }}>Become a CarePoly partner</Link>
+            </div>
+            <div className={styles.providerBenefits}>
+              {[
+                ['Parent referrals', 'We send families who match your program \u2014 age group, schedule, location and budget.'],
+                ['More visibility', 'Parents who might never find you on their own learn about your program through CarePoly.'],
+                ['Qualified inquiries', 'Every parent we refer has spoken with a CarePoly guide and confirmed their interest.'],
+                ['A fair partnership', 'No upfront cost. No listing fees. You pay only after a successful enrollment.'],
+              ].map(([title, desc]) => (
+                <div key={title} className={styles.benefitItem}>
+                  <strong>{title}</strong>
+                  <p>{desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Emotional About */}
+      <section className={styles.emotionalSection}>
+        <div className="w">
+          <div className={styles.emotionalInner}>
+            <h2>Somewhere they are known by name</h2>
+            <p>Childcare is personal. It is the first place outside home where your child builds friendships, learns routines and discovers who they are. That is why we take the search seriously, so you can spend less time looking and more time being present.</p>
+            <Link href="/about" className={styles.textLink}>About CarePoly &rarr;</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonial Placeholders */}
+      <section className={styles.testimonialSection}>
+        <div className="w">
+          <p className={styles.testimonialNote}>Sample layout. These are not real reviews, and the section stays hidden until the first ones are live.</p>
+          <div className={styles.testimonialGrid}>
+            <div className={styles.testimonialCard}>
+              <p className={styles.testimonialQuote}>&ldquo;Parent testimonial will appear here once we receive verified reviews from families.&rdquo;</p>
+              <span className={styles.testimonialAttr}>&mdash; Parent name, City</span>
+            </div>
+            <div className={styles.testimonialCard}>
+              <p className={styles.testimonialQuote}>&ldquo;Provider testimonial will appear here once we receive verified reviews from partner programs.&rdquo;</p>
+              <span className={styles.testimonialAttr}>&mdash; Provider name, City</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className={styles.faqSection}>
+        <div className="w">
+          <div className={styles.faqHeader}>
+            <h2>Questions parents and providers ask</h2>
+            <p>Something else on your mind? Email <a href="mailto:hello@carepoly.com">hello@carepoly.com</a></p>
+          </div>
+          <div className={styles.faqBody}>
+            <FaqAccordion />
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Banner */}
+      <section className="w" style={{ paddingTop: 40, paddingBottom: 80 }}>
+        <div className={styles.ctaBanner}>
+          <h2>Your childcare search starts here.</h2>
+          <p>Parents, start your free search. Program owners, let&apos;s talk about filling your open spots.</p>
+          <div className={styles.ctaBtns}>
+            <Link href="/find-childcare" className="btn btn-forest btn-lg">Find childcare</Link>
+            <Link href="/partner" className="btn btn-outline-white btn-lg">Partner with CarePoly</Link>
+          </div>
+          <a href="mailto:hello@carepoly.com" className={styles.ctaEmail}>Or write to us at hello@carepoly.com</a>
         </div>
       </section>
 
@@ -207,20 +201,6 @@ export default function Home() {
               <strong>Transparency Disclosure</strong>
               <p>CarePoly receives compensation from participating daycare providers upon successful enrollment of a referred family. Our recommendations are always based on family needs and provider suitability, not fee amounts. Parents never pay CarePoly for our services. Fee structures vary by provider and are agreed upon before any referrals are made.</p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="w" style={{ padding: '80px 0' }}>
-        <div className={styles.ctaBanner}>
-          <div className={styles.ctaText}>
-            <h2>Let&apos;s find the right place, <em>together.</em></h2>
-            <p>Parents, start your free search. Program owners, let&apos;s talk about filling your open spots.</p>
-          </div>
-          <div className={styles.ctaBtns}>
-            <Link href="/find-childcare" className="btn btn-white btn-lg" style={{ color: '#A6452F' }}>Find Childcare</Link>
-            <Link href="/partner" className="btn btn-dark btn-lg">Partner With CarePoly</Link>
           </div>
         </div>
       </section>
