@@ -10,8 +10,8 @@
   display: flex; align-items: center; gap: 10px; flex-shrink: 0;
 }
 .logo:hover { color: inherit; }
-.logoText { font: 700 22px/1 'Red Hat Display', sans-serif; color: #fff; }
-.logoAccent { color: var(--peach); }
+.logoText { font: 700 22px/1 'Red Hat Display', sans-serif; color: #C9D8CC; }
+.logoAccent { color: #E07A5F; }
 
 .nav {
   display: flex; gap: 28px; font-size: 15px; font-weight: 500;

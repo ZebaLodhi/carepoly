@@ -11,7 +11,8 @@
 }
 .brand { flex: 1 1 280px; max-width: 340px; display: flex; flex-direction: column; gap: 14px; }
 .brandLogo { display: flex; align-items: center; gap: 10px; }
-.brandLogo span { font: 700 22px/1 'Red Hat Display', sans-serif; color: #fff; }
+.brandLogo span { font: 700 22px/1 'Red Hat Display', sans-serif; color: #C9D8CC; }
+.logoAccent { color: #E07A5F; }
 .brand p { font-size: 15px; line-height: 1.6; }
 .email { color: var(--sage) !important; font-weight: 500; font-size: 15px; }
 .email:hover { color: #fff !important; text-decoration: underline; }

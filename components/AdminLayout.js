@@ -23,7 +23,7 @@ export default function AdminLayout({ children, title }) {
     <div className={styles.layout}>
       <aside className={`${styles.sidebar} ${mobileNav ? styles.sidebarOpen : ''}`}>
         <Link href="/" className={styles.sidebarLogo}>
-          <Logo size={28} /><span>Care<span style={{ color: 'var(--coral-text)' }}>Poly</span></span>
+          <Logo size={28} /><span>Care<span style={{ color: '#E07A5F' }}>Poly</span></span>
         </Link>
         <div className={styles.sidebarLabel}>Admin</div>
         <nav className={styles.sidebarNav}>
