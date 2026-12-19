@@ -1,107 +1,159 @@
-/* Homepage — "Modern Family Minimalism" matching template */
-
-/* Hero — text on off-white, two columns */
+/* ===== 1. Hero ===== */
 .hero {
-  padding: 80px 0 60px;
+  position: relative;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  background: url('/images/hero.jpg') center / cover no-repeat;
+  color: #fff;
 }
-.heroInner {
-  display: flex; flex-wrap: wrap; gap: 48px;
-  align-items: flex-start;
+.heroOverlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(29, 69, 56, 0.92) 0%,
+    rgba(29, 69, 56, 0.78) 40%,
+    rgba(29, 69, 56, 0.35) 70%,
+    transparent 100%
+  );
+}
+.heroContent {
+  position: relative; z-index: 1;
+  max-width: 600px;
+  display: flex; flex-direction: column; gap: 24px;
+  padding: 100px 0 80px;
 }
 .heroH1 {
-  flex: 1 1 480px; min-width: 0;
-  font-size: clamp(44px, 5.5vw, 76px); line-height: 1.04;
-  letter-spacing: -0.03em;
-}
-.heroRight {
-  flex: 1 1 340px; min-width: 0;
-  display: flex; flex-direction: column; gap: 20px;
-  padding-top: 12px;
+  font-size: clamp(40px, 5.2vw, 68px);
+  line-height: 1.06; letter-spacing: -0.03em;
+  color: #fff;
 }
 .heroDesc {
-  font-size: 17px; line-height: 1.7; color: var(--text-body);
+  font-size: 17px; line-height: 1.7;
+  color: rgba(255,255,255,0.88);
+  max-width: 480px;
 }
 .heroBtns { display: flex; gap: 12px; flex-wrap: wrap; }
-.heroPartnerLink {
-  font-size: 15px; font-weight: 500; color: var(--text-body);
-  text-decoration: underline; text-underline-offset: 3px;
-}
-.heroPartnerLink:hover { color: var(--text); }
 
-/* Emotional — photo + "You are choosing..." */
-.emotionalSection {
-  padding: 0 0 80px;
+/* ===== 2. Search bar ===== */
+.searchBar {
+  padding: 48px 0 56px;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
 }
-.emotionalGrid {
-  display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start;
+.searchLabel {
+  font-size: 15px; font-weight: 500;
+  color: var(--text-body);
+  margin-bottom: 16px;
 }
-.emotionalPhoto {
-  flex: 1 1 320px; min-width: 0; border-radius: 20px; overflow: hidden;
-}
-.emotionalPhoto img { width: 100%; height: auto; display: block; }
-.emotionalContent {
-  flex: 1 1 440px; min-width: 0;
-  display: flex; flex-direction: column; gap: 18px;
-}
-.emotionalContent h2 {
-  font-size: clamp(32px, 3.8vw, 52px); line-height: 1.08; letter-spacing: -0.03em;
-}
-.emotionalContent p {
-  font-size: 16px; line-height: 1.7; color: var(--text-body);
-}
-.emotionalPhotoSmall {
-  border-radius: 16px; overflow: hidden; margin-top: 8px;
-  max-width: 320px;
-}
-.emotionalPhotoSmall img { width: 100%; height: auto; display: block; }
 
-/* How It Goes — sage background */
+/* ===== 3. How CarePoly works ===== */
 .howSection {
-  background: var(--sage); padding: 80px 0;
+  padding: 100px 0;
 }
-.howH2 {
-  font-size: clamp(32px, 3.6vw, 52px); line-height: 1.08;
-  margin-bottom: 44px;
+.sectionH2 {
+  font-size: clamp(32px, 3.6vw, 52px);
+  line-height: 1.08; letter-spacing: -0.025em;
+  margin-bottom: 48px;
 }
-.howGrid {
-  display: grid; grid-template-columns: repeat(2, 1fr);
-  gap: 36px 48px; margin-bottom: 48px;
+.stepsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
 }
-.howItem strong {
-  font-size: 17px; font-weight: 700; display: block; margin-bottom: 6px;
-  color: var(--text);
+.stepItem {
+  display: flex; flex-direction: column; gap: 10px;
 }
-.howItem p {
+.stepCircle {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--forest); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Red Hat Display', sans-serif;
+  font-size: 20px; font-weight: 700;
+  flex-shrink: 0;
+}
+.stepTitle {
+  font-size: 17px; font-weight: 700; color: var(--text);
+}
+.stepDesc {
   font-size: 15px; line-height: 1.6; color: var(--text-body);
 }
-.howFormWrap {
-  /* finder form sits inside sage section */
+
+/* ===== 4. Less searching, more time ===== */
+.familySection {
+  padding: 80px 0 100px;
+}
+.familyGrid {
+  display: flex; flex-wrap: wrap; gap: 60px; align-items: center;
+}
+.familyPhoto {
+  flex: 1 1 420px; min-width: 0;
+  border-radius: 20px; overflow: hidden;
+}
+.familyPhoto img {
+  width: 100%; height: auto; display: block;
+  object-fit: cover; aspect-ratio: 4 / 3;
+}
+.familyContent {
+  flex: 1 1 420px; min-width: 0;
+  display: flex; flex-direction: column; gap: 28px;
+}
+.featureList {
+  display: flex; flex-direction: column; gap: 20px;
+}
+.featureItem strong {
+  font-size: 16px; font-weight: 700; display: block; margin-bottom: 2px;
+  color: var(--text);
+}
+.featureItem p {
+  font-size: 15px; line-height: 1.6; color: var(--text-body);
+  margin: 0;
 }
 
-/* For Providers */
+/* ===== 5. Provider preview cards ===== */
+.previewSection {
+  padding: 80px 0 100px;
+  background: var(--white);
+}
+.previewHeader {
+  display: flex; flex-wrap: wrap; gap: 24px;
+  align-items: flex-end; justify-content: space-between;
+  margin-bottom: 40px;
+}
+.previewHeader .sectionH2 { margin-bottom: 0; }
+.previewDisclaimer {
+  font-size: 14px; color: var(--text-body);
+  max-width: 380px; line-height: 1.5;
+}
+.previewGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* ===== 6. For providers ===== */
 .providerSection {
-  padding: 100px 0 80px;
+  padding: 100px 0;
 }
 .providerGrid {
   display: flex; flex-wrap: wrap; gap: 60px; align-items: flex-start;
-  margin-bottom: 48px;
 }
 .providerContent {
   flex: 1 1 400px; min-width: 0;
   display: flex; flex-direction: column; gap: 18px;
 }
-.providerContent h2 {
-  font-size: clamp(30px, 3.4vw, 48px); line-height: 1.08;
+.providerH2 {
+  font-size: clamp(30px, 3.4vw, 48px); line-height: 1.12;
+  letter-spacing: -0.025em;
 }
 .providerContent > p {
   font-size: 17px; line-height: 1.65; color: var(--text-body);
 }
 .providerBtn {
   align-self: flex-start;
-  border-color: var(--terracotta) !important; color: var(--terracotta) !important;
+  border-color: var(--forest) !important; color: var(--forest) !important;
 }
 .providerBtn:hover {
-  background: var(--terracotta) !important; color: #fff !important;
+  background: var(--forest) !important; color: #fff !important;
 }
 .providerBenefits {
   flex: 1 1 380px; min-width: 0;
@@ -112,56 +164,146 @@
   color: var(--text);
 }
 .benefitItem p {
-  font-size: 15px; line-height: 1.6; color: var(--text-body);
+  font-size: 15px; line-height: 1.6; color: var(--text-body); margin: 0;
 }
-.providerPhoto {
-  border-radius: 20px; overflow: hidden;
-}
-.providerPhoto img { width: 100%; height: auto; display: block; }
 
-/* Good Questions — FAQ */
+/* ===== 7. Somewhere they are known by name ===== */
+.knownSection {
+  background: var(--peach);
+  padding: 100px 24px;
+  text-align: center;
+}
+.knownInner {
+  max-width: 640px; margin: 0 auto;
+  display: flex; flex-direction: column; gap: 20px; align-items: center;
+}
+.knownH2 {
+  font-size: clamp(30px, 3.4vw, 48px); line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+.knownInner > p {
+  font-size: 16px; line-height: 1.7; color: var(--text-body);
+}
+.knownLink {
+  font-size: 15px; font-weight: 600;
+  color: var(--forest); text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.knownLink:hover { color: var(--text); }
+
+/* ===== 8. Testimonial placeholders ===== */
+.testimonialSection {
+  padding: 80px 0;
+}
+.testimonialDisclaimer {
+  font-size: 13px; color: var(--text-body);
+  border: 1px dashed var(--sage);
+  border-radius: 8px; padding: 10px 16px;
+  margin-bottom: 28px; display: inline-block;
+}
+.testimonialGrid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+.testimonialCard {
+  border: 1.5px dashed var(--sage);
+  border-radius: 16px; padding: 36px;
+  display: flex; flex-direction: column; gap: 20px;
+}
+.testimonialQuote {
+  font-size: 16px; line-height: 1.65;
+  color: var(--text-body); font-style: italic;
+  margin: 0;
+}
+.testimonialAuthor {
+  font-size: 14px; font-weight: 600; color: var(--text-body);
+  opacity: 0.6;
+}
+
+/* ===== 9. FAQ ===== */
 .faqSection {
-  padding: 100px 0; background: var(--white);
+  padding: 100px 0;
+  background: var(--white);
 }
 .faqGrid {
   display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start;
 }
-.faqH2 {
-  flex: 0 0 280px;
-  font-size: clamp(32px, 3.6vw, 52px); line-height: 1.08;
+.faqLeft {
+  flex: 0 0 300px;
   position: sticky; top: 100px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.faqH2 {
+  font-size: clamp(28px, 3vw, 40px); line-height: 1.12;
+}
+.faqSub {
+  font-size: 15px; color: var(--text-body); line-height: 1.6;
+}
+.faqSub a {
+  color: var(--forest); font-weight: 500;
+  text-decoration: underline; text-underline-offset: 2px;
 }
 .faqBody {
   flex: 1 1 480px; min-width: 0;
 }
 
-/* CTA Banner — terracotta */
+/* ===== 10. CTA Banner ===== */
 .ctaSection {
-  padding: 0;
+  background: var(--charcoal); color: #fff;
+  padding: 100px 0;
 }
-.ctaBanner {
-  background: var(--terracotta); color: #fff;
-  padding: 100px 64px;
-  display: flex; flex-direction: column; align-items: flex-start; gap: 32px;
+.ctaInner {
+  display: flex; flex-direction: column;
+  align-items: flex-start; gap: 28px;
 }
-.ctaBanner h2 {
-  font-size: clamp(40px, 5vw, 72px); line-height: 1.04; color: #fff;
+.ctaH2 {
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 1.06; color: #fff;
   letter-spacing: -0.03em; max-width: 700px;
 }
 .ctaBtns { display: flex; gap: 12px; flex-wrap: wrap; }
+.ctaEmail {
+  font-size: 15px; color: rgba(255,255,255,0.7);
+}
+.ctaEmail a {
+  color: rgba(255,255,255,0.9);
+  text-decoration: underline; text-underline-offset: 2px;
+}
+.ctaEmail a:hover { color: #fff; }
 
-/* Mobile */
+/* ===== Mobile ===== */
 @media (max-width: 768px) {
-  .hero { padding: 48px 0 40px; }
-  .heroH1 { font-size: clamp(36px, 9vw, 48px); }
-  .heroRight { padding-top: 0; }
-  .emotionalSection { padding: 0 0 48px; }
-  .emotionalContent h2 { font-size: clamp(28px, 7vw, 36px); }
-  .howSection { padding: 48px 0; }
-  .howGrid { grid-template-columns: 1fr; gap: 24px; }
-  .providerSection { padding: 64px 0 48px; }
+  .hero { min-height: 70vh; }
+  .heroContent { padding: 60px 0; }
+  .heroH1 { font-size: clamp(32px, 9vw, 44px); }
+
+  .searchBar { padding: 32px 0 36px; }
+
+  .howSection { padding: 64px 0; }
+  .stepsGrid { grid-template-columns: 1fr 1fr; gap: 28px; }
+
+  .familySection { padding: 48px 0 64px; }
+  .familyGrid { gap: 36px; }
+
+  .previewSection { padding: 48px 0 64px; }
+  .previewGrid { grid-template-columns: 1fr; gap: 24px; }
+  .previewHeader { flex-direction: column; align-items: flex-start; }
+
+  .providerSection { padding: 64px 0; }
+  .providerGrid { gap: 36px; }
+
+  .knownSection { padding: 64px 20px; }
+
+  .testimonialSection { padding: 48px 0; }
+  .testimonialGrid { grid-template-columns: 1fr; }
+
   .faqSection { padding: 64px 0; }
-  .faqH2 { flex: 1 1 100%; position: static; }
-  .ctaBanner { padding: 64px 28px; }
-  .ctaBanner h2 { font-size: clamp(32px, 8vw, 48px); }
+  .faqLeft { flex: 1 1 100%; position: static; }
+
+  .ctaSection { padding: 64px 0; }
+  .ctaH2 { font-size: clamp(32px, 8vw, 48px); }
+}
+
+@media (max-width: 480px) {
+  .stepsGrid { grid-template-columns: 1fr; }
 }
