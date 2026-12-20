@@ -66,7 +66,7 @@ export default function PartnerRegistration() {
               <h3 style={{ fontSize: 16, marginBottom: 12 }}>Next steps</h3>
               <ul style={{ paddingLeft: 20, fontSize: 14, color: 'var(--text-body)', lineHeight: 2 }}>
                 <li>We review your application and verify your license</li>
-                <li>Once approved, your profile goes live</li>
+                <li>Once approved, our team can start matching families to your program</li>
                 <li>You start receiving matched family inquiries</li>
                 <li>You pay only when a referred family enrolls</li>
               </ul>

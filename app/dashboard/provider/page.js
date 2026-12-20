@@ -9,17 +9,16 @@ import { claimMyRecords, requireUser } from '@/lib/auth';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { getServerSupabase } from '@/lib/supabase-server';
 import { totalOpenings } from '@/lib/providers';
+import { signedPhotoUrls } from '@/lib/photos';
 import { statusColors } from '@/lib/mock-data';
 import styles from './page.module.css';
 
 export const metadata = { title: 'Daycare Dashboard', robots: { index: false } };
 
 const TABS = [
-  ['listing', 'Listing'],
+  ['listing', 'Center details'],
   ['openings', 'Openings'],
   ['photos', 'Photos'],
-  ['leads', 'Referrals'],
-  ['tours', 'Tours'],
   ['invoices', 'Invoices'],
 ];
 
@@ -80,21 +79,19 @@ async function Dashboard({ searchParams }) {
   }
 
   const supabase = await createSupabaseServerClient();
-  const [leads, tours, invoices] = await Promise.all([
-    supabase.from('leads').select('id, child_age_months, desired_start_date, schedule_type, parent_requirements, status, delivered_at').eq('provider_id', listing.id).order('delivered_at', { ascending: false }).limit(100),
-    supabase.from('tours').select('id, scheduled_date, scheduled_time, status, confirmed_by_provider').eq('provider_id', listing.id).order('scheduled_date', { ascending: false }).limit(100),
+  const [invoices, photoUrls] = await Promise.all([
     supabase.from('invoices').select('id, invoice_number, total, status, issue_date, due_date').eq('provider_id', listing.id).order('issue_date', { ascending: false }).limit(100),
+    signedPhotoUrls(admin, listing.photos),
   ]);
   const tabHref = t => `/dashboard/provider?tab=${t}${listings.length > 1 ? `&listing=${listing.id}` : ''}`;
-  const status = !listing.is_approved ? 'Waiting for CarePoly approval' : !listing.is_active ? 'Hidden from families' : 'Live';
+  const status = listing.is_approved ? 'Approved' : listing.rejection_reason ? 'Not approved — contact hello@carepoly.com' : 'Waiting for CarePoly approval';
 
   return (
     <div className={styles.container}>
       <div className={styles.welcome}>
         <h1>{listing.business_name}</h1>
         <p>
-          Listing status: <strong>{status}</strong>
-          {listing.is_approved && listing.is_active && <> · <Link href={`/providers/${listing.slug}`} style={{ color: 'var(--coral-text)' }}>View public page</Link></>}
+          Status: <strong>{status}</strong> · Only the CarePoly team sees what you share here.
         </p>
         {listings.length > 1 && (
           <p style={{ fontSize: 14 }}>
@@ -106,8 +103,6 @@ async function Dashboard({ searchParams }) {
       </div>
 
       <div className={styles.statsRow}>
-        <div className={styles.stat}><div className={styles.statValue}>{leads.data?.length || 0}</div><div className={styles.statLabel}>Referrals</div></div>
-        <div className={styles.stat}><div className={styles.statValue}>{tours.data?.length || 0}</div><div className={styles.statLabel}>Tours</div></div>
         <div className={styles.stat}><div className={styles.statValue}>{totalOpenings(listing)}</div><div className={styles.statLabel}>Open spots</div></div>
         <div className={styles.stat}><div className={styles.statValue}>{(listing.photos || []).length}</div><div className={styles.statLabel}>Photos</div></div>
       </div>
@@ -120,8 +115,8 @@ async function Dashboard({ searchParams }) {
 
       {tab === 'listing' && (
         <section className={styles.card}>
-          <h2>Your listing</h2>
-          <p className={styles.subtitle}>What families see on your CarePoly page. Changes appear right away.</p>
+          <h2>Center details</h2>
+          <p className={styles.subtitle}>Shared privately with the CarePoly team so we can match families to your program. Families never see this page.</p>
           <ListingForm listing={listing} />
         </section>
       )}
@@ -137,63 +132,24 @@ async function Dashboard({ searchParams }) {
       {tab === 'photos' && (
         <section className={styles.card}>
           <h2>Photos</h2>
-          <p className={styles.subtitle}>The first photo is your cover photo in search results.</p>
+          <p className={styles.subtitle}>Only the CarePoly team sees your photos. They help us describe your program to families.</p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 12, margin: '16px 0 24px' }}>
-            {(listing.photos || []).map((url, i) => (
-              <div key={url} style={{ border: '1px solid var(--border)', borderRadius: 12, overflow: 'hidden' }}>
-                <img src={url} alt={`Photo ${i + 1}`} style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', display: 'block' }} />
+            {photoUrls.map(({ entry, url }, i) => (
+              <div key={entry} style={{ border: '1px solid var(--border)', borderRadius: 12, overflow: 'hidden' }}>
+                {url
+                  ? <img src={url} alt={`Photo ${i + 1}`} style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', display: 'block' }} />
+                  : <div style={{ aspectRatio: '4 / 3', display: 'grid', placeItems: 'center', background: 'var(--bg-subtle)', fontSize: 13 }}>Photo unavailable</div>}
                 <div style={{ display: 'flex', gap: 6, padding: 8, alignItems: 'center' }}>
-                  {i === 0 ? <span style={{ fontSize: 12, fontWeight: 700 }}>Cover</span> : (
-                    <form action={makeCoverPhoto}><input type="hidden" name="provider_id" value={listing.id} /><input type="hidden" name="url" value={url} /><button className="btn btn-outline btn-sm" type="submit">Make cover</button></form>
+                  {i === 0 ? <span style={{ fontSize: 12, fontWeight: 700 }}>Main photo</span> : (
+                    <form action={makeCoverPhoto}><input type="hidden" name="provider_id" value={listing.id} /><input type="hidden" name="photo" value={entry} /><button className="btn btn-outline btn-sm" type="submit">Make main</button></form>
                   )}
-                  <form action={removePhoto} style={{ marginLeft: 'auto' }}><input type="hidden" name="provider_id" value={listing.id} /><input type="hidden" name="url" value={url} /><button className="btn btn-outline btn-sm" type="submit">Remove</button></form>
+                  <form action={removePhoto} style={{ marginLeft: 'auto' }}><input type="hidden" name="provider_id" value={listing.id} /><input type="hidden" name="photo" value={entry} /><button className="btn btn-outline btn-sm" type="submit">Remove</button></form>
                 </div>
               </div>
             ))}
-            {!(listing.photos || []).length && <p className={styles.empty}>No photos yet. Listings with photos get far more tour requests.</p>}
+            {!(listing.photos || []).length && <p className={styles.empty}>No photos yet.</p>}
           </div>
           <PhotoUploadForm listingId={listing.id} />
-        </section>
-      )}
-
-      {tab === 'leads' && (
-        <section className={styles.card}>
-          <h2>Referrals</h2>
-          <p className={styles.subtitle}>Families your CarePoly guide has referred to you. Your guide shares contact details once the family agrees.</p>
-          {leads.data?.length ? (
-            <div className="table-wrap"><table>
-              <thead><tr><th>Received</th><th>Child age</th><th>Start date</th><th>Schedule</th><th>Needs</th><th>Status</th></tr></thead>
-              <tbody>{leads.data.map(l => (
-                <tr key={l.id}>
-                  <td style={{ fontSize: 13 }}>{new Date(l.delivered_at).toLocaleDateString()}</td>
-                  <td>{l.child_age_months != null ? `${l.child_age_months} mo` : '—'}</td>
-                  <td>{l.desired_start_date || '—'}</td>
-                  <td style={{ textTransform: 'capitalize' }}>{String(l.schedule_type || '—').replace(/_/g, ' ')}</td>
-                  <td style={{ fontSize: 13 }}>{l.parent_requirements || '—'}</td>
-                  <td><Badge status={l.status} /></td>
-                </tr>
-              ))}</tbody>
-            </table></div>
-          ) : <p className={styles.empty}>No referrals yet. CarePoly sends referrals when families match your program and openings.</p>}
-        </section>
-      )}
-
-      {tab === 'tours' && (
-        <section className={styles.card}>
-          <h2>Tours</h2>
-          {tours.data?.length ? tours.data.map(t => (
-            <div key={t.id} className={styles.tourItem}>
-              <div className={styles.tourDate}>
-                <span className={styles.tourDay}>{new Date(`${t.scheduled_date}T00:00:00`).getDate()}</span>
-                <span className={styles.tourMonth}>{new Date(`${t.scheduled_date}T00:00:00`).toLocaleDateString('en-US', { month: 'short' })}</span>
-              </div>
-              <div>
-                <strong>{String(t.scheduled_time).slice(0, 5)}</strong>
-                <p style={{ fontSize: 13, color: 'var(--text-muted)' }}>{t.confirmed_by_provider ? 'Confirmed' : 'Awaiting your confirmation — your guide will call'}</p>
-              </div>
-              <span style={{ marginLeft: 'auto' }}><Badge status={t.status} /></span>
-            </div>
-          )) : <p className={styles.empty}>No tours scheduled yet.</p>}
         </section>
       )}
 

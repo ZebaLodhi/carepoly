@@ -16,14 +16,12 @@ export default function Footer() {
             <strong>For parents</strong>
             <Link href="/find-childcare">Find childcare</Link>
             <Link href="/ecosystem">How it works</Link>
-            <Link href="/search">Browse providers</Link>
             <Link href="/login">My dashboard</Link>
           </div>
           <div className={styles.col}>
             <strong>For providers</strong>
             <Link href="/partner">Partner with CarePoly</Link>
             <Link href="/partner#why">Why partner</Link>
-            <Link href="/search">Browse providers</Link>
           </div>
           <div className={styles.col}>
             <strong>CarePoly</strong>

@@ -3,8 +3,6 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FinderForm from '@/components/FinderForm';
 import FaqAccordion from '@/components/FaqAccordion';
-import ProviderPreviewCard from '@/components/ProviderPreviewCard';
-import { mockProviders } from '@/lib/mock-data';
 import styles from './page.module.css';
 
 export const metadata = {
@@ -22,7 +20,7 @@ const steps = [
 const features = [
   { title: 'One request, several options', desc: 'Tell us once, and we look across our network.' },
   { title: 'Matched to your family', desc: 'Age, location, schedule, budget \u2014 it all factors in.' },
-  { title: 'Easier to compare', desc: 'See programs side by side before you visit.' },
+  { title: 'Easier to decide', desc: 'Your guide talks you through each option before you visit.' },
   { title: 'A person to ask', desc: 'A CarePoly guide is a real person, not a chatbot.' },
 ];
 
@@ -33,7 +31,6 @@ const benefits = [
   { title: 'A fair partnership', desc: 'No listing fees. You pay a referral fee when a referred family enrolls.' },
 ];
 
-const cardImages = ['/images/card-1.jpg', '/images/card-2.jpg', '/images/card-3.jpg'];
 
 export default function Home() {
   return (
@@ -94,21 +91,6 @@ export default function Home() {
               ))}
             </div>
             <Link href="/find-childcare" className="btn btn-forest">Find childcare</Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 5 — What you'll see for each provider */}
-      <section className={styles.previewSection}>
-        <div className="w">
-          <div className={styles.previewHeader}>
-            <h2 className={styles.sectionH2}>What you&apos;ll see for each provider</h2>
-            <p className={styles.previewDisclaimer}>These three listings are made up to show the format. Real partner programs will replace them.</p>
-          </div>
-          <div className={styles.previewGrid}>
-            {mockProviders.slice(0, 3).map((provider, i) => (
-              <ProviderPreviewCard key={provider.id} provider={provider} imageUrl={cardImages[i]} />
-            ))}
           </div>
         </div>
       </section>

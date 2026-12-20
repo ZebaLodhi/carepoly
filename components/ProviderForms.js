@@ -54,7 +54,7 @@ export function ListingForm({ listing }) {
         <Field label="Capacity (children)" name="enrollment_capacity" type="number" min={0} defaultValue={listing.enrollment_capacity} />
       </div>
       <div style={{ ...field, marginTop: 14 }}>
-        <label className="form-label" htmlFor="f-description">Description families will read</label>
+        <label className="form-label" htmlFor="f-description">About your program (for the CarePoly team)</label>
         <textarea id="f-description" className="form-input" name="description" rows={5} maxLength={3000} defaultValue={listing.description || ''} />
       </div>
 
@@ -118,8 +118,8 @@ export function ListingForm({ listing }) {
       </div>
 
       <div style={{ marginTop: 20, display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap' }}>
-        <Check label="Show my listing to families" name="is_active" defaultChecked={listing.is_active} />
-        <button type="submit" className="btn btn-coral" disabled={pending}>{pending ? 'Saving…' : 'Save listing'}</button>
+        <Check label="We are accepting new families" name="is_active" defaultChecked={listing.is_active} />
+        <button type="submit" className="btn btn-coral" disabled={pending}>{pending ? 'Saving…' : 'Save center details'}</button>
       </div>
     </form>
   );

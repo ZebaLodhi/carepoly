@@ -214,7 +214,6 @@ function FindChildcareInner() {
             </div>
             <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
               <Link href="/" className="btn btn-coral">Back to Home</Link>
-              <Link href="/search" className="btn btn-outline">Browse Providers</Link>
             </div>
             <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 16 }}>Know another parent searching for childcare? <a href="https://carepoly.vercel.app/find-childcare" style={{ color: 'var(--coral-text)', fontWeight: 600 }}>Share CarePoly</a></p>
           </div>

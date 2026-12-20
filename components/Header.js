@@ -41,7 +41,6 @@ function HeaderView({ pathname }) {
     { href: '/ecosystem', label: 'How it works' },
     { href: '/partner', label: 'For daycares' },
     { href: '/about', label: 'About us' },
-    { href: '/search', label: 'Browse daycares' },
     { href: '/about#contact', label: 'Contact' },
   ];
 
