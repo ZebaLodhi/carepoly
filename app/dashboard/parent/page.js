@@ -46,7 +46,7 @@ async function Dashboard() {
   const supabase = await createSupabaseServerClient();
 
   const [inquiries, favorites, tourRequests, messages, reviews] = await Promise.all([
-    supabase.from('parent_inquiries').select('id, status, zip_code, search_radius_miles, children, desired_start_date, schedule_type, budget_monthly_max, created_at').eq('parent_id', user.id).order('created_at', { ascending: false }).limit(5),
+    supabase.from('parent_inquiries').select('*').eq('parent_id', user.id).order('created_at', { ascending: false }).limit(5),
     supabase.from('parent_favorites').select('id, created_at, providers(id, slug, business_name, city, state, photos)').eq('parent_id', user.id).order('created_at', { ascending: false }),
     supabase.from('tour_requests').select('id, status, preferred_times, created_at, providers(slug, business_name)').eq('parent_id', user.id).order('created_at', { ascending: false }).limit(50),
     supabase.from('messages').select('id, body, from_carepoly, created_at, providers(business_name)').eq('parent_id', user.id).order('created_at', { ascending: true }).limit(200),
@@ -85,7 +85,7 @@ async function Dashboard() {
             </div>
           )}
           <p className={styles.muted} style={{ marginTop: 12 }}>
-            Request sent {fmtDate(inquiry.created_at)} · ZIP {inquiry.zip_code}
+            Request sent {fmtDate(inquiry.created_at)}{inquiry.reference_id ? ` · Ref ${inquiry.reference_id}` : ''} · ZIP {inquiry.zip_code}
             {inquiry.desired_start_date ? ` · start ${inquiry.desired_start_date}` : ''}
             {inquiry.budget_monthly_max ? ` · up to $${Number(inquiry.budget_monthly_max).toLocaleString()}/mo` : ''}
           </p>

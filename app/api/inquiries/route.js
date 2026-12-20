@@ -23,7 +23,7 @@ export async function POST(request) {
     return NextResponse.json({ errors }, { status: 422 });
   }
 
-  const referenceId = generateReferenceId();
+  let referenceId = generateReferenceId();
 
   const children = (body.children || []).map(c => ({
     name: sanitizeString(c.name, 100),
@@ -77,14 +77,20 @@ export async function POST(request) {
   const user = await getCurrentUser();
   if (user?.role === 'parent') inquiryData.parent_id = user.id;
 
-  const { data, error } = await supabase
-    .from('parent_inquiries')
-    .insert({
-      ...inquiryData,
-      children: children,
-    })
-    .select('id')
-    .single();
+  const insert = row => supabase.from('parent_inquiries').insert(row).select('id').single();
+  const row = { ...inquiryData, children, reference_id: referenceId };
+  let { data, error } = await insert(row);
+
+  if (error?.code === '23505' && String(error.message).includes('reference')) {
+    // Reference collision (very unlikely): try once more with a fresh one.
+    referenceId = generateReferenceId();
+    ({ data, error } = await insert({ ...row, reference_id: referenceId }));
+  }
+  if (error?.code === '42703' || error?.code === 'PGRST204') {
+    // reference_id column missing (migration 002 not run yet): save without it.
+    const { reference_id: _omit, ...withoutRef } = row;
+    ({ data, error } = await insert(withoutRef));
+  }
 
   if (error) {
     console.error('Supabase insert error:', error);
