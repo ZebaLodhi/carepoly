@@ -1,20 +1,47 @@
 'use client';
-import { useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Logo from './Logo';
 import styles from './Header.module.css';
 
-export default function Header({ variant = 'marketing' }) {
+// The current URL is only known at request time on dynamic pages, so the
+// header first renders without it and fills it in once it streams in.
+export default function Header() {
+  return (
+    <Suspense fallback={<HeaderView pathname="" />}>
+      <HeaderWithPath />
+    </Suspense>
+  );
+}
+
+function HeaderWithPath() {
+  return <HeaderView pathname={usePathname()} />;
+}
+
+function HeaderView({ pathname }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const pathname = usePathname();
+  const [account, setAccount] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/me', { cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : { user: null }))
+      .then(d => { if (!cancelled) setAccount(d.user); })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [pathname]);
+
+  const accountLink = account
+    ? { href: account.dashboard, label: 'My account' }
+    : { href: '/login', label: 'Log in' };
 
   const navLinks = [
     { href: '/find-childcare', label: 'Find childcare' },
     { href: '/ecosystem', label: 'How it works' },
     { href: '/partner', label: 'For daycares' },
     { href: '/about', label: 'About us' },
-    { href: '/search', label: 'Resources' },
+    { href: '/search', label: 'Browse daycares' },
     { href: '/about#contact', label: 'Contact' },
   ];
 
@@ -49,13 +76,14 @@ export default function Header({ variant = 'marketing' }) {
             </Link>
           ))}
           <div className={styles.mobileCtas}>
+            <Link href={accountLink.href} className={styles.mobilePartnerLink} onClick={() => setMenuOpen(false)}>{accountLink.label}</Link>
             <Link href="/partner" className={styles.mobilePartnerLink} onClick={() => setMenuOpen(false)}>Partner with CarePoly</Link>
             <Link href="/find-childcare" className="btn btn-forest btn-sm" onClick={() => setMenuOpen(false)}>Find childcare</Link>
           </div>
         </nav>
 
         <div className={styles.ctas}>
-          <Link href="/partner" className={styles.partnerLink}>Partner with CarePoly</Link>
+          <Link href={accountLink.href} className={styles.partnerLink}>{accountLink.label}</Link>
           <Link href="/find-childcare" className={`btn ${styles.ctaBtn}`}>Find childcare</Link>
         </div>
       </div>

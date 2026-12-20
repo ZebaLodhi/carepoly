@@ -1,182 +1,223 @@
-'use client';
-import { useState } from 'react';
+import { Suspense } from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { mockProviders, mockLeads, mockTours, mockInvoices, statusColors, DEMO_BADGE } from '@/lib/mock-data';
+import { ListingForm, OpeningsForm, PhotoUploadForm } from '@/components/ProviderForms';
+import { makeCoverPhoto, removePhoto } from '@/app/actions/provider';
+import { signOut } from '@/app/login/actions';
+import { claimMyRecords, requireUser } from '@/lib/auth';
+import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { getServerSupabase } from '@/lib/supabase-server';
+import { totalOpenings } from '@/lib/providers';
+import { statusColors } from '@/lib/mock-data';
 import styles from './page.module.css';
 
-export default function ProviderDashboard() {
-  const provider = mockProviders[1]; // Bright Beginnings
-  const myLeads = mockLeads.filter(l => l.provider_id === provider.id);
-  const myTours = mockTours.filter(t => t.provider_id === provider.id);
-  const myInvoices = mockInvoices.filter(i => i.provider_id === provider.id);
-  const [activeTab, setActiveTab] = useState('leads');
+export const metadata = { title: 'Daycare Dashboard', robots: { index: false } };
 
-  const totalOpenings = provider.openings
-    ? Object.values(provider.openings).reduce((s, g) => s + (g.full_time || 0) + (g.part_time || 0), 0)
-    : 0;
+const TABS = [
+  ['listing', 'Listing'],
+  ['openings', 'Openings'],
+  ['photos', 'Photos'],
+  ['leads', 'Referrals'],
+  ['tours', 'Tours'],
+  ['invoices', 'Invoices'],
+];
 
+function Badge({ status }) {
+  const sc = statusColors[status] || { bg: '#E5E7EB', text: '#374151', label: String(status || '').replace(/_/g, ' ') };
+  return <span className="badge" style={{ background: sc.bg, color: sc.text, textTransform: 'capitalize' }}>{sc.label}</span>;
+}
+
+export default function ProviderDashboardPage({ searchParams }) {
   return (
     <>
       <Header />
       <main className={styles.main}>
-        <div className={styles.demoBanner}>{DEMO_BADGE}</div>
-
-        <div className={styles.container}>
-          <div className={styles.welcome}>
-            <h1>{provider.business_name}</h1>
-            <p>Provider Dashboard</p>
-          </div>
-
-          <div className={styles.statsRow}>
-            <div className={styles.stat}>
-              <div className={styles.statValue}>{myLeads.length}</div>
-              <div className={styles.statLabel}>Active Leads</div>
-            </div>
-            <div className={styles.stat}>
-              <div className={styles.statValue}>{myTours.length}</div>
-              <div className={styles.statLabel}>Scheduled Tours</div>
-            </div>
-            <div className={styles.stat}>
-              <div className={styles.statValue}>{totalOpenings}</div>
-              <div className={styles.statLabel}>Open Spots</div>
-            </div>
-            <div className={styles.stat}>
-              <div className={styles.statValue}>${myInvoices.reduce((s, i) => s + i.total, 0).toLocaleString()}</div>
-              <div className={styles.statLabel}>Invoiced</div>
-            </div>
-          </div>
-
-          <div className={styles.tabs}>
-            {['leads', 'tours', 'availability', 'profile', 'invoices'].map(tab => (
-              <button key={tab} className={`${styles.tab} ${activeTab === tab ? styles.tabActive : ''}`} onClick={() => setActiveTab(tab)}>
-                {tab.charAt(0).toUpperCase() + tab.slice(1)}
-              </button>
-            ))}
-          </div>
-
-          {activeTab === 'leads' && (
-            <section className={styles.card}>
-              <h2>Your Leads</h2>
-              <p className={styles.subtitle}>Families CarePoly has referred to you.</p>
-              {myLeads.length > 0 ? (
-                <div className="table-wrap">
-                  <table>
-                    <thead><tr><th>Parent</th><th>Child Age</th><th>Start Date</th><th>Schedule</th><th>Status</th><th>Received</th></tr></thead>
-                    <tbody>
-                      {myLeads.map(lead => {
-                        const sc = statusColors[lead.status] || statusColors.new;
-                        return (
-                          <tr key={lead.id}>
-                            <td><strong>{lead.parent_name}</strong></td>
-                            <td>{lead.child_age_months} mo</td>
-                            <td>{lead.desired_start_date}</td>
-                            <td style={{ textTransform: 'capitalize' }}>{lead.schedule_type?.replace('_', ' ')}</td>
-                            <td><span className="badge" style={{ background: sc.bg, color: sc.text }}>{sc.label}</span></td>
-                            <td style={{ fontSize: 13 }}>{new Date(lead.delivered_at).toLocaleDateString()}</td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-              ) : (
-                <p className={styles.empty}>No leads yet. CarePoly will send referrals when families match your program.</p>
-              )}
-            </section>
-          )}
-
-          {activeTab === 'tours' && (
-            <section className={styles.card}>
-              <h2>Tour Schedule</h2>
-              {myTours.length > 0 ? myTours.map(tour => (
-                <div key={tour.id} className={styles.tourItem}>
-                  <div className={styles.tourDate}>
-                    <span className={styles.tourDay}>{new Date(tour.scheduled_date).getDate()}</span>
-                    <span className={styles.tourMonth}>{new Date(tour.scheduled_date).toLocaleDateString('en-US', { month: 'short' })}</span>
-                  </div>
-                  <div>
-                    <strong>{tour.parent_name}</strong>
-                    <p style={{ fontSize: 13, color: 'var(--text-muted)' }}>{tour.scheduled_time}</p>
-                  </div>
-                  <span className="badge" style={{ background: statusColors[tour.status]?.bg, color: statusColors[tour.status]?.text, marginLeft: 'auto' }}>
-                    {statusColors[tour.status]?.label}
-                  </span>
-                </div>
-              )) : <p className={styles.empty}>No tours scheduled.</p>}
-            </section>
-          )}
-
-          {activeTab === 'availability' && (
-            <section className={styles.card}>
-              <h2>Current Openings</h2>
-              <p className={styles.subtitle}>Update your availability so CarePoly can send you the right families.</p>
-              {provider.openings && Object.entries(provider.openings).map(([group, slots]) => (
-                <div key={group} className={styles.availRow}>
-                  <span className={styles.availGroup}>{group.replace('_', ' ')}</span>
-                  <div className={styles.availSlots}>
-                    <div className={styles.slotInput}>
-                      <label>Full-time</label>
-                      <input type="number" className="form-input" defaultValue={slots.full_time || 0} min={0} style={{ width: 80 }} />
-                    </div>
-                    <div className={styles.slotInput}>
-                      <label>Part-time</label>
-                      <input type="number" className="form-input" defaultValue={slots.part_time || 0} min={0} style={{ width: 80 }} />
-                    </div>
-                  </div>
-                </div>
-              ))}
-              <button className="btn btn-coral" style={{ marginTop: 16 }}>Save Availability</button>
-            </section>
-          )}
-
-          {activeTab === 'profile' && (
-            <section className={styles.card}>
-              <h2>Your Profile</h2>
-              <div className={styles.profileGrid}>
-                <div><strong>Business Name</strong><span>{provider.business_name}</span></div>
-                <div><strong>Type</strong><span style={{ textTransform: 'capitalize' }}>{provider.business_type.replace('_', ' ')}</span></div>
-                <div><strong>Address</strong><span>{provider.street_address}, {provider.city}, {provider.state} {provider.zip_code}</span></div>
-                <div><strong>Phone</strong><span>{provider.phone}</span></div>
-                <div><strong>Email</strong><span>{provider.email}</span></div>
-                <div><strong>Capacity</strong><span>{provider.enrollment_capacity}</span></div>
-                <div><strong>License</strong><span>{provider.license_number} ({provider.license_status})</span></div>
-                <div><strong>Curriculum</strong><span style={{ textTransform: 'capitalize' }}>{(provider.curriculum || []).join(', ').replace(/_/g, ' ')}</span></div>
-              </div>
-              <button className="btn btn-outline" style={{ marginTop: 16 }}>Edit Profile</button>
-            </section>
-          )}
-
-          {activeTab === 'invoices' && (
-            <section className={styles.card}>
-              <h2>Invoices</h2>
-              {myInvoices.length > 0 ? (
-                <div className="table-wrap">
-                  <table>
-                    <thead><tr><th>Invoice #</th><th>Amount</th><th>Status</th><th>Issue Date</th><th>Due Date</th></tr></thead>
-                    <tbody>
-                      {myInvoices.map(inv => {
-                        const sc = statusColors[inv.status] || statusColors.draft;
-                        return (
-                          <tr key={inv.id}>
-                            <td style={{ fontFamily: 'monospace', fontSize: 13 }}>{inv.invoice_number}</td>
-                            <td><strong>${inv.total.toLocaleString()}</strong></td>
-                            <td><span className="badge" style={{ background: sc.bg, color: sc.text }}>{sc.label}</span></td>
-                            <td>{inv.issue_date}</td>
-                            <td>{inv.due_date}</td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-              ) : <p className={styles.empty}>No invoices yet.</p>}
-            </section>
-          )}
-        </div>
+        <Suspense fallback={<div className={styles.container}><p>Loading your dashboard…</p></div>}>
+          <Dashboard searchParams={searchParams} />
+        </Suspense>
       </main>
       <Footer />
     </>
+  );
+}
+
+async function Dashboard({ searchParams }) {
+  const user = await requireUser(['provider'], '/dashboard/provider');
+  await claimMyRecords();
+  const params = await searchParams;
+
+  const admin = getServerSupabase();
+  const { data: listings } = admin
+    ? await admin.from('providers').select('*').eq('owner_id', user.id).order('created_at')
+    : { data: [] };
+
+  const listing = (listings || []).find(l => l.id === params.listing) || listings?.[0];
+  const tab = TABS.some(([t]) => t === params.tab) ? params.tab : 'listing';
+
+  if (!listing) {
+    return (
+      <div className={styles.container}>
+        <div className={styles.welcome}>
+          <h1>Welcome{user.fullName ? `, ${user.fullName.split(' ')[0]}` : ''}</h1>
+          <p>Your daycare account is ready.</p>
+        </div>
+        <section className={styles.card}>
+          <h2>Link your daycare listing</h2>
+          {!user.emailConfirmed ? (
+            <p>Please confirm your email address first, using the link we sent to {user.email}.</p>
+          ) : (
+            <>
+              <p className={styles.subtitle}>We didn&apos;t find a daycare application under <strong>{user.email}</strong>.</p>
+              <p>If you haven&apos;t applied yet, <Link href="/partner" style={{ color: 'var(--coral-text)', fontWeight: 600 }}>apply to join CarePoly</Link> while logged in and it will be linked to this account automatically. If you applied with a different email, contact <a href="mailto:hello@carepoly.com" style={{ color: 'var(--coral-text)' }}>hello@carepoly.com</a> and we&apos;ll link it for you.</p>
+            </>
+          )}
+          {!admin && <p className={styles.empty}>Listings can&apos;t be loaded because the server is not fully configured.</p>}
+        </section>
+        <form action={signOut}><button className="btn btn-outline" type="submit">Log out</button></form>
+      </div>
+    );
+  }
+
+  const supabase = await createSupabaseServerClient();
+  const [leads, tours, invoices] = await Promise.all([
+    supabase.from('leads').select('id, child_age_months, desired_start_date, schedule_type, parent_requirements, status, delivered_at').eq('provider_id', listing.id).order('delivered_at', { ascending: false }).limit(100),
+    supabase.from('tours').select('id, scheduled_date, scheduled_time, status, confirmed_by_provider').eq('provider_id', listing.id).order('scheduled_date', { ascending: false }).limit(100),
+    supabase.from('invoices').select('id, invoice_number, total, status, issue_date, due_date').eq('provider_id', listing.id).order('issue_date', { ascending: false }).limit(100),
+  ]);
+  const tabHref = t => `/dashboard/provider?tab=${t}${listings.length > 1 ? `&listing=${listing.id}` : ''}`;
+  const status = !listing.is_approved ? 'Waiting for CarePoly approval' : !listing.is_active ? 'Hidden from families' : 'Live';
+
+  return (
+    <div className={styles.container}>
+      <div className={styles.welcome}>
+        <h1>{listing.business_name}</h1>
+        <p>
+          Listing status: <strong>{status}</strong>
+          {listing.is_approved && listing.is_active && <> · <Link href={`/providers/${listing.slug}`} style={{ color: 'var(--coral-text)' }}>View public page</Link></>}
+        </p>
+        {listings.length > 1 && (
+          <p style={{ fontSize: 14 }}>
+            Your listings: {listings.map((l, i) => (
+              <span key={l.id}>{i > 0 && ' · '}<Link href={`/dashboard/provider?listing=${l.id}`} style={{ fontWeight: l.id === listing.id ? 700 : 400 }}>{l.business_name}</Link></span>
+            ))}
+          </p>
+        )}
+      </div>
+
+      <div className={styles.statsRow}>
+        <div className={styles.stat}><div className={styles.statValue}>{leads.data?.length || 0}</div><div className={styles.statLabel}>Referrals</div></div>
+        <div className={styles.stat}><div className={styles.statValue}>{tours.data?.length || 0}</div><div className={styles.statLabel}>Tours</div></div>
+        <div className={styles.stat}><div className={styles.statValue}>{totalOpenings(listing)}</div><div className={styles.statLabel}>Open spots</div></div>
+        <div className={styles.stat}><div className={styles.statValue}>{(listing.photos || []).length}</div><div className={styles.statLabel}>Photos</div></div>
+      </div>
+
+      <nav className={styles.tabs} aria-label="Dashboard sections">
+        {TABS.map(([t, label]) => (
+          <Link key={t} href={tabHref(t)} className={`${styles.tab} ${tab === t ? styles.tabActive : ''}`} aria-current={tab === t ? 'page' : undefined}>{label}</Link>
+        ))}
+      </nav>
+
+      {tab === 'listing' && (
+        <section className={styles.card}>
+          <h2>Your listing</h2>
+          <p className={styles.subtitle}>What families see on your CarePoly page. Changes appear right away.</p>
+          <ListingForm listing={listing} />
+        </section>
+      )}
+
+      {tab === 'openings' && (
+        <section className={styles.card}>
+          <h2>Current openings</h2>
+          <p className={styles.subtitle}>Keep this up to date so CarePoly sends you families you can actually enroll.</p>
+          <OpeningsForm listing={listing} />
+        </section>
+      )}
+
+      {tab === 'photos' && (
+        <section className={styles.card}>
+          <h2>Photos</h2>
+          <p className={styles.subtitle}>The first photo is your cover photo in search results.</p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 12, margin: '16px 0 24px' }}>
+            {(listing.photos || []).map((url, i) => (
+              <div key={url} style={{ border: '1px solid var(--border)', borderRadius: 12, overflow: 'hidden' }}>
+                <img src={url} alt={`Photo ${i + 1}`} style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', display: 'block' }} />
+                <div style={{ display: 'flex', gap: 6, padding: 8, alignItems: 'center' }}>
+                  {i === 0 ? <span style={{ fontSize: 12, fontWeight: 700 }}>Cover</span> : (
+                    <form action={makeCoverPhoto}><input type="hidden" name="provider_id" value={listing.id} /><input type="hidden" name="url" value={url} /><button className="btn btn-outline btn-sm" type="submit">Make cover</button></form>
+                  )}
+                  <form action={removePhoto} style={{ marginLeft: 'auto' }}><input type="hidden" name="provider_id" value={listing.id} /><input type="hidden" name="url" value={url} /><button className="btn btn-outline btn-sm" type="submit">Remove</button></form>
+                </div>
+              </div>
+            ))}
+            {!(listing.photos || []).length && <p className={styles.empty}>No photos yet. Listings with photos get far more tour requests.</p>}
+          </div>
+          <PhotoUploadForm listingId={listing.id} />
+        </section>
+      )}
+
+      {tab === 'leads' && (
+        <section className={styles.card}>
+          <h2>Referrals</h2>
+          <p className={styles.subtitle}>Families your CarePoly guide has referred to you. Your guide shares contact details once the family agrees.</p>
+          {leads.data?.length ? (
+            <div className="table-wrap"><table>
+              <thead><tr><th>Received</th><th>Child age</th><th>Start date</th><th>Schedule</th><th>Needs</th><th>Status</th></tr></thead>
+              <tbody>{leads.data.map(l => (
+                <tr key={l.id}>
+                  <td style={{ fontSize: 13 }}>{new Date(l.delivered_at).toLocaleDateString()}</td>
+                  <td>{l.child_age_months != null ? `${l.child_age_months} mo` : '—'}</td>
+                  <td>{l.desired_start_date || '—'}</td>
+                  <td style={{ textTransform: 'capitalize' }}>{String(l.schedule_type || '—').replace(/_/g, ' ')}</td>
+                  <td style={{ fontSize: 13 }}>{l.parent_requirements || '—'}</td>
+                  <td><Badge status={l.status} /></td>
+                </tr>
+              ))}</tbody>
+            </table></div>
+          ) : <p className={styles.empty}>No referrals yet. CarePoly sends referrals when families match your program and openings.</p>}
+        </section>
+      )}
+
+      {tab === 'tours' && (
+        <section className={styles.card}>
+          <h2>Tours</h2>
+          {tours.data?.length ? tours.data.map(t => (
+            <div key={t.id} className={styles.tourItem}>
+              <div className={styles.tourDate}>
+                <span className={styles.tourDay}>{new Date(`${t.scheduled_date}T00:00:00`).getDate()}</span>
+                <span className={styles.tourMonth}>{new Date(`${t.scheduled_date}T00:00:00`).toLocaleDateString('en-US', { month: 'short' })}</span>
+              </div>
+              <div>
+                <strong>{String(t.scheduled_time).slice(0, 5)}</strong>
+                <p style={{ fontSize: 13, color: 'var(--text-muted)' }}>{t.confirmed_by_provider ? 'Confirmed' : 'Awaiting your confirmation — your guide will call'}</p>
+              </div>
+              <span style={{ marginLeft: 'auto' }}><Badge status={t.status} /></span>
+            </div>
+          )) : <p className={styles.empty}>No tours scheduled yet.</p>}
+        </section>
+      )}
+
+      {tab === 'invoices' && (
+        <section className={styles.card}>
+          <h2>Invoices</h2>
+          {invoices.data?.length ? (
+            <div className="table-wrap"><table>
+              <thead><tr><th>Invoice #</th><th>Amount</th><th>Status</th><th>Issued</th><th>Due</th></tr></thead>
+              <tbody>{invoices.data.map(inv => (
+                <tr key={inv.id}>
+                  <td style={{ fontFamily: 'monospace', fontSize: 13 }}>{inv.invoice_number}</td>
+                  <td><strong>${Number(inv.total).toLocaleString()}</strong></td>
+                  <td><Badge status={inv.status} /></td>
+                  <td>{inv.issue_date}</td>
+                  <td>{inv.due_date}</td>
+                </tr>
+              ))}</tbody>
+            </table></div>
+          ) : <p className={styles.empty}>No invoices yet.</p>}
+        </section>
+      )}
+
+      <form action={signOut} style={{ marginTop: 24 }}><button className="btn btn-outline" type="submit">Log out</button></form>
+    </div>
   );
 }

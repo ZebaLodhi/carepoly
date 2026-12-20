@@ -133,3 +133,18 @@
   .step { flex-direction: row; text-align: left; gap: 12px; }
   .step::after { display: none; }
 }
+
+.sectionCard { margin-bottom: 24px; }
+.favList { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.favItem { display: flex; gap: 10px; align-items: center; padding: 10px; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; color: inherit; background: #fff; }
+.favItem img { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; background: var(--bg-subtle); flex-shrink: 0; }
+.favItem small { display: block; color: var(--text-muted); font-size: 12px; }
+.row { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--bg-subtle); flex-wrap: wrap; }
+.row:last-child { border-bottom: none; }
+.muted { color: var(--text-muted); font-size: 13px; }
+.thread { display: flex; flex-direction: column; gap: 10px; max-height: 380px; overflow-y: auto; margin-bottom: 14px; padding: 4px; }
+.bubble { max-width: 80%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+.bubbleMine { align-self: flex-end; background: #FDECE7; }
+.bubbleGuide { align-self: flex-start; background: var(--bg-subtle); }
+.bubbleMeta { display: block; font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+@media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
