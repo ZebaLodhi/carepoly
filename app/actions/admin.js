@@ -66,3 +66,27 @@ export async function replyToParent(formData) {
     .eq('parent_id', parentId).eq('from_carepoly', false).is('read_at', null);
   refresh();
 }
+
+const INQUIRY_STATUSES = [
+  'submitted', 'reviewing', 'matching', 'recommendations_sent', 'tours_scheduled',
+  'tours_completed', 'deciding', 'enrolled', 'paused', 'closed',
+];
+
+export async function updateParentRequest(formData) {
+  const { user, db } = await adminContext();
+  const inquiryId = id(formData);
+  if (!inquiryId) return;
+  const status = formData.get('status');
+  if (INQUIRY_STATUSES.includes(status)) {
+    await db.from('parent_inquiries').update({ status }).eq('id', inquiryId);
+  }
+  const note = sanitizeString(formData.get('notes'), 4000);
+  if (note) {
+    await db.from('inquiry_notes').upsert({
+      inquiry_id: inquiryId, body: note, updated_by: user.id, updated_at: new Date().toISOString(),
+    });
+  } else {
+    await db.from('inquiry_notes').delete().eq('inquiry_id', inquiryId);
+  }
+  refresh();
+}

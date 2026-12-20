@@ -28,6 +28,19 @@ What it changes, in short:
 | New tables: `reviews`, `tour_requests`, `messages` | Parent tools. |
 | `provider-photos` storage bucket | Daycare photo uploads. |
 
+### 1b. Run migration 002 (parent requests)
+
+Same way: paste `supabase/migrations/002_parent_requests.sql` into a new
+query and run it. It stores the reference number parents are shown
+(`CP-…`) and adds a private notes table for the team. Also safe to run
+more than once. Until it is run, requests still save, but without the
+reference number, and notes can't be saved.
+
+New "Find childcare" requests appear at the top of **/admin/queue**
+under **Parent requests**: search by name, email, ZIP or reference,
+change the status (the parent's dashboard follows it) and keep
+internal notes that parents never see.
+
 ## 2. Supabase Auth settings
 
 **Authentication → URL Configuration**
