@@ -7,7 +7,7 @@
   text-align: center;
 }
 .heroInner { max-width: 640px; margin: 0 auto; }
-.heroInner h1 { font-family: var(--font-heading); font-size: 2rem; margin-bottom: 12px; }
+.heroInner h1 { font-family: var(--font-heading); font-size: 2rem; margin-bottom: 12px; color: inherit; }
 .heroInner p { opacity: 0.9; font-size: 1.05rem; line-height: 1.6; }
 .demoBadge {
   display: inline-block;

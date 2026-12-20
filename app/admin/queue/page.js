@@ -5,6 +5,7 @@ import {
   approveProvider, moderateReview, rejectProvider, replyToParent, setProviderVerified, updateTourRequest,
 } from '@/app/actions/admin';
 import { getServerSupabase } from '@/lib/supabase-server';
+import { requireUser } from '@/lib/auth';
 
 const card = { background: '#fff', border: '1px solid var(--border)', borderRadius: 16, padding: 20, marginBottom: 24 };
 const item = { borderTop: '1px solid var(--bg-subtle)', padding: '14px 0', display: 'flex', gap: 16, flexWrap: 'wrap', justifyContent: 'space-between' };
@@ -22,6 +23,10 @@ export default function QueuePage() {
 }
 
 async function Queue() {
+  // Check here, next to the data. The /admin layout check alone is not enough:
+  // without a request-time read in this component, Next.js would prerender it
+  // (with admin data) into the static page shell.
+  await requireUser(['admin'], '/admin/queue');
   const db = getServerSupabase();
   if (!db) return <p>Set SUPABASE_SERVICE_ROLE_KEY to use the admin queue.</p>;
 
@@ -55,7 +60,7 @@ async function Queue() {
         {(pending.data || []).map(p => (
           <div key={p.id} style={item}>
             <div>
-              <strong>{p.business_name}</strong> <span style={muted}>· {String(p.business_type).replace(/_/g, ' ')} · {p.city}, {p.state} {p.zip_code}</span>
+              <strong>{p.business_name}</strong> <span style={muted}>· {String(p.business_type).replace(/_/g, ' ')} · {[p.city, p.state].filter(Boolean).join(', ')} {p.zip_code}</span>
               <div style={muted}>{p.email}{p.phone ? ` · ${p.phone}` : ''} · License {p.license_number || '—'} ({p.licensing_authority || 'authority not given'})</div>
               <div style={muted}>Applied {fmt(p.created_at)} · {p.owner_id ? 'Linked to a daycare account' : 'No account linked yet'}</div>
             </div>
@@ -143,7 +148,7 @@ async function Queue() {
         <h2 style={{ fontSize: 18 }}>Live daycares ({live.data?.length || 0})</h2>
         {(live.data || []).map(p => (
           <div key={p.id} style={{ ...item, alignItems: 'center' }}>
-            <div><Link href={`/providers/${p.slug}`}><strong>{p.business_name}</strong></Link> <span style={muted}>· {p.city}, {p.state}{p.is_active ? '' : ' · hidden by owner'}</span></div>
+            <div><Link href={`/providers/${p.slug}`}><strong>{p.business_name}</strong></Link> <span style={muted}>· {[p.city, p.state].filter(Boolean).join(', ')}{p.is_active ? '' : ' · hidden by owner'}</span></div>
             <form action={setProviderVerified}>
               <input type="hidden" name="id" value={p.id} />
               <input type="hidden" name="verified" value={p.verified_by_carepoly ? 'false' : 'true'} />
