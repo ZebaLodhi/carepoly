@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getServerSupabase, isServerSupabaseConfigured } from '@/lib/supabase-server';
 import { validateInquiry, sanitizeString, validateEmail } from '@/lib/validation';
+import { getCurrentUser } from '@/lib/auth';
 
 function generateReferenceId() {
   const prefix = 'CP';
@@ -71,6 +72,10 @@ export async function POST(request) {
   }
 
   const supabase = getServerSupabase();
+
+  // Attach the inquiry to the parent's account when they're logged in.
+  const user = await getCurrentUser();
+  if (user?.role === 'parent') inquiryData.parent_id = user.id;
 
   const { data, error } = await supabase
     .from('parent_inquiries')

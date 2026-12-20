@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getServerSupabase, isServerSupabaseConfigured } from '@/lib/supabase-server';
 import { validateProviderRegistration, sanitizeString } from '@/lib/validation';
+import { getCurrentUser } from '@/lib/auth';
 
 function generateSlug(name) {
   return name
@@ -76,11 +77,16 @@ export async function POST(request) {
 
   const supabase = getServerSupabase();
 
-  const { data, error } = await supabase
-    .from('providers')
-    .insert(providerData)
-    .select('id, slug')
-    .single();
+  // A logged-in daycare account owns the listing straight away.
+  const user = await getCurrentUser();
+  if (user?.role === 'provider') providerData.owner_id = user.id;
+
+  // Slugs (web addresses) must be unique: add a short suffix if the name is taken.
+  let { data, error } = await supabase.from('providers').insert(providerData).select('id, slug').single();
+  for (let attempt = 0; error?.code === '23505' && attempt < 3; attempt++) {
+    providerData.slug = `${generateSlug(providerData.business_name)}-${Math.random().toString(36).slice(2, 6)}`;
+    ({ data, error } = await supabase.from('providers').insert(providerData).select('id, slug').single());
+  }
 
   if (error) {
     console.error('Supabase insert error:', error);
@@ -92,6 +98,7 @@ export async function POST(request) {
   return NextResponse.json({
     success: true,
     provider_id: data.id,
+    linked_to_account: Boolean(providerData.owner_id),
     message: 'Your application has been received. A CarePoly team member will review it within 1-2 business days.',
   }, { status: 201 });
 }

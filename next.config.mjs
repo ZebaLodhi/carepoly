@@ -1,8 +1,14 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    serverActions: {
+      // Daycare photo uploads: up to 4 MB per photo plus form overhead.
+      // Keep below Vercel's 4.5 MB request limit for functions.
+      bodySizeLimit: '4.4mb',
+    },
+  },
 };
 
 export default nextConfig;

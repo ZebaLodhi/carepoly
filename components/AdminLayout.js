@@ -3,9 +3,11 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Logo from './Logo';
+import { signOut } from '@/app/login/actions';
 import styles from './AdminLayout.module.css';
 
 const NAV = [
+  { href: '/admin/queue', icon: '📥', label: 'Queue' },
   { href: '/admin', icon: '📊', label: 'Overview' },
   { href: '/admin/parents', icon: '👨‍👧', label: 'Parent CRM' },
   { href: '/admin/providers', icon: '🏫', label: 'Daycare CRM' },
@@ -15,7 +17,7 @@ const NAV = [
   { href: '/admin/finances', icon: '💰', label: 'Finances' },
 ];
 
-export default function AdminLayout({ children, title }) {
+export default function AdminLayout({ children, title, badge = 'Sample data' }) {
   const pathname = usePathname();
   const [mobileNav, setMobileNav] = useState(false);
 
@@ -36,7 +38,9 @@ export default function AdminLayout({ children, title }) {
         </nav>
         <div className={styles.sidebarFooter}>
           <Link href="/" className={styles.navItem} onClick={() => setMobileNav(false)}><span className={styles.navIcon}>🌐</span>View Website</Link>
-          <Link href="/login" className={styles.navItem} onClick={() => setMobileNav(false)}><span className={styles.navIcon}>🚪</span>Log Out</Link>
+          <form action={signOut}>
+            <button type="submit" className={styles.navItem} style={{ background: 'none', border: 'none', width: '100%', cursor: 'pointer', font: 'inherit', textAlign: 'left' }}><span className={styles.navIcon}>🚪</span>Log Out</button>
+          </form>
         </div>
       </aside>
       {mobileNav && <div className={styles.overlay} onClick={() => setMobileNav(false)} />}
@@ -50,7 +54,7 @@ export default function AdminLayout({ children, title }) {
             </button>
             <h1 className={styles.pageTitle}>{title}</h1>
           </div>
-          <div className="demo-badge">Admin Demo</div>
+          {badge && <div className="demo-badge">{badge}</div>}
         </header>
         <div className={styles.content}>{children}</div>
       </main>
