@@ -137,3 +137,13 @@
   .filters { position: static; }
   .list .card { grid-template-columns: 1fr; }
 }
+
+.cardPhoto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cardImage .cardType { position: relative; z-index: 1; }
+.badgeRow { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.openBadge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #D1FAE5; color: #065F46; }
+.waitBadge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #FEF3C7; color: #92400E; }
+.rating { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
+.price { font-size: 13px; font-weight: 700; color: var(--green-dark); }
+.filterGroup input[type="checkbox"] { margin-right: 6px; }
+.checkLabel { display: flex !important; align-items: center; font-weight: 500 !important; color: var(--text-secondary) !important; cursor: pointer; }
