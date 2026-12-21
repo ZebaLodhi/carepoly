@@ -1,8 +1,8 @@
-# Turning on accounts, real listings and parent tools
+# Turning on accounts and the private concierge
 
-This branch adds real sign-up/login, daycare search from the database,
-daycare self-service dashboards, parent tools (save, tour requests,
-messages, reviews) and an admin queue. Before it works on
+The site has real sign-up/login, a private dashboard for parents (request
+status, messages, their details), a private dashboard for daycares (their
+details, openings, photos) and an admin queue. Before it works on
 carepoly.vercel.app, do these one-time steps.
 
 ## 1. Run the database migration
@@ -40,6 +40,12 @@ New "Find childcare" requests appear at the top of **/admin/queue**
 under **Parent requests**: search by name, email, ZIP or reference,
 change the status (the parent's dashboard follows it) and keep
 internal notes that parents never see.
+
+### 1c. Run migration 003 (private concierge)
+
+Paste `supabase/migrations/003_private_concierge.sql` into a new query and
+run it. It removes public and cross-side access and makes the photo
+folder private. Safe to run more than once.
 
 ## 2. Supabase Auth settings
 
@@ -82,31 +88,35 @@ Redeploy after changing variables.
 
 3. Log in again. You land on **/admin/queue**.
 
-## 5. What changes for visitors
+## 5. What visitors can and can't do
 
-- **Search and daycare pages show only approved daycares from the
-  database.** The four sample listings disappear once Supabase is
-  connected. Approve applications in **/admin/queue** to publish them.
+- **There is no public daycare directory.** `/search` and the old
+  `/providers/...` pages redirect to the request form. Daycares can't be
+  listed through the public API either.
+- **Parents** send a request (`/find-childcare`). With an account they see
+  their request status and reference, message the CarePoly team and
+  update their own details. They never see daycare information.
+- **Daycares** apply at `/partner`, then share their details, openings
+  and photos from their dashboard. They never see parents, referrals or
+  tours. Their photos are private: only they and admins can view them.
 - Daycares that already applied: when they sign up as a daycare with the
   same email and confirm it, the listing is linked to their account.
 - Parents who sent a request as a guest: same, by email.
 
-## How the pieces fit (concierge model)
+## How the pieces fit (private concierge)
 
-- Parents never contact daycares through the site directly. Tour requests
-  and messages go to the CarePoly team in **/admin/queue**, so referrals
-  stay attributable.
-- Reviews are hidden until an admin publishes them.
-- Daycares edit their own listing, openings and photos; approval and
-  "CarePoly Verified" stay with admins.
+- Everything goes through the CarePoly team in **/admin/queue**: parent
+  requests (status and private notes), parent messages, daycare
+  applications, and approved daycares with their openings. Each daycare
+  has a full details page with private photos.
+- Introductions between families and daycares happen offline (phone or
+  email), so neither side sees the other in the app.
 
 ## Not done yet
 
 - The other admin pages (Overview, Parent CRM, Daycare CRM, Leads,
-  Tours, Enrollments, Finances) still show sample data. They are now
+  Tours, Enrollments, Finances) still show sample data. They are
   admin-only.
-- No email notifications when a tour is requested or a message arrives.
-  Admins need to check the queue.
-- Search narrows by ZIP area (first three digits), not true distance.
-- Messaging is parent ↔ CarePoly only; daycares can see referrals and
-  tours but can't update lead status from their dashboard.
+- No email notifications when a request or message arrives. Admins need
+  to check the queue.
+- Times in the queue use the server's clock (UTC on Vercel).

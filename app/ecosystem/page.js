@@ -25,7 +25,7 @@ const DAYCARE_JOURNEY = [
 const PILLARS = [
   { title: 'Parents', subtitle: 'Find the perfect daycare', color: 'var(--coral)', items: ['Free personalized guidance', 'Curated provider matches', 'Tour scheduling support', 'Post-tour follow-up', 'Enrollment assistance'] },
   { title: 'CarePoly', subtitle: 'The trusted bridge', color: 'var(--gold)', items: ['Human-guided matching', 'Quality verification', 'Transparent process', 'Satisfaction follow-up', 'No listing directory'] },
-  { title: 'Daycares', subtitle: 'Grow your enrollment', color: 'var(--green-dark)', items: ['No upfront costs', 'Qualified lead delivery', 'Dashboard management', 'Fee on enrollment only', 'Profile & availability tools'] },
+  { title: 'Daycares', subtitle: 'Grow your enrollment', color: 'var(--green-dark)', items: ['No upfront costs', 'Qualified lead delivery', 'Dashboard management', 'Fee on enrollment only', 'Private availability updates'] },
 ];
 
 export default function EcosystemPage() {

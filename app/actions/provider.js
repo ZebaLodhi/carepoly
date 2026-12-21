@@ -1,12 +1,12 @@
 'use server';
 import { randomUUID } from 'node:crypto';
-import { refresh, updateTag } from 'next/cache';
+import { refresh } from 'next/cache';
 import { requireUser } from '@/lib/auth';
 import { getServerSupabase } from '@/lib/supabase-server';
 import { AGE_GROUPS, PROGRAM_TYPES } from '@/lib/providers';
+import { PHOTO_BUCKET as BUCKET, photoPath } from '@/lib/photos';
 import { sanitizeString, validateEmail, validatePhone, validateZipCode } from '@/lib/validation';
 
-const BUCKET = 'provider-photos';
 const MAX_PHOTOS = 12;
 const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
 const PHOTO_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
@@ -46,7 +46,6 @@ function time(value) {
 }
 
 async function afterListingChange() {
-  updateTag('providers');
   refresh();
 }
 
@@ -121,7 +120,7 @@ export async function updateListing(_prev, formData) {
     return { error: 'We could not save your changes. Please try again.' };
   }
   await afterListingChange();
-  return { message: 'Your listing has been saved.' };
+  return { message: 'Your details have been saved.' };
 }
 
 export async function updateOpenings(_prev, formData) {
@@ -148,7 +147,7 @@ export async function updateOpenings(_prev, formData) {
     return { error: 'We could not save your openings. Please try again.' };
   }
   await afterListingChange();
-  return { message: 'Openings updated. Families will see them right away.' };
+  return { message: 'Openings updated. Thank you — this helps us send you families you can enroll.' };
 }
 
 export async function uploadPhoto(_prev, formData) {
@@ -170,9 +169,8 @@ export async function uploadPhoto(_prev, formData) {
     console.error('Photo upload failed:', uploadError.message);
     return { error: 'We could not upload that photo. Please try again.' };
   }
-  const { data } = admin.storage.from(BUCKET).getPublicUrl(path);
-
-  const { error } = await admin.from('providers').update({ photos: [...photos, data.publicUrl] }).eq('id', listing.id);
+  // Store the path, not a URL: the bucket is private and links are signed when shown.
+  const { error } = await admin.from('providers').update({ photos: [...photos, path] }).eq('id', listing.id);
   if (error) {
     await admin.storage.from(BUCKET).remove([path]);
     return { error: 'We could not save that photo. Please try again.' };
@@ -185,16 +183,15 @@ export async function removePhoto(formData) {
   const { admin, listing } = await ownedListing(String(formData.get('provider_id') || ''));
   if (!admin || !listing) return;
 
-  const url = String(formData.get('url') || '');
+  const entry = String(formData.get('photo') || '');
   const photos = listing.photos || [];
-  if (!photos.includes(url)) return;
+  if (!photos.includes(entry)) return;
 
-  await admin.from('providers').update({ photos: photos.filter(p => p !== url) }).eq('id', listing.id);
+  await admin.from('providers').update({ photos: photos.filter(p => p !== entry) }).eq('id', listing.id);
 
   // Only delete files that live in this listing's own folder of our bucket.
-  const marker = `/storage/v1/object/public/${BUCKET}/`;
-  const path = url.includes(marker) ? decodeURIComponent(url.split(marker)[1]) : '';
-  if (path.startsWith(`${listing.id}/`)) await admin.storage.from(BUCKET).remove([path]);
+  const path = photoPath(entry);
+  if (path.startsWith(`${listing.id}/`) && !path.includes('..')) await admin.storage.from(BUCKET).remove([path]);
 
   await afterListingChange();
 }
@@ -202,9 +199,9 @@ export async function removePhoto(formData) {
 export async function makeCoverPhoto(formData) {
   const { admin, listing } = await ownedListing(String(formData.get('provider_id') || ''));
   if (!admin || !listing) return;
-  const url = String(formData.get('url') || '');
+  const entry = String(formData.get('photo') || '');
   const photos = listing.photos || [];
-  if (!photos.includes(url)) return;
-  await admin.from('providers').update({ photos: [url, ...photos.filter(p => p !== url)] }).eq('id', listing.id);
+  if (!photos.includes(entry)) return;
+  await admin.from('providers').update({ photos: [entry, ...photos.filter(p => p !== entry)] }).eq('id', listing.id);
   await afterListingChange();
 }
