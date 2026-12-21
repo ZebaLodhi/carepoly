@@ -37,7 +37,7 @@ function HeaderView({ pathname }) {
     : { href: '/login', label: 'Log in' };
 
   const navLinks = [
-    { href: '/find-childcare', label: 'Find childcare' },
+    { href: '/find-childcare', label: 'For parents' },
     { href: '/ecosystem', label: 'How it works' },
     { href: '/partner', label: 'For daycares' },
     { href: '/about', label: 'About us' },

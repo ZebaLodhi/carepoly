@@ -19,7 +19,7 @@ export default function Footer() {
             <Link href="/login">My dashboard</Link>
           </div>
           <div className={styles.col}>
-            <strong>For providers</strong>
+            <strong>For daycares</strong>
             <Link href="/partner">Partner with CarePoly</Link>
             <Link href="/partner#why">Why partner</Link>
           </div>
