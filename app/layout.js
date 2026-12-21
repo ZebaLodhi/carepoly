@@ -1,4 +1,13 @@
+import { Fraunces } from "next/font/google";
 import "./globals.css";
+
+// Serif for headings, self-hosted by next/font. Exposed as --font-serif.
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+  display: "swap",
+});
 
 export const metadata = {
   title: {
@@ -49,7 +58,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={fraunces.variable}>
       <body>
         <script
           type="application/ld+json"
