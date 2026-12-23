@@ -4,6 +4,7 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { ChildBackpack } from '@/components/Illustrations';
 import styles from './page.module.css';
 
 const STEPS = [
@@ -200,7 +201,7 @@ function FindChildcareInner() {
         <Header />
         <div className={`w-narrow ${styles.successPage}`}>
           <div className={styles.successCard}>
-            <div className={styles.successIcon}>&#x2705;</div>
+            <ChildBackpack className={styles.successArt} />
             <h1>Your Childcare Request Is In!</h1>
             <p>A CarePoly guide will reach out within <strong>2 business hours</strong> to learn more about your family and start finding the right programs for you.</p>
             {referenceId && <p style={{ color: 'var(--text-muted)', fontSize: 14 }}>Reference: {referenceId}</p>}
@@ -213,7 +214,7 @@ function FindChildcareInner() {
               </div>
             </div>
             <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link href="/" className="btn btn-coral">Back to Home</Link>
+              <Link href="/" className="btn btn-forest">Back to home</Link>
             </div>
             <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 16 }}>Know another parent searching for childcare? <a href="https://carepoly.vercel.app/find-childcare" style={{ color: 'var(--coral-text)', fontWeight: 600 }}>Share CarePoly</a></p>
           </div>
@@ -228,7 +229,9 @@ function FindChildcareInner() {
       <Header />
       <div className={`w-narrow ${styles.page}`}>
         <div className={styles.pageHeader}>
-          <h1>Find the right childcare for your family</h1>
+          <ChildBackpack className={styles.headerArt} />
+          <p className="eyebrow">For parents · Free, always</p>
+          <h1>Find the right childcare for your <em>family</em></h1>
           <p>Tell us what you need and a CarePoly guide will find programs that fit. Free for families, always.</p>
           {form.provider_interest && (
             <div style={{ background: 'rgba(129,178,154,0.12)', borderRadius: 12, padding: '12px 16px', fontSize: 14, color: 'var(--green-dark)', marginTop: 8 }}>
@@ -340,7 +343,7 @@ function FindChildcareInner() {
                   ))}
                 </div>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+              <div className={styles.grid2}>
                 <div className="form-group">
                   <label className="form-label">Drop-off time</label>
                   <input className="form-input" type="time" value={form.preferred_hours_start} onChange={e => update('preferred_hours_start', e.target.value)} />

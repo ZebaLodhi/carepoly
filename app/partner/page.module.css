@@ -1,0 +1,41 @@
+.block { padding-top: 24px; padding-bottom: 40px; }
+.h2 {
+  font-family: var(--serif); font-weight: 500; color: var(--forest);
+  font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 24px;
+}
+.benefits { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.benefit {
+  background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 30px; display: flex; flex-direction: column; gap: 10px;
+}
+.benefit:nth-child(2) { background: var(--sage); border-color: var(--sage); }
+.num { font-family: var(--serif); font-size: 44px; line-height: 1; color: var(--terracotta); }
+.benefit:nth-child(2) .num { color: var(--forest); }
+.benefit h3 { font-family: var(--serif); font-weight: 500; font-size: 24px; color: var(--forest); }
+.benefit p { color: var(--text-body); font-size: 16px; line-height: 1.6; }
+.benefit:nth-child(2) p { color: var(--text); }
+
+.math {
+  margin: 40px 0 64px; background: var(--forest); border-radius: var(--radius-lg);
+  padding: clamp(28px, 5vw, 48px);
+}
+.gold { color: var(--gold); }
+.mathText { font-family: var(--serif); font-size: clamp(22px, 2.6vw, 30px); line-height: 1.35; color: #fff !important; max-width: 900px; }
+
+.faqs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.faq { background: var(--peach); border-radius: var(--radius-md); padding: 26px; }
+.faq h3 { font-family: 'Red Hat Text', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0; color: var(--forest); margin-bottom: 6px; }
+.faq p { color: var(--text-body); font-size: 15px; line-height: 1.6; }
+
+.apply { padding-top: 56px; padding-bottom: 88px; scroll-margin-top: 80px; }
+.formCard {
+  background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: clamp(24px, 5vw, 48px); box-shadow: var(--card-shadow);
+}
+.stepTitle { font-family: var(--serif); font-weight: 500; font-size: 30px; color: var(--forest); }
+.doneArt { width: 100%; max-width: 260px; height: auto; margin: 0 auto 16px; display: block; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 640px) {
+  .grid2, .grid3 { grid-template-columns: 1fr; }
+}

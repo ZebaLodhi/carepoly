@@ -7,7 +7,7 @@
   --white: #FFFFFF;
   --text: #22313A;
   --text-body: #4A5A62;
-  --text-muted: #6B7B84;
+  --text-muted: #56656E;
   --forest: #1D4538;
   --sage: #C9D8CC;
   --terracotta: #C4583C;
@@ -16,6 +16,10 @@
   --forest-deep: #162E25;
   --on-dark: #DCE7DF;
   --serif: var(--font-serif), Georgia, 'Times New Roman', serif;
+  /* Names older pages use */
+  --font-heading: var(--serif);
+  --text-secondary: var(--text-body);
+  --bg-subtle: var(--bg);
   /* Aliases for inner pages that reference old names */
   --coral: #C4583C;
   --coral-text: #B5503A;
@@ -56,10 +60,23 @@ h1, h2, h3 {
   font-family: var(--serif);
   font-weight: 500;
   letter-spacing: -0.025em;
-  color: var(--text);
+  color: var(--forest);
   line-height: 1.1;
 }
 h4 { font-family: 'Red Hat Display', sans-serif; font-weight: 700; letter-spacing: -0.02em; color: var(--text); line-height: 1.2; }
+
+/* Dark sections: white text and headings */
+.on-dark { color: #fff; }
+.on-dark h1, .on-dark h2, .on-dark h3, .on-dark h4 { color: #fff; }
+.on-dark p { color: var(--on-dark); }
+
+/* Small uppercase label above a heading */
+.eyebrow {
+  display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--coral-text); margin-bottom: 14px;
+}
+.section { padding: 88px 0; }
+@media (max-width: 760px) { .section { padding: 60px 0; } }
 
 .w { max-width: 1280px; margin: 0 auto; padding: 0 44px; }
 .w-narrow { max-width: 800px; margin: 0 auto; padding: 0 44px; }
@@ -72,16 +89,17 @@ h4 { font-family: 'Red Hat Display', sans-serif; font-weight: 700; letter-spacin
   font: 600 15px/1 'Red Hat Text', sans-serif; border: 1.5px solid transparent;
   cursor: pointer; transition: all 0.2s; white-space: nowrap;
 }
-.btn:hover { opacity: 0.92; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.btn:hover { opacity: 0.94; transform: translateY(-1px); }
+.btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .btn:active { transform: translateY(0); box-shadow: none; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
 .btn-forest { background: var(--forest); color: #fff; }
-.btn-coral { background: var(--terracotta); color: #fff; }
+.btn-coral { background: var(--coral-light); color: #1A1A1A; font-weight: 700; }
 .btn-green { background: var(--forest); color: #fff; }
 .btn-mint { background: var(--mint); color: var(--green-darker); }
 .btn-dark { background: var(--charcoal); color: #fff; }
 .btn-white { background: #fff; color: var(--text); border-color: var(--border); }
-.btn-outline { background: transparent; border-color: var(--charcoal); color: var(--charcoal); }
+.btn-outline { background: transparent; border-color: var(--forest); color: var(--forest); }
 .btn-outline-white { background: transparent; border-color: rgba(255,255,255,0.5); color: #fff; }
 .btn-ghost { background: transparent; color: var(--terracotta); padding: 0 12px; }
 .btn-sm { min-height: 36px; padding: 0 16px; font-size: 13px; }
@@ -89,8 +107,8 @@ h4 { font-family: 'Red Hat Display', sans-serif; font-weight: 700; letter-spacin
 
 /* Cards */
 .card {
-  background: var(--white); border-radius: 16px; border: 1px solid rgba(0,0,0,0.06);
-  padding: 28px; transition: box-shadow 0.3s ease;
+  background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--border);
+  padding: 32px; transition: box-shadow 0.3s ease;
 }
 
 /* Status badge */
@@ -114,7 +132,7 @@ h4 { font-family: 'Red Hat Display', sans-serif; font-weight: 700; letter-spacin
 .form-hint { font-size: 13px; color: var(--text-muted); }
 .form-input, .form-select, .form-textarea {
   width: 100%; padding: 14px 18px; border: 1px solid #E0DBD3;
-  border-radius: var(--radius-sm); font: 400 15px/1.5 'Red Hat Text', sans-serif;
+  border-radius: 14px; font: 400 16px/1.5 'Red Hat Text', sans-serif;
   color: var(--text); background: #fff; transition: border-color 0.15s; outline: none;
 }
 .form-input:focus, .form-select:focus, .form-textarea:focus {
@@ -133,7 +151,7 @@ h4 { font-family: 'Red Hat Display', sans-serif; font-weight: 700; letter-spacin
 
 /* Stat cards */
 .stat-card { background: #fff; border-radius: var(--radius-md); padding: 20px 24px; border: 1px solid var(--border); }
-.stat-card-value { font: 800 32px/1 'Red Hat Display', sans-serif; color: var(--text); letter-spacing: -0.02em; }
+.stat-card-value { font: 500 34px/1 var(--serif); color: var(--text); letter-spacing: -0.02em; }
 .stat-card-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
 
 /* Tables */

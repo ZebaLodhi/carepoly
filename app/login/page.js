@@ -1,26 +1,32 @@
 import { Suspense } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { WelcomeDoor } from '@/components/Illustrations';
 import LoginForm from './LoginForm';
+import styles from '../account/account.module.css';
 
 export const metadata = {
   title: 'Log In or Sign Up',
-  description: 'Log in to your CarePoly account, or create one to save daycares, request tours and track your search.',
+  description: 'Log in to your CarePoly account to follow your childcare request, or to manage your daycare\u2019s details and openings.',
 };
 
 export default function LoginPage() {
   return (
     <>
       <Header />
-      <div className="w-narrow" style={{ padding: '60px 0 80px', maxWidth: 480 }}>
-        <div style={{ textAlign: 'center', marginBottom: 32 }}>
-          <h1 style={{ fontSize: 32, marginBottom: 8 }}>Welcome to CarePoly</h1>
-          <p style={{ color: 'var(--text-body)' }}>Log in or create a free account</p>
+      <main className={`w ${styles.wrap}`}>
+        <div className={styles.side}>
+          <WelcomeDoor className={styles.art} />
+          <p className="eyebrow">Your CarePoly account</p>
+          <h1 className={styles.title}>Welcome <em>back.</em></h1>
+          <p className={styles.desc}>Log in to follow your childcare request or update your daycare&apos;s openings. New here? Create a free account in the Sign up tab.</p>
         </div>
-        <Suspense fallback={<div style={{ minHeight: 420 }} />}>
-          <LoginForm />
-        </Suspense>
-      </div>
+        <div className={styles.card}>
+          <Suspense fallback={<div style={{ minHeight: 420 }} />}>
+            <LoginForm />
+          </Suspense>
+        </div>
+      </main>
       <Footer />
     </>
   );

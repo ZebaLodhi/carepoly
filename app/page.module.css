@@ -106,18 +106,14 @@
 .benefits span { color: var(--on-dark); }
 
 /* ===== Buttons ===== */
-.btnCoral, .btnForest, .btnOutline {
+.btnCoral {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 52px; padding: 14px 28px; border-radius: var(--radius-pill);
   font-weight: 700; font-size: 16px; transition: background 0.15s, transform 0.15s;
 }
 .btnCoral { background: var(--coral-light); color: #1A1A1A; }
 .btnCoral:hover { background: #E98B72; transform: translateY(-1px); }
-.btnForest { background: var(--forest); color: #fff; }
-.btnForest:hover { background: var(--forest-deep); transform: translateY(-1px); }
-.btnOutline { border: 1.5px solid var(--forest); color: var(--forest); }
-.btnOutline:hover { background: rgba(29,69,56,0.06); }
-.btnCoral:focus-visible, .btnForest:focus-visible, .btnOutline:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.btnCoral:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
 /* ===== FAQ ===== */
 .faq { padding-top: 96px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 48px; }
@@ -126,20 +122,6 @@
 .faqLeft a { color: var(--forest); font-weight: 600; text-decoration: underline; }
 .faqLeft a:hover { color: var(--coral-text); }
 .faqBody { flex: 2 1 520px; }
-
-/* ===== Closing band ===== */
-.ctaWrap { padding-bottom: 96px; }
-.cta {
-  background: var(--peach); border-radius: var(--radius-xl);
-  padding: clamp(36px, 6vw, 72px);
-  display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between;
-}
-.ctaArt { flex: 0 0 auto; }
-.ctaH2 {
-  flex: 1 1 420px; font-family: var(--serif); font-weight: 500; color: var(--forest);
-  font-size: clamp(34px, 5vw, 64px); line-height: 1.04; letter-spacing: -0.03em;
-}
-.ctaBtns { display: flex; flex-wrap: wrap; gap: 14px; }
 
 /* ===== Small screens ===== */
 @media (max-width: 1100px) {
@@ -157,5 +139,4 @@
   .how, .faq { padding-bottom: 64px; }
   .faq { padding-top: 64px; }
   .daycaresInner { padding-top: 64px; padding-bottom: 64px; }
-  .ctaArt { width: 110px; height: 110px; }
 }
