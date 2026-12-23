@@ -13,6 +13,9 @@
   --terracotta: #C4583C;
   --peach: #F8DDD0;
   --charcoal: #24302B;
+  --forest-deep: #162E25;
+  --on-dark: #DCE7DF;
+  --serif: var(--font-serif), Georgia, 'Times New Roman', serif;
   /* Aliases for inner pages that reference old names */
   --coral: #C4583C;
   --coral-text: #B5503A;
@@ -49,13 +52,14 @@ img { display: block; max-width: 100%; height: auto; }
 a { text-decoration: none; color: inherit; }
 button { font-family: inherit; }
 
-h1, h2, h3, h4 {
-  font-family: 'Red Hat Display', sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -0.025em;
   color: var(--text);
   line-height: 1.1;
 }
+h4 { font-family: 'Red Hat Display', sans-serif; font-weight: 700; letter-spacing: -0.02em; color: var(--text); line-height: 1.2; }
 
 .w { max-width: 1280px; margin: 0 auto; padding: 0 44px; }
 .w-narrow { max-width: 800px; margin: 0 auto; padding: 0 44px; }
