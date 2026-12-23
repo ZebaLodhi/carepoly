@@ -5,16 +5,16 @@ import Link from 'next/link';
 import { signIn, signUp } from './actions';
 
 const tabStyle = active => ({
-  flex: 1, padding: '10px 0', borderRadius: 10, border: 'none',
-  background: active ? '#fff' : 'transparent', fontWeight: active ? 600 : 500, fontSize: 14,
-  cursor: 'pointer', color: 'var(--text)', boxShadow: active ? '0 1px 3px rgba(0,0,0,0.08)' : 'none',
+  flex: 1, padding: '11px 0', borderRadius: 999, border: 'none',
+  background: active ? 'var(--forest)' : 'transparent', fontWeight: active ? 700 : 600, fontSize: 15,
+  cursor: 'pointer', color: active ? '#fff' : 'var(--forest)',
 });
 
 const roleStyle = active => ({
   flex: 1, padding: '12px 10px', borderRadius: 14, textAlign: 'left',
-  border: `1.5px solid ${active ? 'var(--coral)' : 'var(--border)'}`,
-  background: active ? 'rgba(196,88,60,0.08)' : '#fff', cursor: 'pointer',
-  color: active ? 'var(--coral-text)' : 'var(--text-body)',
+  border: `1.5px solid ${active ? 'var(--forest)' : 'var(--border)'}`,
+  background: active ? 'var(--sage)' : '#fff', cursor: 'pointer',
+  color: active ? 'var(--forest)' : 'var(--text-body)',
 });
 
 function Notice({ state }) {
@@ -40,8 +40,8 @@ export default function LoginForm() {
     : null;
 
   return (
-    <div style={{ background: '#fff', borderRadius: 32, padding: 40, border: '1px solid var(--border)' }}>
-      <div style={{ display: 'flex', gap: 4, marginBottom: 24, background: 'var(--bg)', borderRadius: 12, padding: 4 }} role="tablist">
+    <div style={{ background: '#fff', borderRadius: 28, padding: 'clamp(24px, 4vw, 40px)', border: '1px solid var(--border)', boxShadow: 'var(--card-shadow)' }}>
+      <div style={{ display: 'flex', gap: 4, marginBottom: 24, background: 'var(--bg)', borderRadius: 999, padding: 4, border: '1px solid var(--border)' }} role="tablist">
         <button type="button" role="tab" aria-selected={tab === 'login'} onClick={() => setTab('login')} style={tabStyle(tab === 'login')}>Log In</button>
         <button type="button" role="tab" aria-selected={tab === 'signup'} onClick={() => setTab('signup')} style={tabStyle(tab === 'signup')}>Sign Up</button>
       </div>

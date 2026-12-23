@@ -1,3 +1,4 @@
+import { DashHouse } from '@/components/Illustrations';
 import { Suspense } from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
@@ -58,6 +59,7 @@ async function Dashboard({ searchParams }) {
     return (
       <div className={styles.container}>
         <div className={styles.welcome}>
+          <DashHouse className={styles.badge} />
           <h1>Welcome{user.fullName ? `, ${user.fullName.split(' ')[0]}` : ''}</h1>
           <p>Your daycare account is ready.</p>
         </div>
@@ -89,9 +91,12 @@ async function Dashboard({ searchParams }) {
   return (
     <div className={styles.container}>
       <div className={styles.welcome}>
+        <DashHouse className={styles.badge} />
+        <div>
+        <p className="eyebrow">Daycare dashboard</p>
         <h1>{listing.business_name}</h1>
         <p>
-          Status: <strong>{status}</strong> · Only the CarePoly team sees what you share here.
+          Status: <strong className={`${styles.status} ${listing.is_approved ? styles.statusOk : listing.rejection_reason ? styles.statusNo : styles.statusWait}`}>{status}</strong> · Only the CarePoly team sees what you share here.
         </p>
         {listings.length > 1 && (
           <p style={{ fontSize: 14 }}>
@@ -100,6 +105,7 @@ async function Dashboard({ searchParams }) {
             ))}
           </p>
         )}
+        </div>
       </div>
 
       <div className={styles.statsRow}>

@@ -1,3 +1,4 @@
+import { DashFamily } from '@/components/Illustrations';
 import { Suspense } from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
@@ -53,8 +54,12 @@ async function Dashboard() {
   return (
     <div className={styles.container}>
       <div className={styles.welcome}>
-        <h1>Welcome{user.fullName ? `, ${user.fullName.split(' ')[0]}` : ''}</h1>
-        <p>Your childcare search in one place.</p>
+        <DashFamily className={styles.badge} />
+        <div>
+          <p className="eyebrow">Parent dashboard</p>
+          <h1>Welcome{user.fullName ? `, ${user.fullName.split(' ')[0]}` : ''}</h1>
+          <p>Your childcare search in one place.</p>
+        </div>
       </div>
 
       {!user.emailConfirmed && (
@@ -62,7 +67,7 @@ async function Dashboard() {
       )}
 
       {inquiry ? (
-        <section className={styles.progressSection}>
+        <section className={`${styles.card} ${styles.sectionCard} ${styles.progressSection}`}>
           <h2>Your search with CarePoly</h2>
           {['paused', 'closed'].includes(inquiry.status) ? (
             <p className={styles.muted}>This request is {inquiry.status}. <Link href="/find-childcare" style={{ color: 'var(--coral-text)' }}>Start a new request</Link> anytime.</p>
@@ -86,7 +91,7 @@ async function Dashboard() {
         <section className={`${styles.card} ${styles.sectionCard}`}>
           <h2>Get matched by a CarePoly guide</h2>
           <p className={styles.muted} style={{ marginBottom: 12 }}>Tell us about your child and schedule, and a real person will shortlist daycares with openings that fit. It&apos;s free for parents.</p>
-          <Link href="/find-childcare" className="btn btn-coral">Start my request</Link>
+          <Link href="/find-childcare" className="btn btn-forest">Start my request</Link>
         </section>
       )}
 

@@ -1,7 +1,9 @@
-.page { padding: 40px 0 80px; }
+.page { padding: 40px 0 88px; }
 .pageHeader { text-align: center; margin-bottom: 40px; }
-.pageHeader h1 { font-size: clamp(28px, 3.5vw, 40px); margin-bottom: 12px; }
-.pageHeader p { font-size: 17px; color: var(--text-body); }
+.pageHeader h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.05; letter-spacing: -0.035em; margin-bottom: 14px; }
+.pageHeader h1 em { font-style: italic; color: var(--coral-text); }
+.headerArt { width: 180px; height: auto; margin: 0 auto 8px; display: block; }
+.pageHeader > p:not(:global(.eyebrow)) { font-size: 18px; color: var(--text-body); max-width: 560px; margin: 0 auto; }
 
 .progress {
   display: flex; justify-content: center; gap: 8px; margin-bottom: 32px;
@@ -10,7 +12,7 @@
 .progressDot {
   display: flex; flex-direction: column; align-items: center; gap: 4px;
   background: none; border: none; cursor: pointer; padding: 8px 12px;
-  border-radius: var(--radius-sm); transition: all 0.2s;
+  border-radius: var(--radius-pill); transition: all 0.2s;
 }
 .progressDot:disabled { cursor: default; opacity: 0.5; }
 .progressNum {
@@ -20,18 +22,19 @@
   background: var(--border); color: var(--text-muted);
   transition: all 0.2s;
 }
-.progressDotActive .progressNum { background: var(--coral); color: #fff; }
+.progressDotActive { background: var(--sage); }
+.progressDotActive .progressNum { background: var(--forest); color: #fff; }
 .progressDotDone .progressNum { background: var(--green); color: #fff; }
 .progressLabel { font-size: 11px; color: var(--text-muted); font-weight: 500; }
-.progressDotActive .progressLabel { color: var(--coral-text); font-weight: 600; }
+.progressDotActive .progressLabel { color: var(--forest); font-weight: 700; }
 
 .formCard {
-  background: #fff; border-radius: var(--radius-xl); border: 1px solid var(--border);
-  padding: 48px; box-shadow: var(--card-shadow);
+  background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--border);
+  padding: clamp(24px, 5vw, 48px); box-shadow: var(--card-shadow);
 }
 
 .stepContent { display: flex; flex-direction: column; gap: 20px; }
-.stepContent h2 { font-size: 24px; }
+.stepContent h2 { font-size: 30px; }
 .stepDesc { color: var(--text-body); font-size: 15px; margin-top: -8px; }
 
 .childCard {
@@ -42,21 +45,21 @@
 .radioGroup { display: flex; gap: 10px; flex-wrap: wrap; }
 .radioCard {
   display: flex; align-items: center; gap: 10px;
-  padding: 12px 20px; border-radius: var(--radius-sm);
+  padding: 12px 20px; border-radius: var(--radius-pill);
   border: 1.5px solid var(--border); cursor: pointer;
   font-size: 14px; font-weight: 500; transition: all 0.15s;
 }
 .radioCard input { display: none; }
-.radioCardActive { border-color: var(--coral); background: rgba(196,88,60,0.05); color: var(--coral-text); }
+.radioCardActive { border-color: var(--forest); background: var(--sage); color: var(--forest); }
 
 .dayPicker { display: flex; gap: 6px; flex-wrap: wrap; }
 .dayBtn {
-  width: 48px; height: 40px; border-radius: 10px;
+  width: 52px; height: 44px; border-radius: 999px;
   border: 1.5px solid var(--border); background: #fff;
   font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s;
   color: var(--text-body);
 }
-.dayBtnActive { border-color: var(--coral); background: var(--coral); color: #fff; }
+.dayBtnActive { border-color: var(--forest); background: var(--forest); color: #fff; }
 
 .chipGroup { display: flex; gap: 8px; flex-wrap: wrap; }
 .chip {
@@ -65,8 +68,8 @@
   font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.15s;
   color: var(--text-body);
 }
-.chip:hover { border-color: var(--coral); }
-.chipActive { border-color: var(--coral); background: rgba(196,88,60,0.08); color: var(--coral-text); }
+.chip:hover { border-color: var(--forest); }
+.chipActive { border-color: var(--forest); background: var(--sage); color: var(--forest); }
 
 .formNav {
   display: flex; gap: 12px; margin-top: 32px; padding-top: 24px;
@@ -82,11 +85,11 @@
 /* Success */
 .successPage { padding: 60px 0 80px; }
 .successCard {
-  background: #fff; border-radius: var(--radius-xl); padding: 56px;
+  background: #fff; border-radius: var(--radius-lg); padding: clamp(28px, 5vw, 56px);
   text-align: center; border: 1px solid var(--border);
 }
-.successIcon { font-size: 56px; margin-bottom: 20px; }
-.successCard h1 { font-size: 32px; margin-bottom: 16px; }
+.successArt { width: 200px; height: auto; margin: 0 auto 12px; display: block; }
+.successCard h1 { font-size: clamp(30px, 4vw, 42px); margin-bottom: 16px; }
 .successCard > p { font-size: 17px; color: var(--text-body); line-height: 1.6; max-width: 480px; margin: 0 auto 12px; }
 
 .successNext {
@@ -98,13 +101,16 @@
 .successStep { display: flex; gap: 16px; }
 .successStepNum {
   width: 32px; height: 32px; border-radius: 50%;
-  background: var(--coral); color: #fff;
+  background: var(--forest); color: #fff;
   display: flex; align-items: center; justify-content: center;
   font-weight: 600; font-size: 14px; flex: 0 0 auto;
 }
 .successStep p { font-size: 14px; color: var(--text-body); margin-top: 2px; }
 
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
 @media (max-width: 768px) {
-  .formCard { padding: 28px 20px; }
+  .grid2 { grid-template-columns: 1fr; }
+  .headerArt { width: 130px; }
   .progressLabel { display: none; }
 }

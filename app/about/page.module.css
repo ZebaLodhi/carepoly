@@ -1,0 +1,49 @@
+.block { padding-top: 48px; padding-bottom: 48px; }
+.h2 {
+  font-family: var(--serif); font-weight: 500; color: var(--forest);
+  font-size: clamp(32px, 4vw, 48px); line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 28px;
+}
+.beliefs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.belief {
+  background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 30px; display: flex; flex-direction: column; gap: 14px;
+}
+.belief:nth-child(2) { background: var(--sage); border-color: var(--sage); }
+.num { font-family: var(--serif); font-size: 44px; line-height: 1; color: var(--terracotta); }
+.belief:nth-child(2) .num { color: var(--forest); }
+.belief p { font-size: 17px; line-height: 1.6; color: var(--text); }
+
+.revenue { background: var(--forest); margin: 48px 0; }
+.revenueInner {
+  padding-top: 80px; padding-bottom: 80px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; align-items: start;
+}
+.revenue .h2 { margin-bottom: 0; }
+.gold { color: var(--gold); }
+.revenueText { display: flex; flex-direction: column; gap: 16px; font-size: 18px; line-height: 1.7; }
+.revenueText strong { color: #fff; }
+
+.areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.area {
+  background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 28px; display: flex; flex-direction: column; gap: 10px;
+}
+.area h3 { font-family: var(--serif); font-weight: 500; font-size: 26px; color: var(--forest); }
+.area p { color: var(--text-body); }
+
+.contactWrap { padding-bottom: 88px; scroll-margin-top: 80px; }
+.contact {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
+  border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(28px, 4vw, 44px); background: #fff;
+}
+.contact .h2 { margin-bottom: 8px; }
+.contact p { color: var(--text-body); font-size: 17px; }
+.email {
+  display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px;
+  background: var(--peach); color: var(--coral-dark); font-weight: 700; font-size: 17px;
+}
+.email:hover { background: #F4CDBA; }
+@media (max-width: 760px) {
+  .block { padding-top: 32px; padding-bottom: 32px; }
+  .revenueInner { padding-top: 56px; padding-bottom: 56px; }
+}

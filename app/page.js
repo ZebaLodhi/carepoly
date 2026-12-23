@@ -2,8 +2,9 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FaqAccordion from '@/components/FaqAccordion';
+import CtaBand from '@/components/CtaBand';
 import {
-  HeroScene, StepForm, StepOpenings, StepCall, StepVisit, PartnerBlocks, SunPlane,
+  HeroScene, StepForm, StepOpenings, StepCall, StepVisit, PartnerBlocks,
 } from '@/components/Illustrations';
 import styles from './page.module.css';
 
@@ -140,17 +141,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Closing band */}
-        <section className={`w ${styles.ctaWrap}`}>
-          <div className={styles.cta}>
-            <SunPlane className={styles.ctaArt} />
-            <h2 className={styles.ctaH2}>Your childcare search starts with one short form.</h2>
-            <div className={styles.ctaBtns}>
-              <Link href="/find-childcare" className={styles.btnForest}>Find childcare</Link>
-              <Link href="/partner" className={styles.btnOutline}>I run a daycare</Link>
-            </div>
-          </div>
-        </section>
+        <CtaBand title="Your childcare search starts with one short form.">
+          <Link href="/find-childcare" className="btn btn-forest">Find childcare</Link>
+          <Link href="/partner" className="btn btn-outline">I run a daycare</Link>
+        </CtaBand>
       </main>
 
       <Footer />
