@@ -6,11 +6,13 @@ import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
 import { US_STATES } from '@/lib/states';
 import { DaycareBuilding } from '@/components/Illustrations';
+import { useSpamGuard } from '@/components/SpamTrap';
 import styles from './page.module.css';
 
 const STEPS = ['basics', 'program', 'details', 'agreement'];
 
 export default function PartnerRegistration() {
+  const guard = useSpamGuard();
   const [step, setStep] = useState(0);
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({
@@ -42,7 +44,7 @@ export default function PartnerRegistration() {
       const res = await fetch('/api/providers/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, ...guard.extra() }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -261,13 +263,14 @@ export default function PartnerRegistration() {
             </div>
           )}
 
-          <div style={{ display: 'flex', gap: 12, marginTop: 32, paddingTop: 24, borderTop: '1px solid var(--border)' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 32, paddingTop: 24, borderTop: '1px solid var(--border)' }}>
             {step > 0 && <button className="btn btn-outline" onClick={() => setStep(step - 1)}>Back</button>}
             <div style={{ flex: 1 }} />
             {step < 3 ? (
               <button className="btn btn-coral" onClick={() => setStep(step + 1)}>Continue</button>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8 }}>
+                {guard.field}
                 {submitError && <p style={{ color: '#DC2626', fontSize: 14, textAlign: 'right' }}>{submitError}</p>}
                 <button className="btn btn-coral btn-lg" onClick={handleSubmit} disabled={!form.agree_referral || !form.agree_terms || submitting}>
                   {submitting ? 'Submitting...' : 'Submit Application'}

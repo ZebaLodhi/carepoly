@@ -3,7 +3,8 @@ import Footer from '@/components/Footer';
 import styles from '@/components/LegalPage.module.css';
 
 export const metadata = {
-  title: 'Terms of Service — CarePoly',
+  alternates: { canonical: '/terms' },
+  title: 'Terms of Service',
   description: 'Terms and conditions for using the CarePoly childcare referral service.',
 };
 

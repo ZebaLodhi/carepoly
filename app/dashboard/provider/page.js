@@ -11,7 +11,7 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { getServerSupabase } from '@/lib/supabase-server';
 import { totalOpenings } from '@/lib/providers';
 import { signedPhotoUrls } from '@/lib/photos';
-import { statusColors } from '@/lib/mock-data';
+import { statusColors } from '@/lib/status';
 import styles from './page.module.css';
 
 export const metadata = { title: 'Daycare Dashboard', robots: { index: false } };

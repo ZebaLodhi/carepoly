@@ -1,5 +1,7 @@
+import { SITE_URL } from '@/lib/site';
+
 export default function sitemap() {
-  const baseUrl = 'https://carepoly.vercel.app';
+  const baseUrl = SITE_URL;
 
   return [
     { url: baseUrl, lastModified: new Date(), changeFrequency: 'weekly', priority: 1.0 },

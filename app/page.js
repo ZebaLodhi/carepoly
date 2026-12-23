@@ -9,6 +9,7 @@ import {
 import styles from './page.module.css';
 
 export const metadata = {
+  alternates: { canonical: '/' },
   title: 'CarePoly — Childcare Referrals Across the US',
   description: 'Free, human-guided childcare concierge for families across the United States. Tell us about your family once and a CarePoly guide finds licensed daycares and preschools with real openings.',
 };

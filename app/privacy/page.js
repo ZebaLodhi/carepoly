@@ -3,7 +3,8 @@ import Footer from '@/components/Footer';
 import styles from '@/components/LegalPage.module.css';
 
 export const metadata = {
-  title: 'Privacy Policy — CarePoly',
+  alternates: { canonical: '/privacy' },
+  title: 'Privacy Policy',
   description: 'How CarePoly collects, uses, and protects your personal information.',
 };
 

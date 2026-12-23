@@ -1,86 +1,95 @@
-'use client';
+import { Suspense } from 'react';
 import Link from 'next/link';
 import AdminLayout from '@/components/AdminLayout';
-import { mockInquiries, mockLeads, mockTours, mockEnrollments, mockInvoices, mockProviders, statusColors } from '@/lib/mock-data';
+import { requireUser } from '@/lib/auth';
+import { getServerSupabase } from '@/lib/supabase-server';
+import { statusColors } from '@/lib/status';
+import { card, muted, fmtDate, daycareStatus, queueLink } from '@/lib/admin-ui';
 
 export default function AdminOverview() {
+  return (
+    <AdminLayout title="Overview">
+      <Suspense fallback={<p>Loading…</p>}>
+        <Overview />
+      </Suspense>
+    </AdminLayout>
+  );
+}
+
+async function Overview() {
+  // Checked next to the data so the page is never prerendered with admin data.
+  await requireUser(['admin'], '/admin');
+  const db = getServerSupabase();
+  if (!db) return <p>Set SUPABASE_SERVICE_ROLE_KEY to see the overview.</p>;
+
+  const count = q => q.then(r => (r.error ? null : r.count));
+  const head = { count: 'exact', head: true };
+  const [newReq, allReq, pending, approved, parents, latestReq, latestApps, reqParents] = await Promise.all([
+    count(db.from('parent_inquiries').select('id', head).eq('status', 'submitted')),
+    count(db.from('parent_inquiries').select('id', head)),
+    count(db.from('providers').select('id', head).eq('is_approved', false).is('rejection_reason', null)),
+    count(db.from('providers').select('id', head).eq('is_approved', true)),
+    db.from('profiles').select('id, email').eq('role', 'parent'),
+    db.from('parent_inquiries').select('id, guest_name, guest_email, zip_code, status, created_at').order('created_at', { ascending: false }).limit(5),
+    db.from('providers').select('id, business_name, city, state, is_approved, is_active, rejection_reason, created_at').order('created_at', { ascending: false }).limit(5),
+    db.from('parent_inquiries').select('parent_id, guest_email'),
+  ]);
+
+  // Parents with an account who have not sent a request yet.
+  const withRequest = new Set();
+  for (const r of reqParents.data || []) {
+    if (r.parent_id) withRequest.add(r.parent_id);
+    if (r.guest_email) withRequest.add(r.guest_email.toLowerCase());
+  }
+  const noRequest = (parents.data || []).filter(p => !withRequest.has(p.id) && !withRequest.has((p.email || '').toLowerCase())).length;
+
   const stats = [
-    { label: 'Active Inquiries', value: mockInquiries.length, color: 'var(--coral)', href: '/admin/parents' },
-    { label: 'Partner Programs', value: mockProviders.length, color: 'var(--green)', href: '/admin/providers' },
-    { label: 'Open Leads', value: mockLeads.filter(l => !['enrolled', 'lost', 'closed'].includes(l.status)).length, color: 'var(--gold)', href: '/admin/leads' },
-    { label: 'Upcoming Tours', value: mockTours.filter(t => t.status === 'confirmed').length, color: 'var(--coral-light)', href: '/admin/tours' },
-    { label: 'Enrollments (All Time)', value: mockEnrollments.length, color: 'var(--green-dark)', href: '/admin/enrollments' },
-    { label: 'Outstanding Invoices', value: mockInvoices.filter(i => i.status === 'sent').length, color: 'var(--coral-dark)', href: '/admin/finances' },
+    { label: 'New parent requests', value: newReq, href: '/admin/queue#requests', color: 'var(--coral)' },
+    { label: 'All parent requests', value: allReq, href: '/admin/parents', color: 'var(--forest)' },
+    { label: 'Daycares waiting for review', value: pending, href: '/admin/queue', color: 'var(--gold)' },
+    { label: 'Approved daycares', value: approved, href: '/admin/providers', color: 'var(--green)' },
+    { label: 'Parent accounts, no request yet', value: parents.error ? null : noRequest, href: '/admin/parents?status=none', color: 'var(--coral-light)' },
   ];
 
   return (
-    <AdminLayout title="Command Center">
-      <div className="demo-badge" style={{ marginBottom: 20 }}>All data shown is sample demonstration data</div>
-
-      <div className="grid-3" style={{ marginBottom: 32 }}>
+    <>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 16, marginBottom: 28 }}>
         {stats.map(s => (
-          <Link key={s.label} href={s.href} className="stat-card" style={{ cursor: 'pointer' }}>
-            <div className="stat-card-value" style={{ color: s.color }}>{s.value}</div>
+          <Link key={s.label} href={s.href} className="stat-card" style={{ borderTop: `4px solid ${s.color}` }} data-testid="stat">
+            <div className="stat-card-value">{s.value ?? '—'}</div>
             <div className="stat-card-label">{s.label}</div>
           </Link>
         ))}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
-        {/* Recent Inquiries */}
-        <div className="card">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-            <h3 style={{ fontSize: 16 }}>Recent Parent Inquiries</h3>
-            <Link href="/admin/parents" className="btn btn-ghost btn-sm">View All →</Link>
-          </div>
-          {mockInquiries.slice(0, 5).map(inq => {
-            const sc = statusColors[inq.status] || statusColors.submitted;
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 24 }}>
+        <section style={card}>
+          <h2 style={{ fontSize: 18, marginBottom: 12 }}>Latest parent requests</h2>
+          {(latestReq.data || []).map(r => {
+            const sc = statusColors[r.status] || statusColors.submitted;
             return (
-              <div key={inq.id} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 0', borderBottom: '1px solid var(--border-light)' }}>
-                <div style={{ width: 36, height: 36, borderRadius: 18, background: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14 }}>👤</div>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontWeight: 600, fontSize: 14 }}>{inq.guest_name}</div>
-                  <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{inq.zip_code} · {inq.children?.length || 1} child</div>
-                </div>
-                <span className="badge" style={{ background: sc.bg, color: sc.text }}>{sc.label}</span>
+              <div key={r.id} style={{ borderTop: '1px solid var(--border)', padding: '10px 0', display: 'flex', justifyContent: 'space-between', gap: 12 }}>
+                <div><Link href={queueLink(r.guest_email)}><strong>{r.guest_name || 'Parent'}</strong></Link><div style={muted}>ZIP {r.zip_code || '—'} · {fmtDate(r.created_at)}</div></div>
+                <span className="badge" style={{ background: sc.bg, color: sc.text, alignSelf: 'center' }}>{sc.label}</span>
               </div>
             );
           })}
-        </div>
-
-        {/* Recent Leads */}
-        <div className="card">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-            <h3 style={{ fontSize: 16 }}>Active Leads</h3>
-            <Link href="/admin/leads" className="btn btn-ghost btn-sm">View All →</Link>
-          </div>
-          {mockLeads.slice(0, 5).map(lead => {
-            const sc = statusColors[lead.status] || statusColors.new;
+          {!latestReq.data?.length && <p style={muted}>No requests yet.</p>}
+        </section>
+        <section style={card}>
+          <h2 style={{ fontSize: 18, marginBottom: 12 }}>Latest daycare applications</h2>
+          {(latestApps.data || []).map(p => {
+            const st = daycareStatus(p);
             return (
-              <div key={lead.id} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 0', borderBottom: '1px solid var(--border-light)' }}>
-                <div style={{ width: 36, height: 36, borderRadius: 18, background: 'rgba(224,122,95,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14 }}>📋</div>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontWeight: 600, fontSize: 14 }}>{lead.parent_name} → {lead.provider_name}</div>
-                  <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>Child {lead.child_age_months}mo · Start {lead.desired_start_date}</div>
-                </div>
-                <span className="badge" style={{ background: sc.bg, color: sc.text }}>{sc.label}</span>
+              <div key={p.id} style={{ borderTop: '1px solid var(--border)', padding: '10px 0', display: 'flex', justifyContent: 'space-between', gap: 12 }}>
+                <div><Link href={`/admin/daycares/${p.id}`}><strong>{p.business_name}</strong></Link><div style={muted}>{[p.city, p.state].filter(Boolean).join(', ') || '—'} · {fmtDate(p.created_at)}</div></div>
+                <span className="badge" style={{ background: st.bg, color: st.text, alignSelf: 'center' }}>{st.label}</span>
               </div>
             );
           })}
-        </div>
+          {!latestApps.data?.length && <p style={muted}>No applications yet.</p>}
+        </section>
       </div>
-
-      {/* Quick Actions */}
-      <div className="card" style={{ marginTop: 24 }}>
-        <h3 style={{ fontSize: 16, marginBottom: 16 }}>Quick Actions</h3>
-        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-          <Link href="/admin/parents" className="btn btn-coral btn-sm">+ New Parent Record</Link>
-          <Link href="/admin/providers" className="btn btn-green btn-sm">+ Register Provider</Link>
-          <Link href="/admin/leads" className="btn btn-outline btn-sm">Create Manual Match</Link>
-          <Link href="/admin/tours" className="btn btn-outline btn-sm">Schedule Tour</Link>
-          <Link href="/admin/finances" className="btn btn-outline btn-sm">Generate Invoice</Link>
-        </div>
-      </div>
-    </AdminLayout>
+    </>
   );
 }

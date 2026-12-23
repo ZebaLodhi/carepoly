@@ -7,7 +7,8 @@ import { AboutGuide } from '@/components/Illustrations';
 import styles from './page.module.css';
 
 export const metadata = {
-  title: 'About CarePoly',
+  alternates: { canonical: '/about' },
+  title: 'About Us',
   description: 'CarePoly is a childcare referral service connecting families with quality daycares and preschools across the United States.',
 };
 

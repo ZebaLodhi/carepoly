@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/site';
 import { Fraunces } from "next/font/google";
 import "./globals.css";
 
@@ -15,7 +16,7 @@ export const metadata = {
     template: "%s — CarePoly",
   },
   description: "CarePoly is a free childcare referral service connecting families with quality daycares and preschools across the United States. Guided by real people, not algorithms.",
-  metadataBase: new URL("https://carepoly.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -45,7 +46,7 @@ const jsonLd = {
   '@type': 'LocalBusiness',
   name: 'CarePoly',
   description: 'Childcare referral and enrollment service connecting families with quality daycares and preschools across the United States.',
-  url: 'https://carepoly.vercel.app',
+  url: SITE_URL,
   email: 'hello@carepoly.com',
   areaServed: { '@type': 'Country', name: 'United States' },
   serviceType: 'Childcare Referral Service',

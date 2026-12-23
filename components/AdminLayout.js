@@ -11,13 +11,9 @@ const NAV = [
   { href: '/admin', icon: '📊', label: 'Overview' },
   { href: '/admin/parents', icon: '👨‍👧', label: 'Parent CRM' },
   { href: '/admin/providers', icon: '🏫', label: 'Daycare CRM' },
-  { href: '/admin/leads', icon: '📋', label: 'Leads' },
-  { href: '/admin/tours', icon: '📅', label: 'Tours' },
-  { href: '/admin/enrollments', icon: '✅', label: 'Enrollments' },
-  { href: '/admin/finances', icon: '💰', label: 'Finances' },
 ];
 
-export default function AdminLayout({ children, title, badge = 'Sample data' }) {
+export default function AdminLayout({ children, title, badge = '' }) {
   const pathname = usePathname();
   const [mobileNav, setMobileNav] = useState(false);
 

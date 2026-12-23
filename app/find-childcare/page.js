@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { ChildBackpack } from '@/components/Illustrations';
+import { useSpamGuard } from '@/components/SpamTrap';
 import styles from './page.module.css';
 
 const STEPS = [
@@ -169,6 +170,7 @@ function FindChildcareInner() {
 
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const guard = useSpamGuard();
   const [referenceId, setReferenceId] = useState('');
 
   const handleSubmit = async () => {
@@ -178,7 +180,7 @@ function FindChildcareInner() {
       const res = await fetch('/api/inquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, ...guard.extra() }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -216,7 +218,7 @@ function FindChildcareInner() {
             <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
               <Link href="/" className="btn btn-forest">Back to home</Link>
             </div>
-            <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 16 }}>Know another parent searching for childcare? <a href="https://carepoly.vercel.app/find-childcare" style={{ color: 'var(--coral-text)', fontWeight: 600 }}>Share CarePoly</a></p>
+            <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 16 }}>Know another parent searching for childcare? <a href="/find-childcare" style={{ color: 'var(--coral-text)', fontWeight: 600 }}>Share CarePoly</a></p>
           </div>
         </div>
         <Footer />
@@ -481,6 +483,7 @@ function FindChildcareInner() {
               <button className="btn btn-coral" onClick={() => setStep(step + 1)} disabled={!canNext()}>Continue</button>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8 }}>
+                {guard.field}
                 {submitError && <p style={{ color: '#DC2626', fontSize: 14, textAlign: 'right' }}>{submitError}</p>}
                 <button className="btn btn-coral btn-lg" onClick={handleSubmit} disabled={submitting}>
                   {submitting ? 'Submitting...' : 'Submit My Request'}

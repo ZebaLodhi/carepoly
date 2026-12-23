@@ -3,6 +3,7 @@ import { refresh } from 'next/cache';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { requireUser } from '@/lib/auth';
 import { sanitizeString } from '@/lib/validation';
+import { notifyTeam } from '@/lib/notify';
 
 // Every action re-checks the user here. Row level security in the
 // database (migration 001) enforces the same rules a second time.
@@ -27,6 +28,11 @@ export async function sendMessage(_prev, formData) {
     console.error('Message failed:', error.message);
     return { error: 'We could not send your message. Please try again.' };
   }
+  await notifyTeam({
+    subject: 'New message from a parent',
+    lines: [`${user.fullName || user.email || 'A parent'} sent you a message in CarePoly.`],
+    path: '/admin/queue',
+  });
   refresh();
   return { message: 'Message sent. Your CarePoly guide usually replies within 1 business day.', sentAt: Date.now() };
 }

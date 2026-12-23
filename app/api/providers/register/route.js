@@ -3,6 +3,8 @@ import { getServerSupabase, isServerSupabaseConfigured } from '@/lib/supabase-se
 import { validateProviderRegistration, sanitizeString } from '@/lib/validation';
 import { getCurrentUser } from '@/lib/auth';
 import { cleanState } from '@/lib/states';
+import { notifyTeam } from '@/lib/notify';
+import { checkSpam, LIMIT_MESSAGE } from '@/lib/spam';
 
 function generateSlug(name) {
   return name
@@ -78,6 +80,12 @@ export async function POST(request) {
 
   const supabase = getServerSupabase();
 
+  const spam = await checkSpam(request, body, 'daycare_application', supabase);
+  if (spam === 'limit') return NextResponse.json({ error: LIMIT_MESSAGE }, { status: 429 });
+  if (spam === 'bot') {
+    return NextResponse.json({ success: true, message: 'Your application has been received.' }, { status: 201 });
+  }
+
   // A logged-in daycare account owns the listing straight away.
   const user = await getCurrentUser();
   if (user?.role === 'provider') providerData.owner_id = user.id;
@@ -95,6 +103,15 @@ export async function POST(request) {
       error: 'We could not save your application right now. Please try again or contact us at hello@carepoly.com.',
     }, { status: 500 });
   }
+
+  await notifyTeam({
+    subject: `New daycare application: ${providerData.business_name}`,
+    lines: [
+      `${providerData.business_name} applied to join CarePoly.`,
+      `${[providerData.city, providerData.state].filter(Boolean).join(', ') || 'Location not given'} ${providerData.zip_code || ''}`.trim(),
+    ],
+    path: `/admin/daycares/${data.id}`,
+  });
 
   return NextResponse.json({
     success: true,
