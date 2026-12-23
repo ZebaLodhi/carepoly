@@ -8,7 +8,7 @@ import styles from './page.module.css';
 
 export const metadata = {
   title: 'About CarePoly',
-  description: 'CarePoly is a childcare referral service connecting families with quality daycares and preschools in Northern Virginia, Maryland, and Washington, DC.',
+  description: 'CarePoly is a childcare referral service connecting families with quality daycares and preschools across the United States.',
 };
 
 const beliefs = [
@@ -19,9 +19,9 @@ const beliefs = [
 ];
 
 const areas = [
-  { name: 'Northern Virginia', detail: 'Fairfax, Loudoun, Arlington, Prince William, and surrounding areas' },
-  { name: 'Maryland', detail: 'Montgomery, Prince George\u2019s, Howard, and surrounding areas' },
-  { name: 'Washington, DC', detail: 'All eight wards' },
+  { name: 'All 50 states + DC', detail: 'Families anywhere in the United States can send us a request. Tell us your ZIP code and we look near you.' },
+  { name: 'Licensed programs only', detail: 'We only introduce licensed daycares and preschools, and we check each program\u2019s license with its state.' },
+  { name: 'Guided by your ZIP', detail: 'Your guide looks for programs within the distance you\u2019re willing to drive, with real openings for your child\u2019s age.' },
 ];
 
 export default function AboutPage() {

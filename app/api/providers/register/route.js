@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { getServerSupabase, isServerSupabaseConfigured } from '@/lib/supabase-server';
 import { validateProviderRegistration, sanitizeString } from '@/lib/validation';
 import { getCurrentUser } from '@/lib/auth';
+import { cleanState } from '@/lib/states';
 
 function generateSlug(name) {
   return name
@@ -34,7 +35,7 @@ export async function POST(request) {
     website: sanitizeString(body.website, 300),
     street_address: sanitizeString(body.street_address, 300),
     city: sanitizeString(body.city, 100),
-    state: ['VA', 'MD', 'DC'].includes(body.state) ? body.state : 'VA',
+    state: cleanState(body.state),
     zip_code: sanitizeString(body.zip_code, 10),
     business_type: ['center', 'home_based', 'preschool', 'montessori', 'religious', 'cooperative', 'employer_sponsored', 'other']
       .includes(body.business_type) ? body.business_type : 'center',

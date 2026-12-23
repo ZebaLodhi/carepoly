@@ -11,23 +11,23 @@ const fraunces = Fraunces({
 
 export const metadata = {
   title: {
-    default: "CarePoly — Childcare Referrals in Northern Virginia, Maryland & DC",
+    default: "CarePoly — Childcare Referrals Across the US",
     template: "%s — CarePoly",
   },
-  description: "CarePoly is a free childcare referral service connecting families with quality daycares and preschools in Northern Virginia, Maryland, and Washington, DC. Guided by real people, not algorithms.",
+  description: "CarePoly is a free childcare referral service connecting families with quality daycares and preschools across the United States. Guided by real people, not algorithms.",
   metadataBase: new URL("https://carepoly.vercel.app"),
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "CarePoly",
     title: "CarePoly — Find Childcare Near You",
-    description: "Free childcare referral service for families in Northern Virginia, Maryland, and DC. We match you with licensed programs that fit your needs.",
+    description: "Free childcare referral service for families across the United States. We match you with licensed programs that fit your needs.",
     images: [{ url: "/api/og", width: 1200, height: 630, alt: "CarePoly — Free childcare referral service" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "CarePoly — Find Childcare Near You",
-    description: "Free childcare referral service for families in Northern Virginia, Maryland, and DC.",
+    description: "Free childcare referral service for families across the United States.",
     images: ["/api/og"],
   },
   robots: {
@@ -44,14 +44,10 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   name: 'CarePoly',
-  description: 'Childcare referral and enrollment service connecting families with quality daycares and preschools in Northern Virginia, Maryland, and Washington, DC.',
+  description: 'Childcare referral and enrollment service connecting families with quality daycares and preschools across the United States.',
   url: 'https://carepoly.vercel.app',
   email: 'hello@carepoly.com',
-  areaServed: [
-    { '@type': 'State', name: 'Virginia' },
-    { '@type': 'State', name: 'Maryland' },
-    { '@type': 'AdministrativeArea', name: 'Washington, DC' },
-  ],
+  areaServed: { '@type': 'Country', name: 'United States' },
   serviceType: 'Childcare Referral Service',
   priceRange: 'Free for families',
 };

@@ -21,7 +21,7 @@ export default function TermsOfService() {
         <div className={styles.body}>
           <section>
             <h2>Service Description</h2>
-            <p>CarePoly is a childcare referral and enrollment service. We connect families seeking childcare with licensed daycare providers in Northern Virginia, Maryland, and Washington, DC. Our service is free for families. Daycare providers pay a referral fee upon successful enrollment of a CarePoly-referred family.</p>
+            <p>CarePoly is a childcare referral and enrollment service. We connect families seeking childcare with licensed daycare providers across the United States. Our service is free for families. Daycare providers pay a referral fee upon successful enrollment of a CarePoly-referred family.</p>
           </section>
 
           <section>

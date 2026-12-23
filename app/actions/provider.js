@@ -5,6 +5,7 @@ import { requireUser } from '@/lib/auth';
 import { getServerSupabase } from '@/lib/supabase-server';
 import { AGE_GROUPS, PROGRAM_TYPES } from '@/lib/providers';
 import { PHOTO_BUCKET as BUCKET, photoPath } from '@/lib/photos';
+import { cleanState } from '@/lib/states';
 import { sanitizeString, validateEmail, validatePhone, validateZipCode } from '@/lib/validation';
 
 const MAX_PHOTOS = 12;
@@ -87,7 +88,7 @@ export async function updateListing(_prev, formData) {
     website: website || null,
     street_address: sanitizeString(formData.get('street_address'), 300) || null,
     city: sanitizeString(formData.get('city'), 100) || null,
-    state: ['VA', 'MD', 'DC'].includes(formData.get('state')) ? formData.get('state') : 'VA',
+    state: cleanState(formData.get('state')),
     zip_code: zip,
     business_type: PROGRAM_TYPES.some(t => t.value === type) ? type : 'center',
     description: sanitizeString(formData.get('description'), 3000) || null,

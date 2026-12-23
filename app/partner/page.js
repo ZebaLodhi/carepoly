@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
+import { US_STATES } from '@/lib/states';
 import { DaycareBuilding } from '@/components/Illustrations';
 import styles from './page.module.css';
 
@@ -14,7 +15,7 @@ export default function PartnerRegistration() {
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({
     business_name: '', owner_name: '', director_name: '', email: '', phone: '',
-    website: '', street_address: '', city: '', state: 'VA', zip_code: '',
+    website: '', street_address: '', city: '', state: '', zip_code: '',
     business_type: 'center', license_number: '', licensing_authority: '',
     license_expiration_date: '',
     ages_min_months: '6', ages_max_months: '60',
@@ -171,7 +172,7 @@ export default function PartnerRegistration() {
               <G label="Street address"><input className="form-input" value={form.street_address} onChange={e => u('street_address', e.target.value)} /></G>
               <div className={styles.grid3}>
                 <G label="City"><input className="form-input" value={form.city} onChange={e => u('city', e.target.value)} /></G>
-                <G label="State"><select className="form-select" value={form.state} onChange={e => u('state', e.target.value)}><option value="VA">Virginia</option><option value="MD">Maryland</option><option value="DC">Washington DC</option></select></G>
+                <G label="State"><select className="form-select" value={form.state} onChange={e => u('state', e.target.value)}><option value="">Select a state</option>{US_STATES.map(s => <option key={s.code} value={s.code}>{s.name}</option>)}</select></G>
                 <G label="ZIP *"><input className="form-input" value={form.zip_code} onChange={e => u('zip_code', e.target.value)} maxLength={5} /></G>
               </div>
             </div>
@@ -185,7 +186,7 @@ export default function PartnerRegistration() {
               </select></G>
               <div className={styles.grid3}>
                 <G label="License number"><input className="form-input" value={form.license_number} onChange={e => u('license_number', e.target.value)} /></G>
-                <G label="Licensing authority"><input className="form-input" value={form.licensing_authority} onChange={e => u('licensing_authority', e.target.value)} placeholder="e.g. VA DSS" /></G>
+                <G label="Licensing authority"><input className="form-input" value={form.licensing_authority} onChange={e => u('licensing_authority', e.target.value)} placeholder="e.g. your state's licensing agency" /></G>
                 <G label="Expiration date"><input className="form-input" type="date" value={form.license_expiration_date} onChange={e => u('license_expiration_date', e.target.value)} /></G>
               </div>
               <div className={styles.grid3}>

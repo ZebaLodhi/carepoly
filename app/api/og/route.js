@@ -31,7 +31,7 @@ export async function GET() {
             lineHeight: 1.4,
           }}
         >
-          Free childcare referral service for families in
+          Free childcare referral service for families
         </div>
         <div
           style={{
@@ -42,7 +42,7 @@ export async function GET() {
             marginTop: 8,
           }}
         >
-          Northern Virginia, Maryland &amp; Washington, DC
+          across the United States
         </div>
         <div
           style={{

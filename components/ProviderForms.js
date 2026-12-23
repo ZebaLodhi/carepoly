@@ -1,4 +1,5 @@
 'use client';
+import { US_STATES } from '@/lib/states';
 import { useActionState, useEffect, useRef } from 'react';
 import { updateListing, updateOpenings, uploadPhoto } from '@/app/actions/provider';
 import { Notice } from '@/components/ParentForms';
@@ -67,8 +68,9 @@ export function ListingForm({ listing }) {
         <Field label="City" name="city" defaultValue={listing.city} />
         <div style={field}>
           <label className="form-label" htmlFor="f-state">State</label>
-          <select id="f-state" className="form-select" name="state" defaultValue={listing.state || 'VA'}>
-            <option value="VA">Virginia</option><option value="MD">Maryland</option><option value="DC">Washington, DC</option>
+          <select id="f-state" className="form-select" name="state" defaultValue={listing.state || ''}>
+            <option value="">Select a state</option>
+            {US_STATES.map(s => <option key={s.code} value={s.code}>{s.name}</option>)}
           </select>
         </div>
         <Field label="ZIP code" name="zip_code" defaultValue={listing.zip_code} required inputMode="numeric" />

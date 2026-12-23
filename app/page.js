@@ -9,8 +9,8 @@ import {
 import styles from './page.module.css';
 
 export const metadata = {
-  title: 'CarePoly — Childcare Referrals in Northern Virginia, Maryland & DC',
-  description: 'Free, human-guided childcare concierge for Northern Virginia, Maryland and Washington, DC. Tell us about your family once and a CarePoly guide finds licensed daycares and preschools with real openings.',
+  title: 'CarePoly — Childcare Referrals Across the US',
+  description: 'Free, human-guided childcare concierge for families across the United States. Tell us about your family once and a CarePoly guide finds licensed daycares and preschools with real openings.',
 };
 
 const trust = [
@@ -51,7 +51,7 @@ export default function Home() {
         <section className={`w ${styles.hero}`}>
           <HeroScene className={styles.heroArt} />
           <div className={styles.heroText}>
-            <p className={styles.eyebrow}>Childcare concierge · Northern Virginia, Maryland &amp; DC</p>
+            <p className={styles.eyebrow}>Childcare concierge · Across the United States</p>
             <h1 className={styles.heroH1}>Childcare, found for you <em>by a real person.</em></h1>
             <p className={styles.heroDesc}>Tell us about your family once. A CarePoly guide checks licensed daycares and preschools with real openings, then walks you through the ones that fit. Free for parents.</p>
           </div>
