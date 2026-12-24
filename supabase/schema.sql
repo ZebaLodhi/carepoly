@@ -120,7 +120,7 @@ create table providers (
   -- Address
   street_address text,
   city text,
-  state text, -- VA, MD, DC
+  state text, -- US state code, e.g. TX
   zip_code text not null,
   latitude numeric(10,7),
   longitude numeric(10,7),

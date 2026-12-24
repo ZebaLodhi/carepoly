@@ -9,7 +9,7 @@ export default function Footer() {
         <div className={styles.top}>
           <div className={styles.brand}>
             <div className={styles.brandLogo}><Logo size={30} light /><span>Care<span className={styles.logoAccent}>Poly</span></span></div>
-            <p>A human-guided childcare concierge for Northern Virginia, Maryland and Washington, DC.</p>
+            <p>A human-guided childcare concierge for families across the United States.</p>
             <a href="mailto:hello@carepoly.com" className={styles.email}>hello@carepoly.com</a>
           </div>
           <div className={styles.col}>

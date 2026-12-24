@@ -4,17 +4,20 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
+import { US_STATES } from '@/lib/states';
 import { DaycareBuilding } from '@/components/Illustrations';
+import { useSpamGuard } from '@/components/SpamTrap';
 import styles from './page.module.css';
 
 const STEPS = ['basics', 'program', 'details', 'agreement'];
 
 export default function PartnerRegistration() {
+  const guard = useSpamGuard();
   const [step, setStep] = useState(0);
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({
     business_name: '', owner_name: '', director_name: '', email: '', phone: '',
-    website: '', street_address: '', city: '', state: 'VA', zip_code: '',
+    website: '', street_address: '', city: '', state: '', zip_code: '',
     business_type: 'center', license_number: '', licensing_authority: '',
     license_expiration_date: '',
     ages_min_months: '6', ages_max_months: '60',
@@ -41,7 +44,7 @@ export default function PartnerRegistration() {
       const res = await fetch('/api/providers/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, ...guard.extra() }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -171,7 +174,7 @@ export default function PartnerRegistration() {
               <G label="Street address"><input className="form-input" value={form.street_address} onChange={e => u('street_address', e.target.value)} /></G>
               <div className={styles.grid3}>
                 <G label="City"><input className="form-input" value={form.city} onChange={e => u('city', e.target.value)} /></G>
-                <G label="State"><select className="form-select" value={form.state} onChange={e => u('state', e.target.value)}><option value="VA">Virginia</option><option value="MD">Maryland</option><option value="DC">Washington DC</option></select></G>
+                <G label="State"><select className="form-select" value={form.state} onChange={e => u('state', e.target.value)}><option value="">Select a state</option>{US_STATES.map(s => <option key={s.code} value={s.code}>{s.name}</option>)}</select></G>
                 <G label="ZIP *"><input className="form-input" value={form.zip_code} onChange={e => u('zip_code', e.target.value)} maxLength={5} /></G>
               </div>
             </div>
@@ -185,7 +188,7 @@ export default function PartnerRegistration() {
               </select></G>
               <div className={styles.grid3}>
                 <G label="License number"><input className="form-input" value={form.license_number} onChange={e => u('license_number', e.target.value)} /></G>
-                <G label="Licensing authority"><input className="form-input" value={form.licensing_authority} onChange={e => u('licensing_authority', e.target.value)} placeholder="e.g. VA DSS" /></G>
+                <G label="Licensing authority"><input className="form-input" value={form.licensing_authority} onChange={e => u('licensing_authority', e.target.value)} placeholder="e.g. your state's licensing agency" /></G>
                 <G label="Expiration date"><input className="form-input" type="date" value={form.license_expiration_date} onChange={e => u('license_expiration_date', e.target.value)} /></G>
               </div>
               <div className={styles.grid3}>
@@ -260,13 +263,14 @@ export default function PartnerRegistration() {
             </div>
           )}
 
-          <div style={{ display: 'flex', gap: 12, marginTop: 32, paddingTop: 24, borderTop: '1px solid var(--border)' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 32, paddingTop: 24, borderTop: '1px solid var(--border)' }}>
             {step > 0 && <button className="btn btn-outline" onClick={() => setStep(step - 1)}>Back</button>}
             <div style={{ flex: 1 }} />
             {step < 3 ? (
               <button className="btn btn-coral" onClick={() => setStep(step + 1)}>Continue</button>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8 }}>
+                {guard.field}
                 {submitError && <p style={{ color: '#DC2626', fontSize: 14, textAlign: 'right' }}>{submitError}</p>}
                 <button className="btn btn-coral btn-lg" onClick={handleSubmit} disabled={!form.agree_referral || !form.agree_terms || submitting}>
                   {submitting ? 'Submitting...' : 'Submit Application'}

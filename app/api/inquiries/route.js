@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import { getServerSupabase, isServerSupabaseConfigured } from '@/lib/supabase-server';
 import { validateInquiry, sanitizeString, validateEmail } from '@/lib/validation';
 import { getCurrentUser } from '@/lib/auth';
+import { notifyTeam } from '@/lib/notify';
+import { checkSpam, LIMIT_MESSAGE } from '@/lib/spam';
 
 function generateReferenceId() {
   const prefix = 'CP';
@@ -73,6 +75,13 @@ export async function POST(request) {
 
   const supabase = getServerSupabase();
 
+  const spam = await checkSpam(request, body, 'parent_request', supabase);
+  if (spam === 'limit') return NextResponse.json({ error: LIMIT_MESSAGE }, { status: 429 });
+  if (spam === 'bot') {
+    // Look like success so bots don't learn to adapt; nothing is saved.
+    return NextResponse.json({ success: true, reference_id: referenceId, message: 'Your inquiry has been received.' }, { status: 201 });
+  }
+
   // Attach the inquiry to the parent's account when they're logged in.
   const user = await getCurrentUser();
   if (user?.role === 'parent') inquiryData.parent_id = user.id;
@@ -98,6 +107,17 @@ export async function POST(request) {
       error: 'We could not save your inquiry right now. Please try again or contact us directly at hello@carepoly.com.',
     }, { status: 500 });
   }
+
+  // Short summary only: no child names or other details in the email.
+  const firstName = String(inquiryData.guest_name || '').split(' ')[0] || 'A parent';
+  await notifyTeam({
+    subject: `New parent request from ${firstName}`,
+    lines: [
+      `${firstName} sent a childcare request${referenceId ? ` (${referenceId})` : ''}.`,
+      `ZIP ${inquiryData.zip_code || '—'} · ${children.length} ${children.length === 1 ? 'child' : 'children'}.`,
+    ],
+    path: `/admin/queue?q=${encodeURIComponent(inquiryData.guest_email || '')}#requests`,
+  });
 
   return NextResponse.json({
     success: true,

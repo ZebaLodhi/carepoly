@@ -1,70 +1,79 @@
-'use client';
-import { useState } from 'react';
+import { Suspense } from 'react';
+import Link from 'next/link';
 import AdminLayout from '@/components/AdminLayout';
-import { mockProviders } from '@/lib/mock-data';
+import { requireUser } from '@/lib/auth';
+import { getServerSupabase } from '@/lib/supabase-server';
+import { totalOpenings } from '@/lib/providers';
+import { muted, fmtDate, cleanSearch, daycareStatus } from '@/lib/admin-ui';
 
-export default function ProviderCRM() {
-  const [search, setSearch] = useState('');
+const FILTERS = [['', 'All daycares'], ['pending', 'Waiting for review'], ['approved', 'Approved'], ['paused', 'Approved · paused'], ['rejected', 'Rejected']];
 
-  const filtered = mockProviders.filter(p => {
-    if (!search) return true;
-    const q = search.toLowerCase();
-    return (p.business_name || '').toLowerCase().includes(q)
-      || (p.city || '').toLowerCase().includes(q)
-      || (p.zip_code || '').includes(q)
-      || (p.email || '').toLowerCase().includes(q);
-  });
-
+export default function DaycareCRM({ searchParams }) {
   return (
     <AdminLayout title="Daycare CRM">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
-        <input className="form-input" placeholder="Search by name, city, ZIP, or email..." style={{ width: 300 }} value={search} onChange={e => setSearch(e.target.value)} />
-      </div>
+      <Suspense fallback={<p>Loading…</p>}>
+        <Daycares searchParams={searchParams} />
+      </Suspense>
+    </AdminLayout>
+  );
+}
+
+async function Daycares({ searchParams }) {
+  await requireUser(['admin'], '/admin/providers');
+  const db = getServerSupabase();
+  if (!db) return <p>Set SUPABASE_SERVICE_ROLE_KEY to see daycares.</p>;
+
+  const params = (await searchParams) || {};
+  const q = cleanSearch(params.q);
+  const filter = FILTERS.some(([k]) => k && k === params.status) ? params.status : '';
+
+  let query = db.from('providers')
+    .select('id, business_name, business_type, email, phone, city, state, zip_code, openings, is_approved, is_active, rejection_reason, owner_id, created_at')
+    .order('created_at', { ascending: false }).limit(2000);
+  if (q) query = query.or(['business_name', 'email', 'city', 'zip_code', 'state'].map(c => `${c}.ilike.%${q}%`).join(','));
+  const { data, error } = await query;
+  const all = data || [];
+  const list = filter ? all.filter(p => daycareStatus(p).key === filter) : all;
+
+  return (
+    <>
+      {error && <p role="alert" style={{ color: '#991B1B' }}>Daycares could not load: {error.message}</p>}
+      <form style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 20 }}>
+        <input className="form-input" name="q" defaultValue={params.q || ''} placeholder="Search name, email, city, state or ZIP" aria-label="Search daycares" style={{ width: 300 }} />
+        <select className="form-select" name="status" defaultValue={filter} aria-label="Filter by status" style={{ width: 200 }}>
+          {FILTERS.map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+        </select>
+        <button className="btn btn-coral btn-sm" type="submit">Search</button>
+        {(q || filter) && <Link className="btn btn-outline btn-sm" href="/admin/providers">Clear</Link>}
+      </form>
+      <p style={{ ...muted, marginBottom: 12 }}>{list.length} daycares</p>
 
       <div className="table-wrap">
         <table>
           <thead>
-            <tr><th>Program</th><th>Type</th><th>Location</th><th>Capacity</th><th>Openings</th><th>License</th><th>Verified</th><th>Fee Type</th></tr>
+            <tr><th>Daycare</th><th>Contact</th><th>Location</th><th>Open spots</th><th>Status</th><th>Account</th><th>Applied</th></tr>
           </thead>
           <tbody>
-            {filtered.map(p => {
-              const totalOpenings = Object.values(p.openings || {}).reduce((sum, group) => sum + (group.full_time || 0) + (group.part_time || 0), 0);
+            {list.map(p => {
+              const st = daycareStatus(p);
               return (
-                <tr key={p.id}>
-                  <td><strong>{p.business_name}</strong><div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{p.email}</div></td>
-                  <td style={{ fontSize: 13, textTransform: 'capitalize' }}>{p.business_type.replace('_', ' ')}</td>
-                  <td style={{ fontSize: 13 }}>{p.city}, {p.state} {p.zip_code}</td>
-                  <td style={{ textAlign: 'center' }}>{p.current_enrollment}/{p.enrollment_capacity}</td>
-                  <td style={{ textAlign: 'center' }}><span className="badge" style={{ background: totalOpenings > 0 ? '#D1FAE5' : '#FEE2E2', color: totalOpenings > 0 ? '#065F46' : '#991B1B' }}>{totalOpenings} spots</span></td>
-                  <td style={{ fontSize: 13 }}>{p.license_number || '—'}<div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{p.license_status}</div></td>
-                  <td style={{ textAlign: 'center' }}>{p.verified_by_carepoly ? <span style={{ color: 'var(--green-dark)' }}>✓</span> : <span style={{ color: 'var(--text-muted)' }}>—</span>}</td>
-                  <td style={{ fontSize: 13, textTransform: 'capitalize' }}>{p.referral_fee_type?.replace('_', ' ') || '—'}</td>
+                <tr key={p.id} data-testid="daycare-crm-row">
+                  <td><Link href={`/admin/daycares/${p.id}`}><strong>{p.business_name}</strong></Link><div style={muted}>{String(p.business_type || '').replace(/_/g, ' ')}</div></td>
+                  <td style={{ fontSize: 13 }}><div>{p.email || '—'}</div><div style={{ color: 'var(--text-muted)' }}>{p.phone || ''}</div></td>
+                  <td style={{ fontSize: 13 }}>{[p.city, p.state].filter(Boolean).join(', ') || '—'} {p.zip_code || ''}</td>
+                  <td>{totalOpenings(p)}</td>
+                  <td><span className="badge" style={{ background: st.bg, color: st.text }}>{st.label}</span></td>
+                  <td style={{ fontSize: 13 }}>{p.owner_id ? 'Linked' : 'Not linked'}</td>
+                  <td style={{ fontSize: 13, whiteSpace: 'nowrap' }}>{fmtDate(p.created_at)}</td>
                 </tr>
               );
             })}
-            {filtered.length === 0 && (
-              <tr><td colSpan={8} style={{ textAlign: 'center', padding: 32, color: 'var(--text-muted)' }}>No providers match your search.</td></tr>
+            {list.length === 0 && (
+              <tr><td colSpan={7} style={{ textAlign: 'center', padding: 32, color: 'var(--text-muted)' }}>No daycares match.</td></tr>
             )}
           </tbody>
         </table>
       </div>
-
-      <div className="grid-4" style={{ marginTop: 24 }}>
-        {filtered.map(p => (
-          <div key={p.id} className="card" style={{ padding: 20 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
-              <div style={{ width: 44, height: 44, borderRadius: 14, background: 'rgba(129,178,154,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 }}>🏫</div>
-              <div><div style={{ fontWeight: 600, fontSize: 15 }}>{p.business_name}</div><div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{p.city}, {p.state}</div></div>
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13, color: 'var(--text-body)' }}>
-              <div>Ages: {Math.floor(p.ages_min_months/12)}–{Math.floor(p.ages_max_months/12)} years</div>
-              <div>Curriculum: {p.curriculum?.join(', ')}</div>
-              <div>Capacity: {p.current_enrollment}/{p.enrollment_capacity}</div>
-              {p.tuition_preschool_monthly && <div>Preschool: ${p.tuition_preschool_monthly}/mo</div>}
-            </div>
-          </div>
-        ))}
-      </div>
-    </AdminLayout>
+    </>
   );
 }

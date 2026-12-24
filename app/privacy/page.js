@@ -3,7 +3,8 @@ import Footer from '@/components/Footer';
 import styles from '@/components/LegalPage.module.css';
 
 export const metadata = {
-  title: 'Privacy Policy — CarePoly',
+  alternates: { canonical: '/privacy' },
+  title: 'Privacy Policy',
   description: 'How CarePoly collects, uses, and protects your personal information.',
 };
 
@@ -62,7 +63,7 @@ export default function PrivacyPolicy() {
 
           <section>
             <h2>Your Rights</h2>
-            <p>You may request access to, correction of, or deletion of your personal information at any time by contacting us at <a href="mailto:hello@carepoly.com">hello@carepoly.com</a>. Virginia residents may have additional rights under the Virginia Consumer Data Protection Act (VCDPA).</p>
+            <p>You may request access to, correction of, or deletion of your personal information at any time by contacting us at <a href="mailto:hello@carepoly.com">hello@carepoly.com</a>. Depending on the state where you live, you may have additional privacy rights under state law.</p>
           </section>
 
           <section>

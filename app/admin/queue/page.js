@@ -4,7 +4,7 @@ import AdminLayout from '@/components/AdminLayout';
 import {
   approveProvider, rejectProvider, replyToParent, updateParentRequest,
 } from '@/app/actions/admin';
-import { statusColors } from '@/lib/mock-data';
+import { statusColors } from '@/lib/status';
 import { ageRangeLabel, lowestTuition, totalOpenings } from '@/lib/providers';
 import { getServerSupabase } from '@/lib/supabase-server';
 import { requireUser } from '@/lib/auth';
