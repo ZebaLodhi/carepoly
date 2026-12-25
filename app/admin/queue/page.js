@@ -9,7 +9,7 @@ import { ageRangeLabel, lowestTuition, totalOpenings } from '@/lib/providers';
 import { getServerSupabase } from '@/lib/supabase-server';
 import { requireUser } from '@/lib/auth';
 
-const card = { background: '#fff', border: '1px solid var(--border)', borderRadius: 16, padding: 20, marginBottom: 24 };
+const card = { background: '#fff', border: '1px solid var(--border)', borderRadius: 24, padding: 24, marginBottom: 24 };
 const item = { borderTop: '1px solid var(--bg-subtle)', padding: '14px 0', display: 'flex', gap: 16, flexWrap: 'wrap', justifyContent: 'space-between' };
 const muted = { fontSize: 13, color: 'var(--text-muted)' };
 const fmt = d => new Date(d).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });

@@ -4,6 +4,8 @@ import AdminLayout from '@/components/AdminLayout';
 import { requireUser } from '@/lib/auth';
 import { getServerSupabase } from '@/lib/supabase-server';
 import { statusColors } from '@/lib/status';
+import DashHero from '@/components/DashHero';
+import { AboutGuide } from '@/components/Illustrations';
 import { card, muted, fmtDate, daycareStatus, queueLink } from '@/lib/admin-ui';
 
 export default function AdminOverview() {
@@ -18,7 +20,7 @@ export default function AdminOverview() {
 
 async function Overview() {
   // Checked next to the data so the page is never prerendered with admin data.
-  await requireUser(['admin'], '/admin');
+  const user = await requireUser(['admin'], '/admin');
   const db = getServerSupabase();
   if (!db) return <p>Set SUPABASE_SERVICE_ROLE_KEY to see the overview.</p>;
 
@@ -51,9 +53,21 @@ async function Overview() {
     { label: 'Parent accounts, no request yet', value: parents.error ? null : noRequest, href: '/admin/parents?status=none', color: 'var(--coral-light)' },
   ];
 
+  const first = user.fullName ? user.fullName.split(' ')[0] : '';
   return (
     <>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 16, marginBottom: 28 }}>
+      <DashHero
+        tone="forest"
+        eyebrow="CarePoly team"
+        title={`Hello${first ? `, ${first}` : ''}.`}
+        accent={newReq ? `${newReq} new ${newReq === 1 ? 'family' : 'families'} waiting.` : 'All caught up.'}
+        art={<AboutGuide />}
+        actions={<><Link href="/admin/queue" className="btn btn-coral">Open the queue</Link></>}
+      >
+        <p>Every family here is matched by a real person. Here&apos;s where things stand today.</p>
+      </DashHero>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 16, marginBottom: 28 }}>
         {stats.map(s => (
           <Link key={s.label} href={s.href} className="stat-card" style={{ borderTop: `4px solid ${s.color}` }} data-testid="stat">
             <div className="stat-card-value">{s.value ?? '—'}</div>
