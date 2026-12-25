@@ -15,7 +15,7 @@
 .badge { flex: 0 0 auto; width: 88px; height: 88px; }
 @media (max-width: 560px) { .badge { width: 64px; height: 64px; } .welcome { gap: 14px; } }
 .status { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; }
-.statusOk { background: var(--sage); color: var(--forest); }
+.statusOk { background: #fff; color: var(--forest); }
 .statusWait { background: #FCEBC0; color: #7A4B00; }
 .statusNo { background: var(--peach); color: var(--coral-dark); }
 
@@ -26,7 +26,7 @@
   border-radius: var(--radius-lg);
   padding: 22px 24px;
 }
-.stat:first-child { background: var(--sage); border-color: var(--sage); }
+.stat:first-child { background: var(--peach); border-color: var(--peach); }
 .statValue { font-family: var(--serif); font-size: 44px; line-height: 1; color: var(--forest); }
 .statLabel { font-size: 14px; color: var(--text-body); font-weight: 600; margin-top: 6px; }
 

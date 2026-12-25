@@ -151,8 +151,8 @@ h4 { font-family: 'Red Hat Display', sans-serif; font-weight: 700; letter-spacin
 
 /* Stat cards */
 .stat-card { background: #fff; border-radius: var(--radius-md); padding: 20px 24px; border: 1px solid var(--border); }
-.stat-card-value { font: 500 34px/1 var(--serif); color: var(--text); letter-spacing: -0.02em; }
-.stat-card-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+.stat-card-value { font: 500 38px/1 var(--serif); color: var(--forest); letter-spacing: -0.02em; }
+.stat-card-label { font-size: 14px; font-weight: 600; color: var(--text-body); margin-top: 6px; }
 
 /* Tables */
 .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); background: #fff; }

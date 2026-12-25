@@ -9,7 +9,7 @@ import { signedPhotoUrls } from '@/lib/photos';
 
 export const metadata = { title: 'Daycare details', robots: { index: false } };
 
-const card = { background: '#fff', border: '1px solid var(--border)', borderRadius: 16, padding: 20, marginBottom: 24 };
+const card = { background: '#fff', border: '1px solid var(--border)', borderRadius: 24, padding: 24, marginBottom: 24 };
 const muted = { fontSize: 13, color: 'var(--text-muted)' };
 const fmt = d => (d ? new Date(d).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '—');
 const money = n => (Number(n) > 0 ? `$${Number(n).toLocaleString('en-US')}` : '—');

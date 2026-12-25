@@ -1,4 +1,5 @@
-import { DashFamily } from '@/components/Illustrations';
+import { ChildBackpack } from '@/components/Illustrations';
+import DashHero, { HelpBand } from '@/components/DashHero';
 import { Suspense } from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
@@ -53,14 +54,17 @@ async function Dashboard() {
 
   return (
     <div className={styles.container}>
-      <div className={styles.welcome}>
-        <DashFamily className={styles.badge} />
-        <div>
-          <p className="eyebrow">Parent dashboard</p>
-          <h1>Welcome{user.fullName ? `, ${user.fullName.split(' ')[0]}` : ''}</h1>
-          <p>Your childcare search in one place.</p>
-        </div>
-      </div>
+      <DashHero
+        tone="peach"
+        eyebrow="Parent dashboard"
+        title={`Welcome${user.fullName ? `, ${user.fullName.split(' ')[0]}` : ''}.`}
+        art={<ChildBackpack />}
+        actions={inquiry
+          ? <a href="#messages" className="btn btn-forest">Message your guide</a>
+          : <Link href="/find-childcare" className="btn btn-forest">Start my request</Link>}
+      >
+        <p>Your childcare search in one place. Your CarePoly guide keeps you posted here, every step of the way.</p>
+      </DashHero>
 
       {!user.emailConfirmed && (
         <div className={styles.demoBanner} style={{ position: 'static', marginBottom: 24 }}>Please confirm your email address ({user.email}) to link any requests you sent before signing up.</div>
@@ -113,6 +117,11 @@ async function Dashboard() {
         <p className={styles.muted} style={{ marginBottom: 12 }}>Signed in as {user.email}</p>
         <MyDetailsForm fullName={user.fullName} phone={user.phone} />
       </section>
+
+      <HelpBand title="Questions? We're here." text="Your CarePoly guide is a real person. Ask anything about your search, tuition or tours.">
+        <a href="#messages" className="btn btn-forest">Send a message</a>
+        <a href="mailto:hello@carepoly.com" className="btn btn-outline">Email us</a>
+      </HelpBand>
 
       <form action={signOut}><button className="btn btn-outline" type="submit">Log out</button></form>
 

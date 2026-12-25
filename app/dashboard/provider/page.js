@@ -1,4 +1,5 @@
-import { DashHouse } from '@/components/Illustrations';
+import { DaycareBuilding, WelcomeDoor } from '@/components/Illustrations';
+import DashHero, { HelpBand } from '@/components/DashHero';
 import { Suspense } from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
@@ -58,11 +59,14 @@ async function Dashboard({ searchParams }) {
   if (!listing) {
     return (
       <div className={styles.container}>
-        <div className={styles.welcome}>
-          <DashHouse className={styles.badge} />
-          <h1>Welcome{user.fullName ? `, ${user.fullName.split(' ')[0]}` : ''}</h1>
-          <p>Your daycare account is ready.</p>
-        </div>
+        <DashHero
+          tone="sage"
+          eyebrow="Daycare dashboard"
+          title={`Welcome${user.fullName ? `, ${user.fullName.split(' ')[0]}` : ''}.`}
+          art={<WelcomeDoor />}
+        >
+          <p>Your daycare account is ready. Link your program below to start receiving families.</p>
+        </DashHero>
         <section className={styles.card}>
           <h2>Link your daycare listing</h2>
           {!user.emailConfirmed ? (
@@ -90,14 +94,11 @@ async function Dashboard({ searchParams }) {
 
   return (
     <div className={styles.container}>
-      <div className={styles.welcome}>
-        <DashHouse className={styles.badge} />
-        <div>
-        <p className="eyebrow">Daycare dashboard</p>
-        <h1>{listing.business_name}</h1>
+      <DashHero tone="sage" eyebrow="Daycare dashboard" title={listing.business_name} art={<DaycareBuilding />}>
         <p>
-          Status: <strong className={`${styles.status} ${listing.is_approved ? styles.statusOk : listing.rejection_reason ? styles.statusNo : styles.statusWait}`}>{status}</strong> · Only the CarePoly team sees what you share here.
+          Status: <strong className={`${styles.status} ${listing.is_approved ? styles.statusOk : listing.rejection_reason ? styles.statusNo : styles.statusWait}`}>{status}</strong>
         </p>
+        <p>Only the CarePoly team sees what you share here.</p>
         {listings.length > 1 && (
           <p style={{ fontSize: 14 }}>
             Your listings: {listings.map((l, i) => (
@@ -105,8 +106,7 @@ async function Dashboard({ searchParams }) {
             ))}
           </p>
         )}
-        </div>
-      </div>
+      </DashHero>
 
       <div className={styles.statsRow}>
         <div className={styles.stat}><div className={styles.statValue}>{totalOpenings(listing)}</div><div className={styles.statLabel}>Open spots</div></div>
@@ -178,6 +178,10 @@ async function Dashboard({ searchParams }) {
           ) : <p className={styles.empty}>No invoices yet.</p>}
         </section>
       )}
+
+      <HelpBand title="Questions? We're here." text="Talk to the CarePoly team about your listing, openings or the families we send you.">
+        <a href="mailto:hello@carepoly.com" className="btn btn-forest">Email hello@carepoly.com</a>
+      </HelpBand>
 
       <form action={signOut} style={{ marginTop: 24 }}><button className="btn btn-outline" type="submit">Log out</button></form>
     </div>
